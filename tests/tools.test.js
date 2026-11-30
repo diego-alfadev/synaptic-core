@@ -264,6 +264,14 @@ test('check.js: a references/ folder named in _index.md whose README lists its f
   }
 });
 
+test('check.js: a references/ folder can index its files in its own _index.md instead of a README', () => {
+  const b = samplesBrain('- [Samples](samples/)');
+  fs.rmSync(path.join(b, 'references/samples/README.md'));
+  write(b, 'references/samples/_index.md', '# Samples\n\n- a-sample.md\n- b-sample.txt\n');
+  const got = unindexed(check(b, 0).out);
+  assert(got.length === 0, `left warnings: ${got.join(', ')}`);
+});
+
 test('check.js: a file the folder README does not list still warns', () => {
   const b = samplesBrain('- [Samples](samples/)');
   write(b, 'references/samples/c-sample.md', 'Sample C.\n');
