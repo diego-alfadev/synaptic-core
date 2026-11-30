@@ -791,6 +791,8 @@ function checkRegistries() {
 // Check 7: References — each references/* listed in references/_index.md (WARN only)
 // ---------------------------------------------------------------------------
 
+const OS_JUNK = new Set(['.ds_store', 'thumbs.db', 'desktop.ini']);
+
 function checkReferences() {
   if (isStore) return;
   const refsDir   = path.join(brainRoot, 'references');
@@ -799,6 +801,29 @@ function checkReferences() {
   if (!fs.existsSync(refsDir)) return;
 
   const indexText = fs.existsSync(refsIndex) ? readText(refsIndex) : '';
+  const folderIndex = new Map(); // first-level folder -> its README/_index text, or null if _index.md never names it
+
+  // A first-level folder that references/_index.md names (as a whole path segment or a link target,
+  // never as a substring of another name) may index its own files in its README.md or _index.md.
+  function folderIndexText(dir) {
+    if (folderIndex.has(dir)) return folderIndex.get(dir);
+    const d = dir.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const named = new RegExp(
+      `(?:^|[^A-Za-z0-9._-])${d}/` +                       // samples/ , references/samples/x.md
+      `|\\]\\(\\s*(?:[^)\\s]*/)?${d}\\s*\\)` +              // [S](samples) , [S](./samples)
+      `|\\[\\[(?:[^\\]|]*/)?${d}(?:\\]\\]|\\||#)`,          // [[samples]] , [[references/samples|S]]
+      'm').test(indexText);
+    let text = null;
+    if (named) {
+      text = ['README.md', '_index.md']
+        .map((f) => path.join(refsDir, dir, f))
+        .filter((f) => fs.existsSync(f))
+        .map(readText)
+        .join('\n');
+    }
+    folderIndex.set(dir, text);
+    return text;
+  }
 
   for (const filePath of walkAll(refsDir)) {
     const base = path.basename(filePath);
@@ -808,10 +833,20 @@ function checkReferences() {
     if (rel.startsWith('raw/') || rel.startsWith('raw\\')) continue;
     // .gitkeep placeholders
     if (base === '.gitkeep') continue;
+    // Files the host OS drops into any folder: never brain content, so never indexed.
+    if (OS_JUNK.has(base.toLowerCase())) continue;
 
-    if (!indexText.includes(base) && !indexText.includes(rel)) {
-      warn(filePath, `file in references/ not mentioned in references/_index.md: ${rel}`);
+    if (indexText.includes(base) || indexText.includes(rel)) continue;
+
+    const slash = rel.indexOf('/');
+    if (slash > 0) {
+      const dir = rel.slice(0, slash);
+      const inDir = rel.slice(slash + 1);
+      const text = folderIndexText(dir);
+      if (text !== null && (inDir === 'README.md' || text.includes(base) || text.includes(inDir))) continue;
     }
+
+    warn(filePath, `file in references/ not mentioned in references/_index.md: ${rel}`);
   }
 }
 
