@@ -90,3 +90,11 @@ Suggested CHANGELOG line for the next release (`### Fixed`):
 
 > `check.js` no longer warns about files in a `references/<dir>/` folder that `_index.md` names
 > and whose own README lists them, nor about `.DS_Store`, `Thumbs.db` or `desktop.ini`.
+
+Native review, 2026-12-01: risk assessed high (`check.js` already starts other processes; this
+change adds none). The owner granted consent. Four lenses ran on d7e1bbd..d9c8194; the review was
+approved and acknowledged (lineage `review-23b5b37a2d1cf91e`). Non-blocking advisories:
+- Three lenses flagged the folder split at `check.js` 841-846 as assuming `/`. That does not hold:
+  `rel` is normalised to `/` on line 830, before the split.
+- Suggestions only: a magic offset in the test helper `unindexed()`, and the Status section going
+  stale after delivery.
