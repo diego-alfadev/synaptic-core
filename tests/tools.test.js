@@ -243,6 +243,60 @@ test('check.js: a mistyped status warns but does not fail', () => {
   check(b, 0, ['"status" is "actve"']);
 });
 
+// references/: a folder with its own index, and OS junk, are not unindexed references.
+const UNINDEXED = 'not mentioned in references/_index.md';
+function unindexed(out) {
+  return out.split('\n').filter((l) => l.includes(UNINDEXED)).map((l) => l.slice(l.indexOf(UNINDEXED) + UNINDEXED.length + 2).trim());
+}
+function samplesBrain(indexLine, readme) {
+  const b = validBrain();
+  write(b, 'references/_index.md', `# References\n\n${indexLine}\n`);
+  write(b, 'references/samples/README.md', readme || '# Samples\n\n- a-sample.md\n- [B](b-sample.txt)\n');
+  write(b, 'references/samples/a-sample.md', 'Sample A.\n');
+  write(b, 'references/samples/b-sample.txt', 'Sample B.\n');
+  return b;
+}
+
+test('check.js: a references/ folder named in _index.md whose README lists its files is indexed', () => {
+  for (const line of ['- [Samples](samples/): writing samples.', '- `references/samples/`', '- [[samples]]', '- [S](./samples)']) {
+    const r = check(samplesBrain(line), 0);
+    assert(unindexed(r.out).length === 0, `"${line}" left warnings: ${unindexed(r.out).join(', ')}\n${tail(r.out)}`);
+  }
+});
+
+test('check.js: a references/ folder can index its files in its own _index.md instead of a README', () => {
+  const b = samplesBrain('- [Samples](samples/)');
+  fs.rmSync(path.join(b, 'references/samples/README.md'));
+  write(b, 'references/samples/_index.md', '# Samples\n\n- a-sample.md\n- b-sample.txt\n');
+  const got = unindexed(check(b, 0).out);
+  assert(got.length === 0, `left warnings: ${got.join(', ')}`);
+});
+
+test('check.js: a file the folder README does not list still warns', () => {
+  const b = samplesBrain('- [Samples](samples/)');
+  write(b, 'references/samples/c-sample.md', 'Sample C.\n');
+  const got = unindexed(check(b, 0).out);
+  assert(got.length === 1 && got[0] === 'samples/c-sample.md', `expected only samples/c-sample.md, got: ${got.join(', ')}`);
+});
+
+test('check.js: a folder _index.md names only as part of another name does not index its files', () => {
+  for (const line of ['- [Old](old-samples/)', '- samples-old/', '- the samples we keep']) {
+    const got = unindexed(check(samplesBrain(line), 0).out).sort();
+    assert(got.join(',') === 'samples/README.md,samples/a-sample.md,samples/b-sample.txt',
+      `"${line}" should leave the folder unindexed, got: ${got.join(', ')}`);
+  }
+});
+
+test('check.js: OS junk under references/ is skipped; a genuinely unindexed reference still warns', () => {
+  const b = samplesBrain('- [Samples](samples/)');
+  write(b, 'references/.DS_Store', '\0');
+  write(b, 'references/samples/Thumbs.db', '\0');
+  write(b, 'references/desktop.ini', '[.ShellClassInfo]\n');
+  write(b, 'references/loose.md', 'Not indexed anywhere.\n');
+  const got = unindexed(check(b, 0).out);
+  assert(got.length === 1 && got[0] === 'loose.md', `expected only loose.md, got: ${got.join(', ')}`);
+});
+
 // Informational, never gating: what check.js says about the skill templates copied verbatim. The
 // real Day-1 flow is agent-driven (/synaptic-init fills the placeholders), so a verbatim copy is not
 // expected to pass - but the first CI run should record exactly which rules fire.
