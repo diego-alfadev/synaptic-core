@@ -1,0 +1,138 @@
+# Coordinated brains: two peers that share knowledge
+
+Status: draft design note for the roadmap; not a contract, not scheduled, nothing here is implemented.
+It generalises one case and one large join between two brains. That is little evidence, so every
+principle carries a mark:
+
+- `observed`: it happened, once, in that case.
+- `inferred`: a rule reasoned from what was observed or from an existing contract; not yet tested.
+- `open`: no answer yet.
+
+## 1. The problem
+
+A personal assistant's brain and a project's brain with another owner are both alive. They differ in
+owner, visibility and habits. Neither is a fork of the other, yet both have grown much of the same
+knowledge. Each copy is maintained by someone, and the copies slowly stop agreeing.
+
+**Peers** are two such brains: each boots in its own workspace, each is written daily, and neither
+inherits from the other. The relations Synaptic already describes are different:
+
+| Relation | Who leads | How knowledge travels | Where it is described |
+|---|---|---|---|
+| Parent and child | the parent, for its store | git: the child merges from the parent | [promote playbook](../../standalone/synaptic/references/promote.md) |
+| Shared team brain | one brain, many contributors | pull requests into that brain | [ROADMAP](../../ROADMAP.md), Ecosystem |
+| Multi-brain coexistence | undecided: needs arbitration | two brains active over **one** folder | [ROADMAP](../../ROADMAP.md), deferred to v2.0 |
+| **Peers** | **depends on the kind of knowledge** | **no shared history to merge by default** | this note |
+
+Peers do not touch the rule of one boot brain for each workspace. The question is not which brain
+answers here, but **which brain keeps this fact**.
+
+Three ways to run a pair were weighed:
+
+| Way | What goes wrong or right |
+|---|---|
+| The personal brain leads and is poured into the other in batches | Both drift: the other side writes daily |
+| The project's brain leads and is copied back | The copy ages |
+| **One home for each kind of knowledge, a pointer in the other brain** | Advised and being tried; not proven |
+
+## 2. Principles proposed
+
+| # | Principle | Mark |
+|---|---|---|
+| 1 | Two brains with different owners can grow much of the same knowledge without either being a fork | `observed` |
+| 2 | Each **kind** of knowledge has one home; the other brain keeps one line saying what is there and when to open it, within principle 12 | `inferred` |
+| 3 | The home follows use: useful to build that project, the project's brain; useful in any project, the general brain; private or half-made, a playground until it is mature | `inferred` |
+| 4 | Knowledge moves **once**, when a draft matures and goes to its home; there is no recurring sync | `inferred` |
+| 5 | Text merges, meaning does not: both sides had given one task id to different things, and git flagged only part of it | `observed` |
+| 6 | So an id needs an owner or a range for each side, and is qualified by its brain when it crosses | `inferred` |
+| 7 | Merged or archived notes come back when a session holding the old map writes | `observed` |
+| 8 | So a change of shape is announced, and open sessions read the brain again before they write | `inferred` |
+| 9 | Clashes gathered in the shared indexes, hardly ever in the notes | `observed` |
+| 10 | So small indexes, with one row for each fact, keep a join cheap | `inferred` |
+| 11 | Private knowledge needed an explicit yes and a cleaning pass before it reached the public side | `observed` |
+| 12 | So pointers are one-way across visibility: the more public brain never names, locates or describes what the private one holds | `inferred` |
+| 13 | A reader who had not done the join, with fixed questions asked before and after, found what its authors did not see | `observed` |
+| 14 | When the other brain is not at hand, or its owner changes something: a dated copy, or only the pointer? | `open` |
+| 15 | How to notice the same fact in both brains, or a pointer to a note that is gone | `open` |
+| 16 | How to thin what is already doubled without losing anything | `open` |
+
+Principle 12 limits principle 2: a pointer runs from the more private brain to the more public one. The
+other way there is no line until the knowledge has passed the gate and moved to a home that may be named.
+
+## 3. What exists already, and the gap
+
+| Existing piece | What it gives peers | Where it stops |
+|---|---|---|
+| Node store ([contract](../../standalone/synaptic/references/contract.md) §8) | Curated nodes with one owner, readable by others | A peer is a full brain, not a store |
+| Read-only mounts (planned) | A declared, resolvable view of a store | Not built; meant for stores, so a peer brain cannot be mounted |
+| [Promotion](../../standalone/synaptic/references/promote.md) | Generality test, confidentiality gate, write at the home first, reduce the origin to a pointer, ledger | Assumes the child inherits the parent by git; one direction |
+| [Reach](../concepts/reach.md) | One active brain for each workspace, and the leak rule | Says who is active, not who keeps a fact |
+| [Confidentiality levels](confidentiality-levels.md) | Names cross-brain promotion as egress; ambiguous scope denies | Draft, nothing enforced |
+| `source:` (contract §1) | A provenance locator on the node at its home | Points back to the origin, not on to a home elsewhere |
+| Reading in place, never copying (contract §6) | The precedent for a pointer over a copy | Written for task files |
+| `P<n>` / `T<n>` (contract §6) | One sequence for each brain | Not unique across brains, which is principle 5 |
+
+Version 1.8.1 adds `references/multi-folder.md`: work in one brain's tree never goes into another
+brain. That settles **capture**. It does not say where a fact useful to both should live.
+
+**The smallest gap** is an agreement, not a mechanism: a written place for *who keeps which kind of
+knowledge*, and a shape for a pointer whose target may be out of reach.
+
+## 4. Options for the gap
+
+**A. A playbook and one homes table.** A short reference file for peers, reusing the promotion steps
+that do not depend on git. Each brain keeps a small registry: kind of knowledge, home, when to open
+it, date last confirmed; the more public brain lists only kinds it may name. A pointer is a line of prose with an opaque locator
+(`<brain-id>:<path>@<commit>`), not a link: a link leaving the repository breaks in every other
+checkout, and `check` reports it as an error when that link mode is on.
+
+**B. A third home that both read.** Shared knowledge moves to a node store with a named owner, which
+both repositories inherit by git. This is the parent and child design used twice: the promote playbook
+already covers it, and nothing new is needed.
+
+**C. Declared peers and a cross-brain check.** A manifest key names the other brain; a tool looks for
+doubled facts and dead pointers.
+
+| | Benefit | Cost |
+|---|---|---|
+| A | No code, no new field; works with files only; can be tried now and dropped freely | Rests on discipline; doubles and dead pointers are found by reading |
+| B | One copy with one owner; links can be checked | A third place to own and govern; excess for two readers; its files reach every inheriting repository, so only what the most public peer may hold can live there |
+| C | Finds dead pointers without a reader | New key and code; the other brain is often absent, so the answer is often *unknown*; a declared peer can itself leak; the same fact in other words needs judgement, not a match |
+
+**Recommendation: A.** The observed failures were about ownership, stale maps and meaning, and a tool
+sees little of those. B is the natural next step for general knowledge once a third reader appears.
+C waits until A shows which check would have caught something real.
+
+What A would hold:
+
+1. Agree the homes table, and an id range or prefix for each side where files are ever joined.
+2. Move one item: generality test, confidentiality gate with an explicit yes, write it at its home,
+   then reduce the other copy to a pointer.
+3. Announce a change of shape in both journals; a session opened before it reads the brain again.
+4. After a large join, have a reader who did not do it answer the fixed questions again.
+
+Neither side writes in the other's brain without its owner's yes. No typed edge crosses brains: the
+vocabulary is frozen, and a target in another repository cannot be resolved.
+
+Guardrail line ([simplicity guardrail](../concepts/simplicity-guardrail.md)): *peer playbook and homes
+table · files-first and optional: yes · files-only path intact: yes · schema unchanged: yes.*
+
+## 5. What must be seen first, and where it could fit
+
+| Before building | Evidence needed |
+|---|---|
+| The playbook (A) | The trial pair keeps one home for each kind through several weeks of writing on both sides, with a count of facts found doubled again; a second, unrelated pair needs the same rules |
+| An answer to principle 14 | Real cases where the pointer was not enough because the other brain was out of reach, and what a dated copy would have cost |
+| A way to thin doubles (16) | One thinning pass with fixed questions before and after, and no answer lost |
+| Any check (C) | Dead pointers or doubles that caused a wrong answer, that reading did not catch, and that a tool could have |
+
+If the homes table is not kept up during the trial, or most knowledge turns out to need both homes,
+the recommendation is wrong and this note should be revised before anything ships.
+
+| Piece | Could fit |
+|---|---|
+| A | A 1.x minor after the trial; it needs neither mounts nor a schema change |
+| B | Possible today with existence-checked links; planned mounts would add edges |
+| C | Not before the mounts work, as optional Cortex tooling; no version proposed |
+
+Multi-brain coexistence stays deferred to v2.0. Peers neither need it nor bring it forward.
