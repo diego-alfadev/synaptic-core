@@ -55,9 +55,16 @@ Three ways to run a pair were weighed:
 | 14 | When the other brain is not at hand, or its owner changes something: a dated copy, or only the pointer? | `open` |
 | 15 | How to notice the same fact in both brains, or a pointer to a note that is gone | `open` |
 | 16 | How to thin what is already doubled without losing anything | `open` |
+| 17 | One side's open tests and follow-ups landed in the other owner's list of things waiting for them. Git merged them cleanly, every link and index check passed and a second reader did not flag it; the person who had ordered the work noticed | `observed` |
+| 18 | The cause: one task list, no rule on whose a row is, and release steps telling every author to add their checks there | `observed` |
+| 19 | So knowledge follows use, but **a task follows who ordered it**: it stays on that side's own list, with that side's own ids | `inferred` |
+| 20 | A task crosses only on explicit request, or as a question for the other owner's opinion, marked with who asks | `inferred` |
+| 21 | Delivered work crosses with its change log and notes, without its to-dos; a fault the receiving owner finds is their own row | `inferred` |
 
 Principle 12 limits principle 2: a pointer runs from the more private brain to the more public one. The
 other way there is no line until the knowledge has passed the gate and moved to a home that may be named.
+
+Principle 17 also bounds principle 13: a second reader can miss who owns a task.
 
 ## 3. What exists already, and the gap
 
@@ -75,8 +82,14 @@ other way there is no line until the knowledge has passed the gate and moved to 
 Version 1.8.1 adds `references/multi-folder.md`: work in one brain's tree never goes into another
 brain. That settles **capture**. It does not say where a fact useful to both should live.
 
+**Tasks and contract §6.** The work record already fits principle 19: each brain has its own
+`tasks/INDEX.md` and its own `P<n>` / `T<n>` sequence. What it lacks is whose a row is. A task row's
+`from` holds only `P<n>` or `—`, so it cannot name who ordered it. A proposal row's `from` is free
+provenance, so a request that crosses can enter as a **proposal** in the receiving brain, `from` naming
+who asks; it becomes a `T<n>` there only if that owner approves. No new field is needed.
+
 **The smallest gap** is an agreement, not a mechanism: a written place for *who keeps which kind of
-knowledge*, and a shape for a pointer whose target may be out of reach.
+knowledge* and whose a task is, and a shape for a pointer whose target may be out of reach.
 
 ## 4. Options for the gap
 
@@ -105,11 +118,15 @@ C waits until A shows which check would have caught something real.
 
 What A would hold:
 
-1. Agree the homes table, and an id range or prefix for each side where files are ever joined.
+1. Agree the homes table, and an id range for each side where files are ever joined (a
+   prefix would break the `T<n>` form that `check` requires).
 2. Move one item: generality test, confidentiality gate with an explicit yes, write it at its home,
    then reduce the other copy to a pointer.
 3. Announce a change of shape in both journals; a session opened before it reads the brain again.
 4. After a large join, have a reader who did not do it answer the fixed questions again.
+5. Keep each side's tasks on its own list, and have release steps say so. A request that crosses enters
+   as a proposal naming who asks.
+6. At a join, read the new rows of the task lists by hand: who ordered this? (`inferred`)
 
 Neither side writes in the other's brain without its owner's yes. No typed edge crosses brains: the
 vocabulary is frozen, and a target in another repository cannot be resolved.
@@ -125,6 +142,8 @@ table · files-first and optional: yes · files-only path intact: yes · schema 
 | An answer to principle 14 | Real cases where the pointer was not enough because the other brain was out of reach, and what a dated copy would have cost |
 | A way to thin doubles (16) | One thinning pass with fixed questions before and after, and no answer lost |
 | Any check (C) | Dead pointers or doubles that caused a wrong answer, that reading did not catch, and that a tool could have |
+| An owner column for tasks | Rows still land on the wrong list with principles 19 to 21 in use, or one list must serve two owners by design |
+| A check on task ownership | That column exists and is kept filled, and misplaced rows still pass the reading by hand; without the column a check has nothing to compare |
 
 If the homes table is not kept up during the trial, or most knowledge turns out to need both homes,
 the recommendation is wrong and this note should be revised before anything ships.
