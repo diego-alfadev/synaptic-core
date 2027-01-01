@@ -71,7 +71,7 @@ Principle 17 also bounds principle 13: a second reader can miss who owns a task.
 | Existing piece | What it gives peers | Where it stops |
 |---|---|---|
 | Node store ([contract](../../standalone/synaptic/references/contract.md) §8) | Curated nodes with one owner, readable by others | A peer is a full brain, not a store |
-| Read-only mounts (planned) | A declared, resolvable view of a store | Not built; meant for stores, so a peer brain cannot be mounted |
+| Read-only mounts | A declared, resolvable view of a store | Meant for stores in the same repository, so a peer brain cannot be mounted |
 | [Promotion](../../standalone/synaptic/references/promote.md) | Generality test, confidentiality gate, write at the home first, reduce the origin to a pointer, ledger | Assumes the child inherits the parent by git; one direction |
 | [Reach](../concepts/reach.md) | One active brain for each workspace, and the leak rule | Says who is active, not who keeps a fact |
 | [Confidentiality levels](confidentiality-levels.md) | Names cross-brain promotion as egress; ambiguous scope denies | Draft, nothing enforced |
@@ -174,8 +174,8 @@ the recommendation is wrong and this note should be revised before anything ship
 | Piece | Could fit |
 |---|---|
 | A | A 1.x minor after the trial; it needs neither mounts nor a schema change |
-| B | Possible today with existence-checked links; planned mounts would add edges |
+| B | Possible today with existence-checked links; a mount adds edges when the knowledge is a store |
 | Several owners | A later 1.x minor, apart from A; the shared team brain in the ROADMAP would build on it |
-| C | Not before the mounts work, as optional Cortex tooling; no version proposed |
+| C | Not before search covers mounts, as optional Cortex tooling; no version proposed |
 
 Multi-brain coexistence stays deferred to v2.0. Peers neither need it nor bring it forward.

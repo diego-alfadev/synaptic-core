@@ -140,7 +140,7 @@ The v1 file contract (frontmatter + tags + INDEX + `[[wikilinks]]` + registries)
 
 **Constraint:** CORE never requires it — a workspace works fully with exactly one resolvable bridge.
 
-**Not this:** read-only mounts of a node store (planned) are not multi-brain coexistence. A store never boots and nothing is captured into it (`references/contract.md` §8).
+**Not this:** read-only mounts of a node store are not multi-brain coexistence. A store never boots and nothing is captured into it (`references/contract.md` §8).
 
 **Related, not scheduled:** two brains with different owners, each in its own workspace, that share
 knowledge. The draft note [Coordinated brains](docs/specs/coordinated-brains.md) proposes one home for

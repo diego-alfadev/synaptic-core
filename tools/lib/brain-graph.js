@@ -21,6 +21,8 @@
 //     author one direction only (references/weave.md).
 //   - edges-per-node = undirected edgeList.length / nodeCount (NOT degree-sum).
 //   - orphanCount = degree-0 knowledge nodes.
+//   - Mounted stores (manifest.mounts) never join that universe: their nodes and the brain's links
+//     into them are returned apart, as `mounts` and `mountEdges`.
 //   - mocReachableCount = NET-NEW: reachability from knowledge/INDEX.md + cluster _index.md
 //     (mirrors check.js Check 4 reachability), NOT ported from the old graph.js.
 //
@@ -253,13 +255,27 @@ function resolveId(target) {
   return base.replace(/\.md$/i, '');
 }
 
+/**
+ * A path-qualified wikilink into a mount, `<mount id>/<path>` → { mount, rel } with rel ending in
+ * .md and relative to the mount. null when it names no mount; rel is null when the path climbs.
+ */
+function mountTarget(mounts, rawTarget) {
+  const t = normLink(rawTarget).replace(/\\/g, '/');
+  const slash = t.indexOf('/');
+  const mount = slash > 0 && (mounts || []).find(m => m.id === t.slice(0, slash));
+  if (!mount) return null;
+  const rest = t.slice(slash + 1);
+  if (!rest || rest.split('/').some(seg => seg === '' || seg === '.' || seg === '..')) return { mount, rel: null };
+  return { mount, rel: /\.md$/i.test(rest) ? rest : `${rest}.md` };
+}
+
 // --- the graph --------------------------------------------------------------
 
 /**
  * Build THE canonical knowledge-scoped, MOC-excluded, undirected edge/degree universe.
  *
  * @param {string} brainRoot absolute path to a .synaptic/ directory (or a node store).
- * @param {{nodeRoot: string, links: string, exclude: string[]}} [manifest] resolved by
+ * @param {{nodeRoot: string, links: string, exclude: string[], mounts: Array}} [manifest] resolved by
  *        tools/lib/brain-manifest.js. Absent → the brain defaults: knowledge/, wikilinks, no exclude.
  *        Passed in rather than resolved here: this file ships alone in runtime bundles.
  * @returns {{
@@ -274,7 +290,9 @@ function resolveId(target) {
  *   edgesPerNode: number,             // undirected edgeCount / nodeCount
  *   mocReachableCount: number,        // reachable from INDEX/_index MOCs
  *   clusters: string[],               // sorted top-level knowledge/ cluster dir names
- *   unresolvedCount: number           // link tokens that pointed at a non-node
+ *   unresolvedCount: number,          // link tokens that pointed at a non-node
+ *   mounts: Array<{id,nodeCount,linkCount}>, // mounted stores; linkCount = mountEdges into it
+ *   mountEdges: Array<{from,to,type}> // brain node -> '<mount>/<path>', in none of the counts above
  * }}
  */
 function buildBrainGraph(brainRoot, manifest) {
@@ -282,6 +300,7 @@ function buildBrainGraph(brainRoot, manifest) {
   const links = manifest ? manifest.links : 'wikilink';
   const exclude = manifest ? manifest.exclude : [];
   const isStore = !!manifest && manifest.kind === 'store';
+  const mounts = (manifest && manifest.mounts) || [];
 
   // --- node set: knowledge/ NON-MOC nodes only -----------------------------
   const nodes = [];
@@ -316,6 +335,15 @@ function buildBrainGraph(brainRoot, manifest) {
     if (!nodeById[id]) { nodes.push(node); nodeById[id] = node; nodeByPath.set(path.resolve(filePath), node); }
   }
 
+  // --- mounted stores: known by path, never part of the node set -----------
+  const mountNodeByPath = new Map(); // absolute path -> '<mount>/<path without .md>'
+  const mountReport = mounts.map((m) => {
+    const files = walkMd(m.root).filter(f => !isMocFile(f) && !isExcludedPath(m.root, m.exclude, f));
+    for (const f of files) mountNodeByPath.set(path.resolve(f), `${m.id}/${path.relative(m.root, f).replace(/\\/g, '/').replace(/\.md$/, '')}`);
+    return { id: m.id, nodeCount: files.length, linkCount: 0 };
+  });
+  const mountEdges = [];
+
   // --- edges: over knowledge non-MOC nodes only ----------------------------
   const edgeByPair = new Map();    // "a|b" canonical key -> undirected entry
   const edgeList = [];             // { a, b, type }
@@ -348,13 +376,31 @@ function buildBrainGraph(brainRoot, manifest) {
   function addPathEdge(fromNode, rawTarget, kind) {
     const c = classifyMarkdownTarget(rawTarget);
     if (!c) return;
-    const target = c.kind === 'relative' ? nodeByPath.get(path.resolve(path.dirname(fromNode.filePath), c.target)) : null;
+    const file = c.kind === 'relative' ? path.resolve(path.dirname(fromNode.filePath), c.target) : null;
+    if (file && mountNodeByPath.has(file)) { addMountEdge(fromNode.id, file, kind); return; }
+    const target = file ? nodeByPath.get(file) : null;
     if (!target) { unresolvedCount++; return; }
     if (target.id === fromNode.id) return;
     addResolvedEdge(fromNode.id, target.id, kind);
   }
 
+  function addMountEdge(fromId, file, kind) {
+    const to = mountNodeByPath.get(file);
+    const key = `${fromId}|${to}|${kind}`;
+    if (directedSet.has(key)) return;
+    directedSet.add(key);
+    mountEdges.push({ from: fromId, to, type: kind });
+    mountReport.find(m => to.startsWith(`${m.id}/`)).linkCount++;
+  }
+
   function addEdge(fromId, rawTarget, kind) {
+    const mounted = mountTarget(mounts, rawTarget);
+    if (mounted) {
+      const file = mounted.rel && path.resolve(mounted.mount.root, mounted.rel);
+      if (file && mountNodeByPath.has(file)) addMountEdge(fromId, file, kind);
+      else unresolvedCount++;
+      return;
+    }
     const targetId = resolveId(rawTarget);
     if (!targetId || targetId === fromId) return;
     if (rawTarget.includes('{{')) return;       // placeholder link
@@ -404,6 +450,7 @@ function buildBrainGraph(brainRoot, manifest) {
     nodes, nodeById, edgeList, edges, degreeOf,
     orphanCount, nodeCount, edgeCount, edgesPerNode,
     mocReachableCount, clusters, unresolvedCount,
+    mounts: mountReport, mountEdges,
   };
 }
 
@@ -573,5 +620,6 @@ module.exports = {
   extractFrontmatterEdgesTyped,
   normLink,
   resolveId,
+  mountTarget,
   parseFrontmatterLite,
 };

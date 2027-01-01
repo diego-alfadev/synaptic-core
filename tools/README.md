@@ -60,6 +60,7 @@ proposed SYNAPTIC-RULES block, require confirmation, and refuse if `harness/` co
 
 ```sh
 node tools/check.js [path-to-.synaptic]   # default: ./.synaptic
+node tools/check.js <brain> --deep        # also check the node stores it mounts
 ```
 
 Validates the brain structure and exits 1 on ERRORs (0 on WARNINGS-only).

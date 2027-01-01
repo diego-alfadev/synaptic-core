@@ -303,14 +303,15 @@ another owner maintains in place, such as a shared library or a handbook. Adopti
 | `exclude` | brain or store | `[]` | path prefixes under the node root that are not nodes (payloads), matched on whole path segments |
 | `evidence_levels` | brain or store | absent | ordered list, weakest first; validates the optional `evidence` field (§1) |
 | `parts` | brain | absent: every part | list of the parts this brain uses (*Parts*, below) |
+| `mounts` | brain | `[]` | node stores this brain reads in place, as paths relative to the brain folder (*Mounts*, below) |
 | `fixture` | brain | absent | `true` marks a test or benchmark brain. It boots as usual when its folder is the CWD, but is never resolved or announced for work that reaches it from another folder (`references/multi-folder.md`) |
 
 In a brain, nodes, edges and `exclude` are scoped to `knowledge/`; with `links: markdown` or `both`,
 Markdown-link existence is checked brain-wide (every `.md` outside `templates/`, `references/raw/`,
-`audits/` and `playgrounds/archive/`), so a dead link in `journal/` is an ERROR too. Planned, not built: read-only `mounts` in `BRAIN.md`. Until
-then a brain reaches a store's files with relative Markdown links, as out-of-root files (existence-
-checked, never edges). Only `tools/check.js` and its readiness block read the manifest today; other
-tools see a brain's `[[wikilinks]]` only.
+`audits/` and `playgrounds/archive/`), so a dead link in `journal/` is an ERROR too. A store that is not mounted is reached with relative
+Markdown links, as out-of-root files (existence-checked, never edges). Only `tools/check.js` and its
+readiness block read the manifest today; other tools see a brain's `[[wikilinks]]` only, so search,
+MCP, export and the graph page do not cover mounts yet.
 
 **Parts.** `parts:` in `BRAIN.md` lists what a brain uses: `knowledge` (always on), `registries`,
 `references`, `tasks` (with `proposals/` and `playgrounds/`), `journal` (with capture hooks) and
@@ -347,6 +348,21 @@ Brain-layout folder names mean nothing in a store: `templates/`, `audits/`, `ref
 filenames, MOC coverage, links, non-live artifacts, soft budget, staleness); brain-only checks
 (layout, registries, the references index, work items) do not. A store with 0 nodes is an ERROR; a
 brain with 0 nodes stays legal. The run prints a node line such as ``15 nodes in store `library` ``.
+
+**Mounts.** `mounts: [../library]` in `BRAIN.md` lets a brain link into a store that another owner
+maintains in the same repository. The store stays where it is and never boots.
+
+- **Read-only from here.** Never write into a mount, capture into it or fix it in place: change it at
+  its owner (`references/promote.md`), and it arrives by git. To say something different in this brain,
+  write an own node with `supersedes: "[[library/<path>]]"`; the mounted node is not archived.
+- **Name.** The mount is called like its folder (`library`). A name already used by a folder of the
+  brain, a cluster or another mount is an ERROR.
+- **Links.** `[[library/<path>]]` or, with `links: markdown` or `both`, a relative Markdown link. A bare
+  `[[stem]]` only ever means an own node. `knowledge/INDEX.md` must link each mount's `INDEX.md`.
+- **Checked:** the folder exists, is a store, is outside the brain folder and inside its git repository
+  (without git, inside the brain's parent folder; symlinks are followed first). Any failure is an ERROR.
+- **Counted apart.** The run prints each mount's nodes and the links into it; the brain's own numbers do
+  not change. What is inside the store is its owner's to check: `check.js <brain> --deep` checks it too.
 
 **Markdown links** (`links: markdown` or `both`; in `wikilink` mode they stay invisible):
 

@@ -949,6 +949,132 @@ test('check.js: a library adopted only by adding BRAIN.md and an empty knowledge
   check(s, 0, ['Nodes            : 0']);
 });
 
+// --- mounts: a brain that declares a node store read-only (contract §8) ---------------------------
+/** A repository (marked by .git) holding a brain and the store `lib`, which the brain mounts. */
+function mountFixture({ mounts = '[../lib]', links = 'both', hub = '- [Library](../../lib/INDEX.md)\n', body = 'See [[lib/techniques/alpha]].' } = {}) {
+  const repo = tmp('mount-repo');
+  fs.mkdirSync(path.join(repo, '.git'));
+  const lib = path.join(repo, 'lib');
+  copyDir(storeFixture(), lib);
+  const b = path.join(repo, '.synaptic');
+  copyDir(validBrain(), b);
+  write(b, 'BRAIN.md', `---\nlinks: ${links}\nmounts: ${mounts}\n---\n# Brain with a mount\n`);
+  write(b, 'knowledge/INDEX.md', fs.readFileSync(path.join(b, 'knowledge', 'INDEX.md'), 'utf8') + hub);
+  write(b, 'knowledge/alpha/node-one.md', node('Node one', `Relates to [[node-two]]. ${body}`));
+  return { repo, lib, b };
+}
+function mountGraph(b) {
+  const { buildBrainGraph } = require(path.join(TOOLS, 'lib', 'brain-graph.js'));
+  const { resolveManifest } = require(path.join(TOOLS, 'lib', 'brain-manifest.js'));
+  return buildBrainGraph(b, resolveManifest(b));
+}
+
+test('mounts: links into a mount resolve, count apart from the brain, and change nothing in the store', () => {
+  const { lib, b } = mountFixture({ body: 'See [[lib/techniques/alpha]] and [beta](../../../lib/techniques/beta.md).' });
+  const before = snapshot(lib);
+  const r = check(b, 0, ['3 nodes in mount `lib`, 2 link(s) into it from this brain']);
+  assert(readiness(r.out, 'Nodes') === 2 && readiness(r.out, 'Edges') === 1, `mount nodes leaked into the brain's numbers\n${tail(r.out)}`);
+  assert(snapshot(lib) === before, 'check.js wrote into the mount');
+  const ends = mountGraph(b).mountEdges.map(e => `${e.from}>${e.to}:${e.type}`).sort();
+  assert(JSON.stringify(ends) === JSON.stringify(['node-one>lib/techniques/alpha:wikilink', 'node-one>lib/techniques/beta:wikilink']), JSON.stringify(ends));
+});
+
+test('mounts: wikilink mode needs no Markdown link; the hub may use [[<mount>/INDEX]]', () => {
+  const { b } = mountFixture({ links: 'wikilink', hub: '- [[lib/INDEX|Library]]\n' });
+  check(b, 0, ['3 nodes in mount `lib`, 1 link(s) into it']);
+});
+
+test('mounts: a bare [[stem]] never reaches a mount, and a qualified link never lands on an own node of that name', () => {
+  const bare = mountFixture({ body: 'See [[alpha]].' });
+  fs.renameSync(path.join(bare.b, 'knowledge', 'alpha'), path.join(bare.b, 'knowledge', 'area'));
+  write(bare.b, 'knowledge/INDEX.md', fs.readFileSync(path.join(bare.b, 'knowledge', 'INDEX.md'), 'utf8').replace(/alpha\/_index/g, 'area/_index'));
+  check(bare.b, 1, ['broken wikilink: [[alpha]]']);
+  const same = mountFixture({ body: 'See [[lib/techniques/node-two]].' });
+  check(same.b, 1, ['broken wikilink: [[lib/techniques/node-two]]']);
+  const g = mountGraph(same.b);
+  assert(g.unresolvedCount === 1 && g.mountEdges.length === 0, `unresolved ${g.unresolvedCount}`);
+});
+
+test('mounts: a wrong-case or climbing path into a mount is broken', () => {
+  check(mountFixture({ body: 'See [[lib/techniques/Alpha]].' }).b, 1, ['broken wikilink: [[lib/techniques/Alpha]]']);
+  check(mountFixture({ body: 'See [[lib/../lib/techniques/alpha]].' }).b, 1, ['broken wikilink: [[lib/../lib/techniques/alpha]]']);
+});
+
+test('mounts: an own node may supersede a mounted one; the edge counts and nothing asks to archive it', () => {
+  const { b } = mountFixture({ body: '' });
+  write(b, 'knowledge/alpha/node-one.md', node('Node one', 'Relates to [[node-two]].', [
+    'description: Node one', 'type: concept', 'status: active', `updated: ${TODAY}`, 'tags: [ci]', 'supersedes:', '  - "[[lib/techniques/alpha]]"']));
+  const r = check(b, 0, ['0 error(s), 0 warning(s)', '1 link(s) into it']);
+  assert(!/archive/i.test(r.out), tail(r.out));
+  assert(mountGraph(b).mountEdges[0].type === 'supersedes', 'typed edge lost its type');
+});
+
+test('mounts: missing, unmarked, outside the repository, absolute or inside the brain are errors', () => {
+  check(mountFixture({ mounts: '[../nowhere]' }).b, 1, ['mount "../nowhere": folder not found']);
+  const plain = mountFixture({ mounts: '[../docs]' });
+  write(plain.repo, 'docs/INDEX.md', '# Just docs\n');
+  check(plain.b, 1, ['mount "../docs": not a node store']);
+  const out = mountFixture();
+  const other = path.basename(tmp('mount-outside'));
+  copyDir(out.lib, path.join(path.dirname(out.repo), other, 'lib'));
+  write(out.b, 'BRAIN.md', `---\nlinks: both\nmounts: [../../${other}/lib]\n---\n# Brain\n`);
+  check(out.b, 1, ['outside the repository']);
+  check(mountFixture({ mounts: `["${path.resolve('/lib')}"]` }).b, 1, ['must be relative']);
+  const inside = mountFixture({ mounts: '[lib]' });
+  copyDir(inside.lib, path.join(inside.b, 'lib'));
+  check(inside.b, 1, ['overlaps the brain']);
+  check(mountFixture({ mounts: '[../LIB]' }).b, 1, ['mount "../LIB"']);
+});
+
+test('mounts: two brains that mount each other are refused, without a loop', () => {
+  const { repo, b } = mountFixture({ mounts: '[../other]' });
+  copyDir(b, path.join(repo, 'other'));
+  write(repo, 'other/BRAIN.md', '---\nmounts: [../.synaptic]\n---\n# Other brain\n');
+  check(b, 1, ['mount "../other": not a node store']);
+});
+
+test('mounts: a symlink cannot bring a folder from outside the repository', () => {
+  if (process.platform === 'win32') return; // creating a symlink needs a privilege there
+  const { repo, lib, b } = mountFixture({ mounts: '[../linked]' });
+  const away = path.join(tmp('mount-away'), 'linked');
+  copyDir(lib, away);
+  fs.symlinkSync(away, path.join(repo, 'linked'));
+  check(b, 1, ['outside the repository']);
+});
+
+test('mounts: two mounts with one name, or a mount named like a cluster, are errors', () => {
+  const twice = mountFixture({ mounts: '[../lib, ../vendor/lib]' });
+  copyDir(twice.lib, path.join(twice.repo, 'vendor', 'lib'));
+  check(twice.b, 1, ['mount "../vendor/lib": the name "lib" is already taken']);
+  const cluster = mountFixture({ mounts: '[../alpha]' });
+  copyDir(cluster.lib, path.join(cluster.repo, 'alpha'));
+  check(cluster.b, 1, ['mount "../alpha": the name "alpha" is already taken']);
+});
+
+test('mounts: the hub must link each mount, and only a brain may declare one', () => {
+  check(mountFixture({ hub: '' }).b, 1, ['mount `lib` is not linked from knowledge/INDEX.md']);
+  check(storeFixture(['synaptic: store', 'links: markdown', 'exclude: [payloads]', 'mounts: [../x]']), 1, ['mounts belongs in a BRAIN.md']);
+});
+
+test('mounts: a defect inside the mount is its owner\'s; --deep reports it, in either argument order', () => {
+  const { lib, b } = mountFixture();
+  write(lib, 'styles/gamma.md', node('Gamma', 'See [gone](missing.md).'));
+  const r = check(b, 0);
+  assert(!/missing\.md/.test(r.out), tail(r.out));
+  for (const args of [[b, '--deep'], ['--deep', b]]) {
+    const deep = tool('check.js', args);
+    assert(deep.code === 1 && deep.out.includes('broken Markdown link: missing.md') && /Summary: 0 error\(s\), 0 warning\(s\), 1 mount failed\s*$/.test(deep.out), tail(deep.out));
+  }
+});
+
+test('mounts: without mounts, --deep and an empty key print the same bytes', () => {
+  const b = validBrain();
+  const plain = check(b, 0).out;
+  assert(tool('check.js', [b, '--deep']).out === plain, '--deep changed a brain without mounts');
+  write(b, 'BRAIN.md', `---\nmounts: []\n---\n${fs.readFileSync(path.join(b, 'BRAIN.md'), 'utf8')}`);
+  assert(check(b, 0).out === plain, 'an empty mounts key changed the output');
+});
+
 test('check.js: a folder with BRAIN.md and an INDEX.md declaring a store is an error', () => {
   const s = storeFixture();
   write(s, 'BRAIN.md', '# Stray brain\n');
