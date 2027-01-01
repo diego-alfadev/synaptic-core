@@ -5,9 +5,13 @@ triggers or tools. At setup, you pick a working mode that matches what that envi
 allows and verifies.
 
 For the full formal contract, capability matrix and release gates, see
-[the operating model](docs/OPERATING-MODEL.md).
+[the operating model](docs/OPERATING-MODEL.md). Browse all user guides from [Docs home](docs/README.md).
 
 ## The daily loop
+
+<p align="center">
+  <img src="docs/assets/synaptic-lifecycle.svg" alt="Five-step Synaptic lifecycle: install one skill, set up the brain, work normally, consolidate on request, resume and share" width="100%">
+</p>
 
 1. **Boot (small and bounded).** At session start the agent reads one short file:
    `.synaptic/BRAIN.md`. It does not load the whole brain.
