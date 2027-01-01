@@ -101,5 +101,9 @@ try{
     for(const raw of ['../secret.md','/etc/passwd.md','knowledge/a\nFORGED_LINE.md']){const r=spawnSync(process.execPath,[cli,mixed,'read',raw,'--no-sqlite'],{encoding:'utf8'});assert.equal(r.status,1);assert.match(r.stderr,/^[A-Z_]+\n$/,JSON.stringify(r.stderr));}
     const ok=spawnSync(process.execPath,[cli,mixed,'status','--no-sqlite'],{encoding:'utf8'});assert.equal(ok.status,0,ok.stderr);assert.equal(JSON.parse(ok.stdout).skipped.length,6);
   });
+  test('optional capture preserves the journal with and without a provider',()=>{
+    const suite=spawnSync(process.execPath,[path.join(__dirname,'memory-log.test.js')],{encoding:'utf8'});
+    assert.equal(suite.status,0,suite.stderr || suite.stdout);
+  });
   console.log(`1..${count}`);
 }finally{for(const p of ports){try{p.close();}catch(_){}}fs.rmSync(temp,{recursive:true,force:true});}

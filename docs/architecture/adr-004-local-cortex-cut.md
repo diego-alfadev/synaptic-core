@@ -35,6 +35,15 @@ behaviour twice in shell would grow the existing maintenance cost.
 8. Use a host-neutral benchmark contract, synthetic fixtures and deterministic dry-run checkers.
    No paid batch and no comparison claim across changed models/settings.
 
+## Subsequent work
+
+The separate [MemoryLog command](../concepts/memory-log.md) implements the deferred capture
+path without changing the original read-only MCP decision. The journal is written first;
+only explicitly selected events are replayable to Engram. No provider retention sweep runs.
+
+[Simplicity Guardrail](../concepts/simplicity-guardrail.md): *MemoryLog command · optional, yes · files-only path intact,
+yes: the direct journal edit · schema unchanged, yes*.
+
 ## Scope and exit criteria
 
 Local checkpoint: complete CORE candidate, conformance fixtures, CLI, lexical retrieval, real stdio
