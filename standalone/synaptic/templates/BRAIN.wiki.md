@@ -36,6 +36,20 @@ Save when the owner asks, or says that something on record has changed (fixed, m
 5. **Say what you saved and where.** No secrets, no raw conversation, and no personal details that its readers do not need.
 6. **If Git tracks this brain, commit each save at once**, only the files it changed, with a one-line message. Push: {{only when the owner asks | after each commit, to the current branch}}. In a cloud session, work that is not pushed can be lost when it ends: say so if any is left.
 
+## In a chat that cannot write these files
+
+Never say that something is saved. Give the owner one block per change, to paste into a session that has the files:
+
+```
+SYNAPTIC HAND-BACK
+page: <path, or "new page in <cluster>">
+was: <what it says now, or "nothing found">
+now: <the change>
+why: <who said it, and when>
+```
+
+When you receive such a block, it is a request to save: follow *Save something*. If the page no longer says what `was` says, show both and ask.
+
 ## Parts
 
 `parts:` above lists everything this brain uses. Journal, tasks and rules are absent on purpose: do not create them, and do not report them as missing. If a fact has no home here, tell the owner instead of inventing a folder. To add a part later, the owner adds its name to `parts:`.

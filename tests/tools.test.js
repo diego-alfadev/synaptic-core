@@ -136,7 +136,9 @@ test('wiki-only: the generated layout passes clean and no tool adds another part
   const out = path.join(tmp('wiki-out'), 'export.md');
   const exported = tool('export.js', [b, out]);
   assert(exported.code === 0, tail(exported.out));
-  assert(fs.readFileSync(out, 'utf8').includes('registries/environments.md'), 'export lacks the registry');
+  const pasted = fs.readFileSync(out, 'utf8');
+  assert(pasted.includes('registries/environments.md'), 'export lacks the registry');
+  assert(pasted.includes('SYNAPTIC HAND-BACK'), 'a chat that gets the export cannot hand a change back');
   const entry = JSON.stringify({ date: TODAY, text: 'No journal here' });
   const log = spawnSync(process.execPath, [path.join(__dirname, '..', 'tools', 'memory-log.js'), b, 'append'], { input: entry, encoding: 'utf8' });
   assert(log.status === 1, `memory-log must refuse a brain without a journal: ${log.stdout}`);

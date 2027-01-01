@@ -182,6 +182,8 @@ other tools already handle tasks and session memory. The rest of this file appli
 - **Close:** tell the owner how others use it: they open an agent in this folder. How the folder reaches
   them (repository, shared folder, copy) is the owner's choice. In a Git repository, offer to commit the new
   brain: from then on, each save is its own commit. On a no, Git does not track it and nothing is committed.
+  For a chat, the owner attaches the single file that `tools/export.js` makes, and makes a new one after changes;
+  what the chat wants to save comes back as the blocks described in `BRAIN.md`.
 
 ```
 <!-- BEGIN:SYNAPTIC -->
