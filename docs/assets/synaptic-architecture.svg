@@ -17,7 +17,7 @@
 
     <rect x="60" y="166" width="300" height="58" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
     <text x="210" y="191" text-anchor="middle" fill="#1e3a8a">knowledge/INDEX.md</text>
-    <text x="210" y="212" text-anchor="middle" font-size="13" font-weight="400" fill="#1d4ed8">hub map-of-content / the 7 clusters</text>
+    <text x="210" y="212" text-anchor="middle" font-size="13" font-weight="400" fill="#1d4ed8">hub map-of-content / your topic clusters</text>
 
     <rect x="60" y="262" width="300" height="58" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
     <text x="210" y="287" text-anchor="middle" fill="#1e3a8a">{cluster}/_index.md</text>
@@ -47,7 +47,7 @@
 
     <rect x="440" y="298" width="500" height="54" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
     <text x="464" y="322" fill="#78350f">harness/</text>
-    <text x="464" y="341" font-size="13" font-weight="400" fill="#92400e">conventions / guardrails / skills - deployed, not loaded</text>
+    <text x="464" y="341" font-size="13" font-weight="400" fill="#92400e">conventions &amp; guardrails - deployed, not loaded</text>
 
     <rect x="440" y="364" width="500" height="54" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
     <text x="464" y="388" fill="#334155">journal/ + playgrounds/</text>
