@@ -1,4 +1,8 @@
-# Enter the 1.7.2 upgrade from an older engine
+# Enter a 1.7.2+ upgrade from an older engine (including v1.8.1)
+
+> Active entry instruction for engines **older than 1.7.2** (such as `1.0`–`1.7.1`) upgrading to
+> **v1.7.2 or any later v1.x release, including v1.8.1**. The filename is kept stable so existing
+> release links keep working.
 
 This is an instruction the owner gives to the existing agent, before invoking the installed
 `/synaptic-upgrade`. It is not an installer. It needs one owner-selected complete package and

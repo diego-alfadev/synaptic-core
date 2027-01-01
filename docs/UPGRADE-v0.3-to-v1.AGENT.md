@@ -541,5 +541,6 @@ going — none of them means the migration or the brain is broken. Four known go
 - If you have Node, the fast path is: Step 0B fetch tools → `migrate.js` (Step 3) → `check.js` (Step 6)
   → `graph.js` before/after for the report. The agent does Phases C, 5, 7, 8 regardless.
 - The three things most likely to bite a **shared** brain are baked into the runbook as hard gates:
-  the **freeze + delta-reconcile** (Step 7), the **multi-repo detection patch** (Step 5B.c), and the
-  **content-conservation gate** (Steps 4 + 6). Do not skip them on a team brain.
+  the **freeze + delta-reconcile** (Step 7), the **user-level pointer / bridge-first detection**
+  (Step 5B — no manual skill patch needed), and the **content-conservation gate** (Steps 4 + 6). Do
+  not skip them on a team brain.

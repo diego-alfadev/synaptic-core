@@ -1,3 +1,5 @@
+> **Historical release notes (v1.4.0).** For the current release see [RELEASE-NOTES.md](../RELEASE-NOTES.md). Do not run an old pre-1.7.2 `/synaptic-upgrade` directly; follow [UPGRADING.md](../UPGRADING.md).
+
 # Synaptic v1.4.0
 
 **Turn your daily work into a brain your agent can actually use. Plain files. Zero runtime. Any agent.**

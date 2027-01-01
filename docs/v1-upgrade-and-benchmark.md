@@ -1,3 +1,5 @@
+> **Historical pilot runbook (v1.0) — superseded by [UPGRADING.md](../UPGRADING.md) and [docs/UPGRADE-v0.3-to-v1.AGENT.md](UPGRADE-v0.3-to-v1.AGENT.md).** Kept for historical context only. Do not use for live upgrades: do not delete `_migration-staging/` during Phase C, and note that `tools/deploy.js` writes `BEGIN:SYNAPTIC-RULES` only (not `BEGIN:SYNAPTIC`).
+
 # v1 Upgrade + Benchmark + Export — paste-to-your-agent runbook
 
 > One self-contained runbook you paste to your coding agent to: **(1)** upgrade your brain to v1 **on a
