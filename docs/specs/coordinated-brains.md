@@ -86,7 +86,8 @@ brain. That settles **capture**. It does not say where a fact useful to both sho
 `tasks/INDEX.md` and its own `P<n>` / `T<n>` sequence. What it lacks is whose a row is. A task row's
 `from` holds only `P<n>` or `—`, so it cannot name who ordered it. A proposal row's `from` is free
 provenance, so a request that crosses can enter as a **proposal** in the receiving brain, `from` naming
-who asks; it becomes a `T<n>` there only if that owner approves. No new field is needed.
+who asks; it becomes a `T<n>` there only if that owner approves. Peers need no new field; one brain
+with several owners does (section 5).
 
 **The smallest gap** is an agreement, not a mechanism: a written place for *who keeps which kind of
 knowledge* and whose a task is, and a shape for a pointer whose target may be out of reach.
@@ -95,9 +96,9 @@ knowledge* and whose a task is, and a shape for a pointer whose target may be ou
 
 **A. A playbook and one homes table.** A short reference file for peers, reusing the promotion steps
 that do not depend on git. Each brain keeps a small registry: kind of knowledge, home, when to open
-it, date last confirmed; the more public brain lists only kinds it may name. A pointer is a line of prose with an opaque locator
-(`<brain-id>:<path>@<commit>`), not a link: a link leaving the repository breaks in every other
-checkout, and `check` reports it as an error when that link mode is on.
+it, date last confirmed; the more public brain lists only kinds it may name. A pointer is a line of
+prose with an opaque locator (`<brain-id>:<path>@<commit>`), not a link: a link leaving the repository
+breaks in every other checkout, and `check` reports it as an error when that link mode is on.
 
 **B. A third home that both read.** Shared knowledge moves to a node store with a named owner, which
 both repositories inherit by git. This is the parent and child design used twice: the promote playbook
@@ -134,7 +135,29 @@ vocabulary is frozen, and a target in another repository cannot be resolved.
 Guardrail line ([simplicity guardrail](../concepts/simplicity-guardrail.md)): *peer playbook and homes
 table · files-first and optional: yes · files-only path intact: yes · schema unchanged: yes.*
 
-## 5. What must be seen first, and where it could fit
+## 5. Several owners in one brain
+
+Peers keep two lists. When several people order work in **one** brain, the same rule (a task follows who
+ordered it) needs the owner on the row. All of this section is `inferred`: a mode that stays off, and
+costs nothing, until use shows a second person.
+
+| Step | Proposal |
+|---|---|
+| Notice | Someone says a request is another person's, a proposal's `from` names one, or a new git author appears. These are hints, not proof: one person can commit under two names, and an agent commits as whoever runs it |
+| Ask once | The agent asks the brain's owner and records the answer, a *no* included, as one `Task owners:` line in `BRAIN.md`. Same pattern as external-owner mode (contract §6): decided on first detection, never inferred per session |
+| Turn on | `tasks/INDEX.md` gains an optional `owner` column: **who ordered the task** and may close or drop it, not who carries it out. In a brain others can read, a role or handle, not a personal name |
+| Old rows | An empty `owner` reads as unknown. It is never guessed; the owner fills it when the row is next touched |
+| Read | "What waits for me" lists that person's rows, then the unknown ones apart, so none is hidden |
+
+Ids stay one sequence for the brain. Two branches can still take the same `T<n>`; `check` reports the
+duplicate after the join. It finds columns by name, so an `owner` column already passes today
+(tried on a synthetic brain), but nothing reads it yet. Owners are a label, not permissions: who may
+change what stays with the autonomy tiers and the repository's access rules.
+
+Guardrail line: *owner column and `Task owners:` line · files-first and optional: yes · files-only path
+intact: yes · schema unchanged: yes.*
+
+## 6. What must be seen first, and where it could fit
 
 | Before building | Evidence needed |
 |---|---|
@@ -142,8 +165,8 @@ table · files-first and optional: yes · files-only path intact: yes · schema 
 | An answer to principle 14 | Real cases where the pointer was not enough because the other brain was out of reach, and what a dated copy would have cost |
 | A way to thin doubles (16) | One thinning pass with fixed questions before and after, and no answer lost |
 | Any check (C) | Dead pointers or doubles that caused a wrong answer, that reading did not catch, and that a tool could have |
-| An owner column for tasks | Rows still land on the wrong list with principles 19 to 21 in use, or one list must serve two owners by design |
-| A check on task ownership | That column exists and is kept filled, and misplaced rows still pass the reading by hand; without the column a check has nothing to compare |
+| Several owners in one brain (section 5) | One real brain where two people order work: the question is asked once, at the right moment, and the column stays filled without reminders |
+| A check on task ownership | That column is kept filled, and misplaced rows still pass the reading by hand; without it a check has nothing to compare |
 
 If the homes table is not kept up during the trial, or most knowledge turns out to need both homes,
 the recommendation is wrong and this note should be revised before anything ships.
@@ -152,6 +175,7 @@ the recommendation is wrong and this note should be revised before anything ship
 |---|---|
 | A | A 1.x minor after the trial; it needs neither mounts nor a schema change |
 | B | Possible today with existence-checked links; planned mounts would add edges |
+| Several owners | A later 1.x minor, apart from A; the shared team brain in the ROADMAP would build on it |
 | C | Not before the mounts work, as optional Cortex tooling; no version proposed |
 
 Multi-brain coexistence stays deferred to v2.0. Peers neither need it nor bring it forward.

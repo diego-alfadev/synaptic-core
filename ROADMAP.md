@@ -130,8 +130,9 @@ The v1 file contract (frontmatter + tags + INDEX + `[[wikilinks]]` + registries)
 
 **Related, not scheduled:** two brains with different owners, each in its own workspace, that share
 knowledge. The draft note [Coordinated brains](docs/specs/coordinated-brains.md) proposes one home for
-each kind of knowledge and a pointer in the other brain, and lists what must be seen before anything is
-built.
+each kind of knowledge and a pointer in the other brain, keeps each task with whoever ordered it
+(including several owners in one brain, as a mode that turns on with use), and lists what must be seen
+before anything is built.
 
 ### Engram-style searchable journal — **Cortex**
 
