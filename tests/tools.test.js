@@ -989,6 +989,25 @@ test('check.js: a wrong-case typed-edge path is an error; a missing one keeps th
   assert(!/case differs/.test(r.out), `a missing target was reported as a case mismatch\n${tail(r.out)}`);
 });
 
+// --- session memory: the sentence an owner adds to BRAIN.md --------------------------------------------
+test('session memory: the sentence fits the Cadence paragraph, adds no line or finding, and is not in the template', () => {
+  const hooks = fs.readFileSync(path.join(ROOT, 'standalone/synaptic/references/capture-hooks.md'), 'utf8').replace(/\r\n/g, '\n');
+  const found = hooks.match(/```text\n +(\*\*Session memory: [^\n]+)\n +```/);
+  assert(found, 'capture-hooks.md: the session-memory sentence is missing or takes more than one line');
+  const template = fs.readFileSync(path.join(TEMPLATES, 'BRAIN.md'), 'utf8').replace(/\r\n/g, '\n');
+  assert(!template.includes('**Session memory'), 'the shipped template carries the optional sentence');
+  const lines = template.trimEnd().split('\n');
+  const cadence = lines.flatMap((l, i) => (l.includes('**Cadence:**') ? [i] : []));
+  assert(cadence.length === 1, `expected one Cadence paragraph in the template, found ${cadence.length}`);
+  const b = validBrain();
+  write(b, 'BRAIN.md', lines.join('\n'));
+  const before = check(b, 0).out;
+  lines[cadence[0]] += ` ${found[1]}`;
+  write(b, 'BRAIN.md', lines.join('\n'));
+  const after = check(b, 0).out;
+  assert(after === before, `the sentence changed check.js output\n--- before\n${tail(before)}\n--- after\n${tail(after)}`);
+});
+
 // --- done ----------------------------------------------------------------------------------------------
 for (const d of scratch) { try { fs.rmSync(d, { recursive: true, force: true }); } catch (_) { /* best effort */ } }
 console.log(`1..${n}`);

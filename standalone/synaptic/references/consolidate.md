@@ -32,7 +32,7 @@ deployed copy exists); the steps below name the action, and that table sets its 
 
 ## Step 1 — Classify (scan the journal AND playground artifacts)
 
-Read **two sources**, not one:
+Read **every source below that exists**, not only the journal:
 
 1. `journal/_current.md` — session breadcrumbs (and, in an older brain without `tasks/INDEX.md`,
    the **Active playgrounds** section), plus the work-item indexes when they exist: `tasks/INDEX.md`
@@ -45,6 +45,22 @@ Read **two sources**, not one:
    distils **durable conclusions** from these and **leaves the scratch unpromoted**; it does not promote raw working material wholesale. (See *Playground
    Artifact Scan* below for the discipline that keeps unfinished/outdated artifacts out — the
    "email" lesson: distil the conclusion, discard the draft.)
+
+3. **The attached session memory, only if `BRAIN.md` has a `**Session memory:` rule and its tools are in this session**
+   (`references/capture-hooks.md`, *Session memory beside the journal*). Use it read-only: never edit, mark
+   or delete a note here. Read its recent context for the current project, then search for what the Resume
+   Anchor, the Watch List, the open tasks and the touched files name, starting at the last
+   `consolidated:` line that says this tool was read. Open in full the notes that look durable and have no
+   node yet, and classify them like any other item. This finds most of what is new, not all: say so in
+   the report instead of claiming completeness.
+   - Take only this brain's work; leave out what cannot be attributed to it. A personal or confidential
+     note enters a shared or public brain only with the owner's word.
+   - The node states the fact and its reason. Others cannot open the tool, so a note number is never the
+     only `source:`; use the session date, a file or a commit.
+   - Afterwards leave one line in the journal Log, `consolidated: <date> ({tool} read)`. The line may come
+     from another computer with its own store: if notes here look unread, look further back.
+   - Tools missing or failing → skip this source, say so, and write the line without `({tool} read)`, so the
+     next run still looks at those notes.
 
 For every item, assign one of the following destinations:
 
@@ -300,8 +316,9 @@ Consolidate keeps the work-item indexes honest (formats: `references/contract.md
 
 After routing all items:
 
-1. Rewrite `journal/_current.md` keeping only three sections:
-   - **Resume Anchor** — where work stopped, next step, and the one-line pointer to `tasks/INDEX.md`
+1. Rewrite `journal/_current.md` keeping only its title, a session-memory line under it if there is one,
+   and three sections:
+   - **Resume Anchor** — where work stopped (with its date and time, if it has them), next step, and the one-line pointer to `tasks/INDEX.md`
      (an older brain without the index keeps its updated active-playground list here).
    - **Watch List** — open questions and risks; carry forward unresolved items.
    - **Log** — dated one-liners: decisions, consolidation events (keep narrative thread; discard detail).

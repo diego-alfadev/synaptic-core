@@ -75,7 +75,7 @@ an explicit request.
 A brain's capture hooks run only in sessions where its folder is the primary folder. For any other
 brain, capture is manual:
 
-- journal breadcrumbs;
+- journal breadcrumbs (in full, also when the brain has a session memory attached);
 - playgrounds;
 - `/synaptic-consolidate` before the session ends or compacts.
 

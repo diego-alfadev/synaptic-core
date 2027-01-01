@@ -113,8 +113,8 @@ Follow `references/host-setup.md` for this transaction; a hook recipe alone is n
 > | **Hook-less** | **none** | Step 9b reports yield **unknown**; low capture is made **VISIBLE, not prevented** |
 >
 > The activity marker is **proof-of-life + the yield-audit denominator ONLY** — it is **not** semantic
-> capture, and it is **not** the artifact a future Cortex MemoryLog mirrors (that is the semantic
-> breadcrumb in `journal/_current.md` — see the dual-write note below).
+> capture (that is the breadcrumb in `journal/_current.md`, or an attached session memory — see
+> *Session memory beside the journal* below).
 >
 > **Migration (v1.4.0 → v1.5.0).** The v1.4.0 boot heartbeat wrote `- boot: …` **into
 > `journal/_current.md`**. v1.5.0 moves the boot event into the activity log so there is **ONE
@@ -143,9 +143,9 @@ Follow `references/host-setup.md` for this transaction; a hook recipe alone is n
 >
 > This is the **discipline** stolen from Engram's mandatory `mem_session_summary`
 > (Goal/Discoveries/Accomplished/Next-Steps/Files) — **not** its engine: no SQLite, no MCP, no runtime,
-> no Engram dependency. It is plain text an agent writes to a file the host already has. A future
-> **Cortex-mode Engram MemoryLog backend (v2.0)** would supersede this file-journal where a runtime is
-> present; this protocol is the **CORE floor** and stands on its own with **zero runtime** (I3).
+> no Engram dependency. It is plain text an agent writes to a file the host already has. This protocol
+> is the **CORE floor** and stands on its own with **zero runtime** (I3). Where the owner attached a
+> session memory, it narrows to a handoff: *Session memory beside the journal* below.
 >
 > **Anti-verbosity discipline (binding — the journal is bounded working-memory, not an archive).** The
 > session summary is a **concise structured summary, never a "bible."** Four standing rules:
@@ -271,32 +271,51 @@ Follow `references/host-setup.md` for this transaction; a hook recipe alone is n
 > Where (a0) cannot be deployed, say so plainly in the wiring report and fall back to layer (a) as
 > best-effort semantic capture + the Step-9b *unknown-yield* posture.
 
-> **Dual-write note (forward contract for a future Cortex MemoryLog).** If a runtime working-memory
-> provider is ever wired (Cortex-tier; e.g. an Engram-class MemoryLog), what it must **mirror into the
-> brain** is the **semantic journal in `journal/_current.md`** — at **BOTH granularities**, because the
-> provider's `append()` is per-entry while a structured summary is only due at a boundary:
->
-> 1. **Per-entry / per-turn:** each `append()` mirrors as a **terse one-line breadcrumb** (layer (a)
->    granularity) into `journal/_current.md`.
-> 2. **Per session/context boundary:** the **structured 5-field summary** (Goal · Discoveries ·
->    Accomplished · Next-Steps · Files) as described above.
->
-> Mirroring **only** at the boundary is not sufficient: a session could make dozens of `append()` calls
-> and then die before any session boundary is reached — no summary was ever due, so
-> nothing would have been dual-written, and deleting the provider would lose every one of those entries.
-> Both granularities together are what keep the git-tracked record *complete* if the provider is deleted.
->
-> **Promotion state.** A provider's `promoted` / `promoted_at` fields are explicit **only in its own RAM
-> tier**. CORE does **not** gain a journal field for this (that would be a format change): on the CORE
-> side an entry is "promoted" **implicitly** — `/synaptic-consolidate` **removes** it from
-> `journal/_current.md` once it lives in a `knowledge/**` node. Never in the activity marker.
->
-> The layer-(a0) activity log is **not** a mirror target: it is content-free proof-of-life and mirroring
-> it would preserve nothing. This distinction is a CORE contract, not an implementation detail.
-
 > **Breadcrumb cadence (decided, v1.6).** Where the `Stop` hook writes breadcrumbs, the agent writes
 > only at decision points plus the session-boundary summary; with no hook, one line per meaningful
 > turn. The rule's single home is `templates/BRAIN.md` → "Incremental journal breadcrumbs".
+
+### Session memory beside the journal (optional; for example Engram)
+
+The journal is the CORE session memory. An owner may **attach** a tool that does that job better. Then
+what happened lives in that tool, at full strength and by its own instructions: this skill sets no
+limit on what is saved there, repeats none of its rules and asks for no copy. The journal narrows to
+the **handoff** the tool cannot give, because another person, another computer or a cloud session
+cannot open it.
+
+| In the journal | With a session memory attached | Why |
+|---|---|---|
+| A line per decision or event, and the Accomplished lines of the summary | **Not written** | That is the tool's job |
+| Resume Anchor and Watch List | **Kept, overwritten as they change** | Enough to continue without the tool; `/synaptic-handover` and audit read them |
+| `breadcrumb: touched` lines from the `Stop` hook | **Kept as they are** | No agent effort; the rescue counts them |
+| `consolidated:` line in the Log | **Kept** | Tells the next consolidation where to start in the tool |
+
+**Attach** only on the owner's explicit yes: when init offers it (`references/init.md`, Round 1c), or on
+request in an existing brain. Upgrade never offers it. Show both edits first:
+
+1. Append this text, with the tool's name, to the end of the **Cadence** paragraph in the brain's
+   `BRAIN.md`, on the same line (the file has a 110-line budget). The shipped template does not carry it.
+
+   ```text
+   **Session memory: Engram.** When its tools are in this session and the session was started inside this brain's tree, what happened goes there, by its own rules, instead of the lines above. The journal is then only the handoff, enough to continue without that tool: whenever the next step or an open risk changes, and at a wrap-up or right after a compaction, overwrite where work stopped, the next step and the Watch List, with date and time (UTC), and leave the rest of the file as it is. When resuming, read both: for where work stopped, the later one wins. In any other case, or if a save fails, write the journal as usual, still dating where work stopped.
+   ```
+
+2. Add this line under the title of `journal/_current.md`, for an agent that reads the journal first:
+   `> Handoff only when the session memory named in BRAIN.md is available: follow its rule there.`
+
+**Detach** by removing both. Say before attaching:
+
+- The tool keeps what it saves by its own rules, which may be less than every event.
+- Detail that has not reached the wiki exists only in the tool: deleting its store loses it. Consolidate
+  before detaching or deleting; consolidation keeps what deserves to last, so it is not a backup.
+- **Do not attach** it to a shared brain (the others stop seeing the day-to-day lines) or to a user-global
+  one (the tool files notes by project, so consolidating from one folder would miss the rest).
+- A tool qualifies when the agent can save, search and read recent work with it. This skill never
+  creates, moves or configures its store.
+- It is an instruction the agent follows, like every breadcrumb. It has not been measured in real use.
+
+Consolidation reads the tool as one more source (`references/consolidate.md`, Step 1). The layer-(a0)
+activity log does not change: it is content-free proof-of-life.
 
 **Honest limits (do not overclaim — v1-final §5.9, §9.1):**
 - **No agent has native idle detection.** This is **passive, event-driven** capture on hook-capable
@@ -347,8 +366,7 @@ is **not** governed by `capture_policy`:
 > for what must survive context-loss, not a copy of curated knowledge); and **prune/expire** stale
 > breadcrumbs on consolidate (`references/consolidate.md` Journal Trim — the journal is bounded, not append-forever).
 > Cross-refs the **Simplicity Guardrail** (`docs/concepts/simplicity-guardrail.md`): keep the journal
-> surface small. This is the CORE floor; a future **Cortex-mode Engram MemoryLog backend (v2.0)** would
-> supersede the file-journal where a runtime is present — this protocol needs **none**.
+> surface small. This is the CORE floor and needs **no** runtime.
 
 > **Cadence (decided, v1.6):** where the `Stop` hook writes breadcrumbs, the agent writes only at
 > decision points plus the session-boundary summary. Single home: `templates/BRAIN.md` →

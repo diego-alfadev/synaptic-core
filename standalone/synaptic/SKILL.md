@@ -181,7 +181,8 @@ Knowledge nodes MAY carry an optional `lifecycle: project | area | resource | do
 
 Run only on an explicit `/synaptic-init` or reviewed upgrade/setup request. The procedure — the
 `BEGIN:SYNAPTIC` bridge, skill install, operating-rules deploy, capture hooks, Cursor shim — is
-`references/init.md` (capture hooks: `references/capture-hooks.md`).
+`references/init.md` (capture hooks, or a session memory such as Engram beside the journal:
+`references/capture-hooks.md`).
 All writes outside the brain require a supported adapter naming every destination, fresh
 byte-preserving preimages, an approved exact plan and rollback. Unknown adapters supply user-paste
 instructions only after the leak gate. Host detection itself never authorises a write.
