@@ -154,6 +154,7 @@ test('wiki-only: a second boot template, and the full one keeps every part on', 
   assert(!/`(?:journal|harness|playgrounds|tasks|proposals|templates)\//.test(wiki), 'the wiki template points at a part it lacks');
   assert(/commit each save at once/.test(wiki) && /Push: \{\{only when the owner asks \|/.test(wiki), 'the wiki template lacks its commit rule or the owner\'s push choice');
   assert(!/commit each save/.test(full), 'the commit rule is for knowledge-only brains');
+  assert(/fetch before each save/.test(wiki) && /never force/.test(wiki) && /conversation resumed later/.test(wiki), 'the wiki template lets a session save over newer work');
 });
 
 test('check.js: a missing path exits 1', () => {

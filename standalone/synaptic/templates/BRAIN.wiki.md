@@ -10,7 +10,7 @@ updated: "{{YYYY-MM-DD}}"
 
 # {{BRAIN_NAME}} — Synaptic Brain (knowledge only)
 
-> The only file to read at the start. Open the rest on demand. It works by reading alone: no skill, hook or tool is needed.
+> The only file to read at the start. Open the rest on demand. It works by reading alone: no skill, hook or tool is needed. In a conversation resumed later, get the latest version and read this file again before you answer or save.
 
 **What this brain covers:** {{domain, project or subject}}
 **Owner's role:** {{the owner's function here}}
@@ -34,7 +34,7 @@ Save when the owner asks, or says that something on record has changed (fixed, m
 3. **Fill the frontmatter** of a new page: `description`, `type`, `status`, `updated`, `tags` (copy a neighbour). Use a short kebab-case file name that no other page has.
 4. **Link it** with `[[page-name]]` where it helps, and add one line to its index. A page that no index lists does not exist.
 5. **Say what you saved and where.** No secrets, no raw conversation, and no personal details that its readers do not need.
-6. **If Git tracks this brain, commit each save at once**, only the files it changed, with a one-line message. Push: {{only when the owner asks | after each commit, to the current branch}}. In a cloud session, work that is not pushed can be lost when it ends: say so if any is left.
+6. **If Git tracks this brain, commit each save at once**, only the files it changed, with a one-line message. If it has a remote, fetch before each save and edit the latest version; never put an older copy of a file over it. If a push is rejected, bring the changes, read the affected pages again and redo the edit; never force. Push: {{only when the owner asks | after each commit, to the current branch}}. In a cloud session, work that is not pushed can be lost when it ends: say so if any is left, and call something pushed only after checking it.
 
 ## In a chat that cannot write these files
 
