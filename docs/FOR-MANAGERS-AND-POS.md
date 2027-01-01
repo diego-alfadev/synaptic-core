@@ -18,7 +18,7 @@ An **AI Brain** is a folder of plain text files that holds your team's working k
 | **Cover a key person on leave** | Before they go, capture and verify the knowledge needed for coverage. The covering colleague asks the brain *"who signs off releases?"* and gets the answer — no waiting for the person to come back. |
 | **Reduce the knowledge tax** | Less time reconstructing context after a gap, less documentation drift, less risk that knowledge lives only in one person's head. This depends on useful capture and curation in the selected working mode. |
 
-## What you do NOT need
+## Why it fits low-friction teams
 
 - **Open file format** — Synaptic is MIT licensed. Your assistant and any chosen integrations retain their own costs and access requirements.
 - **A file-based starting point** — an existing permitted assistant can use the brain; tool installation and organisational approval depend on your environment.
@@ -36,6 +36,9 @@ That brief is built **from the files the team already captured** — not written
 
 You do **not** need a coding agent, hooks, or any installation. If you have a plain chat assistant (browser Copilot chat, a desktop assistant), this is the whole path:
 
+0. **Get a brain folder.** Either ask a colleague to share an existing `.synaptic/` folder, or paste
+   the short prompt from the [README Quickstart](../README.md#quickstart) into an assistant that has
+   file access and take the optional 10-minute guided walkthrough (no terminal needed).
 1. **Point your assistant at the brain.** Open or share the `.synaptic/` folder and tell the assistant to read `BRAIN.md`. That is the "install" — no tooling.
 2. **Ask a question to retrieve.** *"Summarize what we decided about the release gate."* The assistant reads the brain's map of contents and answers.
 3. **Ask it to write something down to capture.** After a meeting: *"Add a note — the risk lead now owns release sign-off."* The assistant writes it into the brain as a note.
