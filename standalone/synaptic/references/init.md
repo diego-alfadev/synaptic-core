@@ -27,6 +27,12 @@ then proceed to Round 0. Skip this block entirely if a brain already exists.
 
 Tailor framing to the answer (e.g. "your stack" for project, "your domains" for org).
 
+**Round 0b — Parts:**
+> "Do you want the full brain, or only knowledge: pages and lookup tables, with no journal, tasks or
+> rules? You can add the rest later."
+
+Full is the default. On **only knowledge**, follow *Wiki-only brain* below.
+
 **Round 0.5 — Topology (reach): ONE folder or SEVERAL?**
 > "Do you work in ONE project folder, or across SEVERAL folders? If several, I'll set up ONE global
 > brain that follows you into every folder — you won't have to install it again per folder."
@@ -144,6 +150,40 @@ way."* On **yes**, load `references/day-one.md` and run it (first capture → fi
 vacation-handover "aha"). On **no**, say the brain is ready and stop. Skip this offer entirely on a
 migration/upgrade or when the brain already has nodes. This is an *offered* path, never a gate
 (Simplicity Guardrail, `docs/concepts/simplicity-guardrail.md`).
+
+---
+
+## Wiki-only brain
+
+For a handbook, a subject or a shared reference that people consult and correct, or for an owner whose
+other tools already handle tasks and session memory. The rest of this file applies with these changes:
+
+- **Interview:** Rounds 0, 0.5, 1, 2, 4 and 5. Skip 1b (capture policy) and 3 (rules). The stop
+  condition is scope + one cluster.
+- **Generate:** `BRAIN.md` from `templates/BRAIN.wiki.md`, `knowledge/INDEX.md` with one `_index.md` per
+  cluster, `registries/_index.md`, `references/_index.md` and `references/raw/`. No other folder: a lesson
+  is a page in its cluster, so drop the lessons link from `knowledge/INDEX.md`, and drop any line that
+  points at the brain's own `templates/`. If the owner has no tables or no originals, leave that part out
+  of `parts:` and out of `BRAIN.md`.
+- **Import (Round 5):** choose the route with `references/ingest.md`; the *Save something* steps of
+  `BRAIN.md` replace its Step 3. A source with both prose and tables takes both routes. Keep the
+  original whenever the owner asks, whatever its size.
+- **Wire:** only §a to §a4, with the block below instead of the one in §a. No rules block, hooks, commands,
+  nonce or setup record. Tell the owner in plain words whether their agent should load the block by
+  itself. Do not offer to install the skill (§b): the brain works by reading alone. On
+  VS Code write the block by hand instead of running its helper, which keeps a setup record.
+- **Day-1 offer:** skip it. If nothing was imported, offer to import one document or write the first page.
+- **Close:** tell the owner how others use it: they open an agent in this folder. How the folder reaches
+  them (repository, shared folder, copy) is the owner's choice.
+
+```
+<!-- BEGIN:SYNAPTIC -->
+## Synaptic Brain
+This project has a knowledge-only Synaptic brain at `.synaptic/`. Before answering or changing anything
+about what it covers, read `.synaptic/BRAIN.md` and follow it. Its files are authoritative over any
+agent-native memory.
+<!-- END:SYNAPTIC -->
+```
 
 ---
 

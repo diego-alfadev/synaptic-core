@@ -95,7 +95,8 @@ runs host detection. Do not run old-engine detection or deployment recipes befor
 `carrier_id` is the scope-qualified effective carrier location: `project:<repo-relative-path>` for
 project scope, `user:<logical-user-root-relative-path>` for user scope. Use forward slashes. Hash the canonical UTF-8 text
 `carrier_id + "\n" + declared_harness` with SHA-256; the full lowercase hex digest is `setup_id`.
-Store a new record at `harness/setup/setups/<setup_id>.md`. Existing helper-owned records such as
+Store a new record at `harness/setup/setups/<setup_id>.md`; a brain whose `parts:` leaves out
+`harness` keeps no record, so report the result to the owner instead. Existing helper-owned records such as
 `harness/setup/vscode-<harness>.md` may retain that path and add the same fields in place; do not
 duplicate them or migrate all records. Audit deduplicates by `setup_id`. This is not a profile UUID, binding stamp
 or discovery feature. If carrier/harness cannot be resolved, report limited/unresolved; invent no id.

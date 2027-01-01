@@ -1,0 +1,40 @@
+---
+standard: synaptic-core
+schema_version: 1.0
+name: "{{BRAIN_NAME}}"
+scope: "{{project|role|org|life}}"
+parts: [knowledge, registries, references]
+created: "{{YYYY-MM-DD}}"
+updated: "{{YYYY-MM-DD}}"
+---
+
+# {{BRAIN_NAME}} — Synaptic Brain (knowledge only)
+
+> The only file to read at the start. Open the rest on demand. It works by reading alone: no skill, hook or tool is needed.
+
+**What this brain covers:** {{domain, project or subject}}
+**Owner's role:** {{the owner's function here}}
+
+## Find something
+
+| You need | Open |
+|---|---|
+| How something works, a decision, a how-to, a lesson | `knowledge/INDEX.md` → the cluster's `_index.md` → one or two pages |
+| A record by name or attribute | `registries/_index.md` → one table |
+| A long original document | `references/_index.md` → the file in `references/raw/`, only the part you need |
+
+Say which page an answer comes from. If no page has it, say so.
+
+## Save something
+
+Save when the owner asks, or says that something on record has changed (fixed, moved, sold, a new rule). Otherwise offer it once, when a fact will clearly be needed again. Nothing else is recorded.
+
+1. **Search first.** Update the page or row that already covers it. A change replaces the old value: save it and say what it was. If the two only disagree, or the owner is unsure, show both and ask before changing it.
+2. **Choose one home.** A fact, decision, how-to or lesson → a page in `knowledge/<cluster>/`, one idea per page. A record looked up by attribute → a row in `registries/`. A long original → `references/raw/` plus one line in `references/_index.md`.
+3. **Fill the frontmatter** of a new page: `description`, `type`, `status`, `updated`, `tags` (copy a neighbour). Use a short kebab-case file name that no other page has.
+4. **Link it** with `[[page-name]]` where it helps, and add one line to its index. A page that no index lists does not exist.
+5. **Say what you saved and where.** No secrets, no raw conversation, and no personal details that its readers do not need.
+
+## Parts
+
+`parts:` above lists everything this brain uses. Journal, tasks and rules are absent on purpose: do not create them, and do not report them as missing. If a fact has no home here, tell the owner instead of inventing a folder. To add a part later, the owner adds its name to `parts:`.

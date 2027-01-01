@@ -18,6 +18,7 @@ references/synthesize.md
 references/upgrade-to-v1.md
 references/weave.md
 templates/BRAIN.md
+templates/BRAIN.wiki.md
 templates/MIGRATION_DONE.md
 templates/harness/conventions.md
 templates/harness/guardrails.md

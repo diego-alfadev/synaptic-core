@@ -138,6 +138,8 @@ Does a brain resolve?
 ```
 
 When booting: read `BRAIN.md` only. Load all other files on demand through `knowledge/INDEX.md`.
+If its frontmatter has `parts:`, a part not listed is off on purpose: in every operation, neither
+create it nor report it missing (`references/contract.md` §8, *Parts*).
 Every `references/` and `templates/` path in this file is relative to the folder holding this
 `SKILL.md` (the skill folder), never to the workspace.
 

@@ -22,6 +22,11 @@ Cortex utility; CORE never depends on it — every check here is grep-able by ha
 > **`/synaptic-audit` + `SessionStart`-rescue = the abandonment safety sweep:** on next boot, the
 > rescue hook prints an offer; Step 9 here is the full half-done check that recovers sessions that ended before consolidation.
 
+> **Parts.** If `BRAIN.md` has `parts:`, skip every step that only serves a part it leaves out
+> (`references/contract.md` §8). An absent part is a choice, not a finding:
+> with `journal` off there is no capture-yield or breadcrumb check; with `harness` off, no rules or
+> setup-record drift. A folder that exists but is not listed is one finding, routed to the owner.
+
 Do not auto-fix findings. Surface a prioritised list and route each finding to the procedure that
 treats it. The sole bookkeeping exception is Step 10b's `audit_reported_engine` stamp inside an
 existing brain setup record, when permitted; it changes no wiring, proof, host config or content.

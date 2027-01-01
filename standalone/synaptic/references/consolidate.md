@@ -18,6 +18,11 @@ the Autonomy Tiers table in your deployed rules (source: `harness/guardrails.md`
 the skill default in `references/contract.md` §5 — read it there if no
 deployed copy exists); the steps below name the action, and that table sets its tier.
 
+> **Parts.** If `BRAIN.md` has `parts:`, skip every step that only serves a part it leaves out
+> (`references/contract.md` §8). With `journal` off the source is this session, and only what the
+> owner asked to keep or accepts when offered; there is no Journal Trim. With `tasks` off there are no
+> task, proposal or playground rows: say what has no home.
+
 **Six-step formula** (the capture contract — same algorithm compressed in `BRAIN.md`):
 
 > **Capture policy.** Read `capture_policy:` from `BRAIN.md` frontmatter (`selective` | `balanced` | `capture-all`; default `balanced`, or a custom 1-line rule). It is the **PROMOTION axis** — how aggressively things reach the wiki — and is **orthogonal to the passivity dial** (when capture triggers). It tunes the *threshold* of Step 2 (promotion) and Step 6 (quality gate) — not the steps themselves:
