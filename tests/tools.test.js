@@ -1067,6 +1067,31 @@ test('mounts: a defect inside the mount is its owner\'s; --deep reports it, in e
   }
 });
 
+test('mounts: a store with only warnings passes --deep, however long its report is', () => {
+  const { lib, b } = mountFixture();
+  const old = ['description: Old', 'type: concept', 'status: active', 'updated: 2020-01-01', 'tags: [ci]'];
+  const long = 'x'.repeat(180);
+  let hub = fs.readFileSync(path.join(lib, 'INDEX.md'), 'utf8');
+  const links = [];
+  for (let i = 0; i < 40; i++) links.push(`[l${i}](/${long}/${i})`);
+  for (let i = 0; i < 150; i++) { write(lib, `old/n${i}.md`, node('Old', links.join(' '), old)); hub += `- [n${i}](old/n${i}.md)\n`; }
+  write(lib, 'INDEX.md', hub);
+  const deep = spawnSync(process.execPath, [path.join(TOOLS, 'check.js'), b, '--deep'], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  assert(deep.stdout.length > 1024 * 1024, `the report is too short to prove anything: ${deep.stdout.length}`);
+  assert(deep.status === 0, tail(deep.stdout));
+});
+
+test('mounts: without git, a mount must stay inside the folder that holds the brain', () => {
+  const near = mountFixture();
+  fs.rmSync(path.join(near.repo, '.git'), { recursive: true });
+  check(near.b, 0, ['3 nodes in mount `lib`']);
+  const far = mountFixture({ mounts: '[../../lib]' });
+  fs.rmSync(path.join(far.repo, '.git'), { recursive: true });
+  const nested = path.join(far.repo, 'project');
+  copyDir(far.b, path.join(nested, '.synaptic'));
+  check(path.join(nested, '.synaptic'), 1, ['outside the repository']);
+});
+
 test('mounts: without mounts, --deep and an empty key print the same bytes', () => {
   const b = validBrain();
   const plain = check(b, 0).out;

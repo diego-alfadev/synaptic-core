@@ -116,6 +116,7 @@ function takenNames(brainRoot) {
  */
 function resolveMounts(brainRoot, file, declared, problems) {
   const mounts = [];
+  if (!declared.length) return mounts;
   const taken = takenNames(brainRoot);
   for (const value of declared.map(v => String(v).trim()).filter(Boolean)) {
     const fail = (why) => problems.push({ file, message: `mount "${value}": ${why}` });

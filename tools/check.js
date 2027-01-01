@@ -1201,14 +1201,16 @@ printRetrievalReadiness();
 // A store is linted as its owner would: by its own run, so nothing of the brain's layout leaks in.
 let failedMounts = 0;
 for (const m of deep ? manifest.mounts : []) {
-  const run = spawnSync(process.execPath, [__filename, m.root], { encoding: 'utf8' });
+  const run = spawnSync(process.execPath, [__filename, m.root], { encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 });
   if (run.status !== 0) failedMounts++;
   console.log(`\nMount \`${m.id}\` (--deep):`);
   console.log(`${run.stdout || ''}${run.stderr || ''}`.trim().replace(/^(?=.)/gm, '  '));
+  if (run.status === null) console.log(`  the check did not finish: ${run.error ? run.error.message : run.signal}`);
 }
 
 console.log(`\nSummary: ${totalErrors} error(s), ${totalWarnings} warning(s)` +
   (unverified.length ? `, ${unverified.length} unverified` : '') +
   (failedMounts ? `, ${failedMounts} mount${failedMounts > 1 ? 's' : ''} failed` : ''));
 
-process.exit(totalErrors > 0 || failedMounts > 0 ? 1 : 0);
+// Not process.exit(): it drops what a pipe has not taken yet, which cuts a long report short.
+process.exitCode = totalErrors > 0 || failedMounts > 0 ? 1 : 0;
