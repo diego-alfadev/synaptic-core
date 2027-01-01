@@ -38,7 +38,7 @@ if you prefer no CLI telemetry.
 
 ```text
 Install the Synaptic skill from the latest release at https://github.com/diego-alfadev/synaptic-core/releases/latest
-Use the synaptic-<version>.tar.gz asset (not "Source code"), verify SHA256SUMS, keep any existing brain safe, then run /synaptic-init and tell me what works here.
+Use the synaptic-<version>.tar.gz asset (not "Source code"), verify SHA256SUMS, keep any existing brain safe, then run Synaptic's init and tell me what works here.
 ```
 
 ### 2. Set up your brain
