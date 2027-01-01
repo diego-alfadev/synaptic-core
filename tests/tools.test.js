@@ -154,6 +154,8 @@ test('wiki-only: a second boot template, and the full one keeps every part on', 
   assert(!/`(?:journal|harness|playgrounds|tasks|proposals|templates)\//.test(wiki), 'the wiki template points at a part it lacks');
   assert(/commit each save at once/.test(wiki) && /Push: \{\{only when the owner asks \|/.test(wiki), 'the wiki template lacks its commit rule or the owner\'s push choice');
   assert(!/commit each save/.test(full), 'the commit rule is for knowledge-only brains');
+  assert(/When the owner pastes such a block/.test(wiki) && !/When you receive such a block/.test(wiki), 'a block from anyone would be saved as if the owner had asked');
+  assert(/follow the indexes before you say that it is not recorded/.test(wiki), 'a failed text search would pass for an answer');
   assert(/fetch before each save/.test(wiki) && /never force/.test(wiki) && /conversation resumed later/.test(wiki), 'the wiki template lets a session save over newer work');
 });
 
