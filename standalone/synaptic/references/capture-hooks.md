@@ -113,7 +113,7 @@ Follow `references/host-setup.md` for this transaction; a hook recipe alone is n
 > | **Hook-less** | **none** | Step 9b reports yield **unknown**; low capture is made **VISIBLE, not prevented** |
 >
 > The activity marker is **proof-of-life + the yield-audit denominator ONLY** — it is **not** semantic
-> capture, and it is **not** the artifact a future Cortex MemoryLog mirrors (that is the semantic
+> capture, and it is **not** the artifact an optional MemoryLog mirrors (that is the semantic
 > breadcrumb in `journal/_current.md` — see the dual-write note below).
 >
 > **Migration (v1.4.0 → v1.5.0).** The v1.4.0 boot heartbeat wrote `- boot: …` **into
@@ -143,9 +143,10 @@ Follow `references/host-setup.md` for this transaction; a hook recipe alone is n
 >
 > This is the **discipline** stolen from Engram's mandatory `mem_session_summary`
 > (Goal/Discoveries/Accomplished/Next-Steps/Files) — **not** its engine: no SQLite, no MCP, no runtime,
-> no Engram dependency. It is plain text an agent writes to a file the host already has. A future
-> **Cortex-mode Engram MemoryLog backend (v2.0)** would supersede this file-journal where a runtime is
-> present; this protocol is the **CORE floor** and stands on its own with **zero runtime** (I3).
+> no Engram dependency. Direct file capture is the **zero-runtime CORE floor** (I3). If the owner
+> explicitly selected a MemoryLog adapter, use its single capture operation **instead of** the
+> direct edit. If it reports that nothing was saved (exit 1), write the line directly: the adapter is
+> never the only way in. Do not repeat an entry it did save, and add no separate Engram instruction.
 >
 > **Anti-verbosity discipline (binding — the journal is bounded working-memory, not an archive).** The
 > session summary is a **concise structured summary, never a "bible."** Four standing rules:
@@ -271,9 +272,8 @@ Follow `references/host-setup.md` for this transaction; a hook recipe alone is n
 > Where (a0) cannot be deployed, say so plainly in the wiring report and fall back to layer (a) as
 > best-effort semantic capture + the Step-9b *unknown-yield* posture.
 
-> **Dual-write note (forward contract for a future Cortex MemoryLog).** If a runtime working-memory
-> provider is ever wired (Cortex-tier; e.g. an Engram-class MemoryLog), what it must **mirror into the
-> brain** is the **semantic journal in `journal/_current.md`** — at **BOTH granularities**, because the
+> **Dual-write contract (optional MemoryLog).** A selected runtime provider must **mirror into the
+> semantic journal in `journal/_current.md`** at **BOTH granularities**, because the
 > provider's `append()` is per-entry while a structured summary is only due at a boundary:
 >
 > 1. **Per-entry / per-turn:** each `append()` mirrors as a **terse one-line breadcrumb** (layer (a)
@@ -347,8 +347,7 @@ is **not** governed by `capture_policy`:
 > for what must survive context-loss, not a copy of curated knowledge); and **prune/expire** stale
 > breadcrumbs on consolidate (`references/consolidate.md` Journal Trim — the journal is bounded, not append-forever).
 > Cross-refs the **Simplicity Guardrail** (`docs/concepts/simplicity-guardrail.md`): keep the journal
-> surface small. This is the CORE floor; a future **Cortex-mode Engram MemoryLog backend (v2.0)** would
-> supersede the file-journal where a runtime is present — this protocol needs **none**.
+> surface small. This CORE floor needs **no runtime**. An optional provider never replaces the portable handoff.
 
 > **Cadence (decided, v1.6):** where the `Stop` hook writes breadcrumbs, the agent writes only at
 > decision points plus the session-boundary summary. Single home: `templates/BRAIN.md` →

@@ -7,6 +7,10 @@ assisted baseline; native hooks can add actual event-driven recording. An option
 can curate saved sources when its trigger and persisted result have been demonstrated. These are
 separate capabilities. See the [operating contract](../OPERATING-MODEL.md) for current evidence limits.
 
+Choose **one** capture route. The default is a direct journal edit. The optional
+[MemoryLog command](memory-log.md) performs that edit and, only when selected, saves the
+same semantic record to Engram. It changes neither dial nor the cadence.
+
 ## Dial 1 — the passivity dial: *when* capture triggers
 
 Set it where you like:

@@ -146,6 +146,10 @@ The full list is in [credits and related work](docs/CREDITS.md).
 current-file reads, lexical search and structural status. It uses Node; its disposable index needs
 no model API.
 
+[MemoryLog](docs/concepts/memory-log.md) captures a decision or session handoff once.
+Keep the native journal alone, or also save to a private local Engram history from a source
+checkout. Both routes leave a portable journal. No runtime is required for standalone capture.
+
 The optional [Codex automatic-curation adapter](docs/integrations/codex-curation.md) is under
 preparation. Its native-event acceptance must pass before support is claimed. It curates selected
 saved sources into drafts; unsaved chat facts and wiki promotion are separate work.

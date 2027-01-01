@@ -290,6 +290,12 @@ Consolidate keeps the work-item indexes honest (formats: `references/contract.md
 
 ## Journal Trim
 
+> **Only when a line ends in a MemoryLog comment (`<!-- ml:… -->`).** That line still waits for its
+> copy in the optional provider. Replay before trimming. If that is not possible, trim as usual and
+> keep the marked lines as they are; the budget may be exceeded by those lines alone. Removing the
+> comment gives up the provider's copy, never the journal line: do it only with the owner's yes.
+> Delivered is not promoted.
+
 > **Retention → structure transform (v1.4.0).** Trimming is where the **structured session-summaries**
 > (Goal/Discoveries/Accomplished/Next-Steps/Files — see `references/capture-hooks.md`, "Journal breadcrumb contract") are
 > **distilled into durable wiki knowledge** and the **consumed/stale breadcrumbs are pruned**. A

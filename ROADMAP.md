@@ -134,6 +134,12 @@ each kind of knowledge and a pointer in the other brain, keeps each task with wh
 (including several owners in one brain, as a mode that turns on with use), and lists what must be seen
 before anything is built.
 
+### Episodic providers — local implementation
+
+[MemoryLog](docs/concepts/memory-log.md) supports native journal capture and an optional
+local Engram CLI adapter in the source checkout. Both preserve per-entry and boundary
+handoffs. This is not a deployed host integration or the derived search layer below.
+
 ### Engram-style searchable journal — **Cortex**
 
 **What:** a derived SQLite + FTS5 layer **over the journal** — fast full-text history ("did I solve a ticket like this before?"), change-history queries, and O(log n) lookups, all built from the files.
