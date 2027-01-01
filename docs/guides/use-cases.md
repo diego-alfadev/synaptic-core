@@ -28,7 +28,7 @@ Synaptic uses one plain-Markdown brain format for very different kinds of work. 
 
 - **Who it is for:** teams who already maintain custom `AGENTS.md` / `CLAUDE.md` instructions, persona prompts, Engram, GSD, or ODD task files.
 - **Setup:** L1-only bridge (`<!-- BEGIN:SYNAPTIC -->`). Decline `BEGIN:SYNAPTIC-RULES`, optional hooks, and `/` command stubs during init.
-- **Example:** Your repo already tracks work in `odd/tasks/<feature>.md` and keeps session recall in Engram. You tell init `Task files: owned by ODD at odd/tasks/`. Synaptic leaves your rules, persona, and task files untouched — it only stores durable, human-reviewed knowledge notes and reads external task files in place.
+- **Example:** Your repo already tracks work in `odd/tasks/<feature>.md` and keeps session recall in Engram. You tell init `Task files: owned by ODD at odd/tasks/`. Synaptic leaves your rules, persona, and task files untouched — it only stores durable, human-reviewed knowledge notes and reads external task files in place. After 1.8.1 you can also [attach Engram](advanced.md#coexisting-with-your-own-harness), so the journal holds only a short handoff and consolidation also reads Engram.
 - **Honest limit:** if two instruction layers give conflicting rules, resolve that in your outer harness. Synaptic never overrides your persona or edits text outside its marker block. See [Advanced Setup](advanced.md#coexisting-with-your-own-harness).
 
 ## 4. Research, audits, and synthesis

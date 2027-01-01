@@ -21,6 +21,19 @@ Set it where you like:
 
 Underneath all settings is an **always-on, fixed-cost instruction**: a terse one-line **breadcrumb to the journal** on each meaningful turn (where the `Stop` hook already records the touched files, the agent writes only at decision points plus the session-boundary summary). It lives on disk, so it survives a crash — what only lived in the context window dies; what hit the journal does not. It is *not* governed by `capture_policy`; it is the safety net. It is **best-effort**: an instruction can be skipped. (The ledger has no time of day in its lines; file modification times and a sync service's version history can still reveal timing.) The only mechanical non-empty floor is the activity marker, a content-free line the host itself appends to `journal/_activity/` on hosts that run a shell command on a hook.
 
+### Already using a session memory, such as Engram?
+
+Keep using it at full strength. After 1.8.1 you can also attach it to a brain: the agent is told to keep
+what happened in that tool, and to use the journal only for a short handoff with where work stopped, the
+next step and open questions. When you consolidate, the agent also searches the tool and proposes what
+deserves to last in the wiki. It finds most of what is new, not all.
+
+In a session without the tool, such as one in the cloud, the instruction is to use the full journal.
+Like breadcrumbs, this is best-effort, and it has not been measured in real use. The trade: detail that
+has not reached the wiki exists only in the tool, and consolidating is not a backup. For a brain shared
+with other people, or one personal brain for many projects, leave the journal as it is. To attach it, see
+[Advanced Setup](../guides/advanced.md#coexisting-with-your-own-harness).
+
 ### The honest limit on "passive"
 
 Synaptic supplies no universal idle detector. Event-driven behaviour requires a permitted, enabled

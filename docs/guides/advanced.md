@@ -15,7 +15,7 @@ Synaptic is designed to sit beside your rules and tools without replacing them.
   Read `.synaptic/BRAIN.md` at session start. Commands: /synaptic-init /synaptic-consolidate /synaptic-ingest /synaptic-audit /synaptic-maintain /synaptic-handover (routine: /synaptic-upgrade)
   ```
 
-- **External memory tools (for example Engram):** keep durable, curated decisions in `.synaptic/` and treat external memory indexes as session recall or cache. Files remain the source of truth.
+- **Session memory (for example Engram):** it works beside a brain with no setup. Engram remembers what happened; `.synaptic/` keeps the curated knowledge that should last, and those files remain the source of truth for it. To avoid noting each event twice, you can attach it (not in 1.8.1; it comes with the next release): say *"Use Engram as this brain's session memory"*. The agent shows you one sentence for `BRAIN.md` and one line for the journal; from then on the agent is told to keep only where work stopped, the next step and open questions in the journal, and to use the full journal in sessions without Engram. Consolidating is not a backup of Engram: detail that did not reach a note lives only there. Do not attach it to a shared or user-global brain. See [how capture works](../concepts/capture-and-consolidation.md#already-using-a-session-memory-such-as-engram).
 
 ## Strict release verification (tarball and SHA-256)
 
