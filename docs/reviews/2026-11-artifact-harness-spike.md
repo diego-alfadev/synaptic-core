@@ -1,3 +1,5 @@
+> **Internal historical review artifact (pre-v1.8.1, `2.0.0-rc.1` candidate).** Kept for provenance only — not current user documentation.
+
 # Separate spike — candidate assets and harness contract
 
 Status: requested experiment, not a completed validation. See the

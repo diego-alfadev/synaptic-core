@@ -1,8 +1,12 @@
 # Minimum local Cortex
 
-This is an optional, read-only runtime candidate. Brain Markdown files remain authoritative and the
-CORE skill does not invoke this runtime. No model, network access, service or background daemon is
-required. Existing tools continue to support Node 18; this SQLite cut is tested on Node 24 with FTS5.
+*What this is: the optional, read-only Node CLI and stdio MCP server over a Synaptic brain's current Markdown files, with in-memory or explicit local SQLite/FTS5 search and direct-file fallback.*
+
+This is an optional, read-only local preview. Brain Markdown files remain authoritative; where a
+Cortex surface is already configured and available, the skill prefers it for read-only operations,
+without installing or starting a runtime merely to boot. No model, network access, service or
+background daemon is required. Existing tools continue to support Node 18; this SQLite cut is tested
+on Node 24 with FTS5.
 
 ```sh
 node tools/cortex.js /path/to/.synaptic status
@@ -52,3 +56,10 @@ Implementation contract: [ADR-004](../architecture/adr-004-local-cortex-cut.md).
 `standalone/synaptic/references/contract.md` and `references/audit.md`. See the official
 [MCP stdio](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports) and
 [lifecycle](https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle) specifications.
+
+---
+
+**Related:**
+- [Matrioshka architecture](./architecture-matrioshka.md) — CORE / Cortex / Ecosystem layering
+- [Local-vs-remote data boundary](./local-vs-remote-boundary.md) — why local Cortex adds no new egress
+- Back to the [concepts index](./_index.md) · the [README](../../README.md)

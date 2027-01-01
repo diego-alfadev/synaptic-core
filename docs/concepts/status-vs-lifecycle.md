@@ -74,7 +74,7 @@ The harmonious pairs are obvious; the corners below are where tooling behavior m
 ---
 
 **Related:**
-- [Capture is a dial — and the consolidation formula](./capture-and-consolidation.md) — where the PARA `lifecycle` axis shipped and how capture uses it
+- [Capture is a dial — and the consolidation formula](./capture-and-consolidation.md) — how new notes get captured and consolidated into the brain
 - [Epistemic honesty](./epistemic-honesty.md) — `status`/freshness sits alongside `source`/`confidence` as trust metadata
-- [Simplicity guardrail](./simplicity-guardrail.md) — why both axes stay optional and schema-neutral
+- [Simplicity guardrail](./simplicity-guardrail.md) — why `lifecycle` stays optional and schema-neutral while `status` stays required
 - Back to the [concepts index](./_index.md) · the [README](../../README.md)

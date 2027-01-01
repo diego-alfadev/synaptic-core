@@ -14,7 +14,7 @@ Synaptic exposes a small, deliberately non-overlapping set of verbs. This note l
 | `weave` — propose missing edges + typed-edge proposals (propose-never-write) | part of `cognify` (auto edge-building) | We author edges (propose → confirm); Cognee auto-infers. Same *goal* (graph connectivity), opposite *epistemics* — authored vs inferred (C5). |
 | `synthesize` — write cross-source synthesis nodes | part of `cognify` / retrieval | Generative; no clean Cognee analog. |
 | `maintain` — reconcile `contradicts`/`supersedes`, orphan/cross-link repair, archive-before-delete | `memify` (prune stale, reweight edges by USAGE) | **Partial** — see below. `maintain` already does staleness + reconcile + archive-before-delete; `memify` adds a *usage-reweighting* dimension we do not have. |
-| *(retrieval — deferred to Cortex)* | `search` | Ours is grep/MOC navigation today; QMD-class retrieval is P3. |
+| *(retrieval — CORE grep/MOC; optional Cortex lexical CLI/MCP)* | `search` | CORE uses grep/MOC navigation; optional `tools/cortex.js search` / `brain_search` adds local lexical search. Semantic/QMD-class retrieval remains future Cortex. |
 
 ## The sharpened conclusion on `memify`
 

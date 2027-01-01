@@ -26,7 +26,7 @@ A `.synaptic/` brain has exactly **two planes** and one explicit out-of-scope:
 | Plane | Holds | Test | Load |
 |---|---|---|---|
 | **Wiki** (`knowledge/`, `registries/`, `references/`) | What you **know**: patterns, decisions, playbooks, lessons, lookup tables, external references | "Does the agent *reason over* it?" | On demand via MOC |
-| **Harness** (`harness/`) | How you **work here**: conventions, guardrails | "Does the agent *obey* it?" | Compressed subset in `BRAIN.md`; full depth on demand |
+| **Harness** (`harness/`) | How you **work here**: conventions, guardrails | "Does the agent *obey* it?" | Deployed to outer harness (`AGENTS.md` / `CLAUDE.md`); source read on demand |
 | **OUT — user harness** | Persona, tone, chat-language preference, agent personality | "Is it about how the agent treats *you*?" | Not in the brain at all |
 
 The simple test that sorts any piece of content: **do you reason over it, or do you obey it?** If you reason over it (a decision, a pattern, a lookup table), it is wiki. If you obey it (a commit convention, a guardrail), it is harness. If it is about how the agent treats *you* (tone, personality, what language to chat in), it is neither — it belongs in your outer agent harness.
@@ -44,6 +44,23 @@ The brain stays knowledge-focused; the harness stays rule-focused; portability i
 The single out-of-scope is deliberate and load-bearing. Persona is the one thing that should *not* travel with the knowledge. The brain is the asset that survives a handover, a contractor rotation, the end of a project — it is meant to be picked up by *any* agent, configured however the next person likes. If persona lived inside the brain, every handover would drag one person's preferred tone and personality into the next person's setup. By keeping persona in the outer harness, the knowledge travels clean.
 
 **Your Jarvis stays Jarvis. The brain travels.**
+
+## Worked example — coexisting with your existing `AGENTS.md`
+
+Your own tone, language and workflow rules sit outside the markers and are never overwritten:
+
+```markdown
+# Project rules (yours)
+- Reply concisely. Prefer plain, direct wording.
+- Run the focused test suite before committing.
+
+<!-- BEGIN:SYNAPTIC -->
+## Synaptic Brain
+This project has a Synaptic brain at `.synaptic/`. Before working: read `.synaptic/BRAIN.md`
+and follow its capture contract (files are authoritative over any agent-native memory).
+Commands (synaptic skill): /synaptic-init /synaptic-consolidate /synaptic-ingest /synaptic-audit /synaptic-maintain /synaptic-handover · routine: /synaptic-upgrade
+<!-- END:SYNAPTIC -->
+```
 
 ---
 

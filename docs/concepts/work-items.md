@@ -112,4 +112,5 @@ scratch assets, which cannot be undone without rewriting history.
 
 See also: [Capture is a dial — and the consolidation formula](./capture-and-consolidation.md) ·
 [Matrioshka architecture](./architecture-matrioshka.md) (directory layout) ·
-[Upgrade guide](../../UPGRADING.md).
+[Upgrade guide](../../UPGRADING.md) ·
+Back to the [concepts index](./_index.md) · the [README](../../README.md).
