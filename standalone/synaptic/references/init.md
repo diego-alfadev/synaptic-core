@@ -178,6 +178,10 @@ other tools already handle tasks and session memory. The rest of this file appli
   push its own commits, and write the answer in step 6 of *Save something*; without an answer, `only when
   the owner asks`. Tell the owner that a later session sees only what reached the branch it starts from: a
   change pushed to a session's own branch waits until the owner merges it.
+  If the repository is on GitHub and the owner uses Claude, give them the link with its name filled in,
+  `https://claude.ai/code/new?repo=<owner>/<name>`, to keep on their phone: it opens the Claude app in a new
+  session with the repository chosen. Add `&branch=<branch>` if the brain is not on the default branch. A
+  private repository needs the Claude GitHub App installed on it. The session sees only what was pushed.
 - **Day-1 offer:** skip it. If nothing was imported, offer to import one document or write the first page.
 - **Close:** tell the owner how others use it: they open an agent in this folder. How the folder reaches
   them (repository, shared folder, copy) is the owner's choice. In a Git repository, offer to commit the new
