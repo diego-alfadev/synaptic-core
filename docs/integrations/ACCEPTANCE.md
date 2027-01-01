@@ -1,4 +1,4 @@
-# Host acceptance for the candidate
+# Host acceptance protocol (v1.8.1)
 
 Status: test protocol, not a completed integration claim. Use an isolated synthetic workspace.
 Do not update an editor, enable trust, change global settings or use a real engagement repository
@@ -48,7 +48,7 @@ semantic accuracy, and the local checker is not an independent security boundary
 
 ## Owner-run VS Code pilot
 
-The owner tests in the chosen environment from a clearly labelled GitHub RC after Codex and package
+The owner tests in the chosen environment from a pinned release or release candidate after Codex and package
 preparation. Collect actual editor/distribution, extension/harness and policy constraints then.
 Selecting a model in VS Code does not make another host's hook configuration applicable.
 

@@ -1,5 +1,5 @@
 # Offline benchmark pilot
-Node >=18; no dependencies or model calls. Run from the product repository:
+Node >=18 (tested in CI on Node 24); no dependencies or model calls. Run from the product repository:
 `node bench/run.js --dry-run --ref HEAD`
 Use `--repo <repository>` to select a local source repository explicitly.
 The selected commit's standalone/synaptic bundle is copied into an isolated synthetic workspace.

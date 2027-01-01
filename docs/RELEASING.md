@@ -31,7 +31,7 @@ a release. Locate the run for the full reviewed commit and verify both preparati
 CI run, rather than selecting the latest run by name alone:
 
 ```sh
-gh run list --repo diego-alfadev/synaptic-core --workflow prepare-rc.yml --branch release/rc2-integration --commit <FULL_REVIEWED_COMMIT>
+gh run list --repo diego-alfadev/synaptic-core --workflow prepare-rc.yml --branch <release-branch> --commit <FULL_REVIEWED_COMMIT>
 gh run view <PREPARE_RUN_ID> --repo diego-alfadev/synaptic-core --json headSha,conclusion,workflowName
 gh run list --repo diego-alfadev/synaptic-core --workflow ci.yml --commit <FULL_REVIEWED_COMMIT>
 gh run download <PREPARE_RUN_ID> --repo diego-alfadev/synaptic-core --name synaptic-v1.8.1-prepared --dir ../synaptic-v1.8.1-prepared
@@ -52,7 +52,7 @@ that exists only on a feature branch may not yet be registered through the defau
 merge main merely to make a dispatch button appear. When available, the explicit inputs are:
 
 ```sh
-gh workflow run prepare-rc.yml --repo diego-alfadev/synaptic-core --ref release/rc2-integration -f source_commit=<FULL_REVIEWED_COMMIT> -f version=v1.8.1
+gh workflow run prepare-rc.yml --repo diego-alfadev/synaptic-core --ref <release-branch> -f source_commit=<FULL_REVIEWED_COMMIT> -f version=v1.8.1
 ```
 
 The push preparation route avoids that initial dispatch dependency. Neither route is a publication.
@@ -91,7 +91,7 @@ Use the final full commit supplied in the handoff, not a remembered older candid
 name. In an existing clone on the owner computer:
 
 ```sh
-git fetch origin release/rc2-integration
+git fetch origin <release-branch>
 git show --no-patch --format=fuller <FULL_REVIEWED_COMMIT>
 git switch --detach <FULL_REVIEWED_COMMIT>
 ```
