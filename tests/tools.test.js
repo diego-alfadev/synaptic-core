@@ -511,6 +511,23 @@ test('export.js: --split skips (does not write) a section with no files, and sti
   assert(r.out.includes('Skipped'), `no "Skipped" notice for empty sections\n${tail(r.out)}`);
 });
 
+test('export.js: names the brain and never writes the path of its folder or of the output', () => {
+  const named = validBrain();
+  const unnamed = validBrain();   // its BRAIN.md has no frontmatter
+  write(named, 'BRAIN.md', '---\nstandard: synaptic-core\nname: "River Club"\nscope: "project"\n---\n\n# River Club\n');
+  for (const [b, expected] of [[named, '> Brain: River Club\n'], [unnamed, '> Brain: unnamed\n']]) {
+    const dir = tmp('export-path');
+    assert(tool('export.js', [b, path.join(dir, 'brain.md')]).code === 0, 'single export failed');
+    assert(tool('export.js', [b, path.join(dir, 'part'), '--split']).code === 0, 'split export failed');
+    for (const name of ['brain.md', 'part-core.md', 'part-knowledge.md']) {
+      const md = fs.readFileSync(path.join(dir, name), 'utf8');
+      assert(md.includes(expected), `${name} lacks "${expected.trim()}"\n${md.slice(0, 300)}`);
+      for (const p of [b, path.dirname(b), dir]) assert(!md.includes(p), `${name} contains the path ${p}`);
+    }
+    assert(fs.readFileSync(path.join(dir, 'part-core.md'), 'utf8').startsWith('# Synaptic Brain Export — part-core.md\n'), 'split title is not the file name');
+  }
+});
+
 // --- deploy.js: the harness writer ------------------------------------------------------------------
 function project(withTemplatesHarness) {
   const p = tmp('project');
