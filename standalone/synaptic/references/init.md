@@ -172,9 +172,16 @@ other tools already handle tasks and session memory. The rest of this file appli
   nonce or setup record. Tell the owner in plain words whether their agent should load the block by
   itself. Do not offer to install the skill (§b): the brain works by reading alone. On
   VS Code write the block by hand instead of running its helper, which keeps a setup record.
+- **Cloud sessions** start from a fresh copy of the repository, and their pages name only `CLAUDE.md`. If the
+  owner will use them and there is no `CLAUDE.md`, offer to create one that holds the §a2 import block:
+  here this replaces §a2's "none exists → write nothing". Still no setup record. Ask whether a session may
+  push its own commits, and write the answer in step 6 of *Save something*; without an answer, `only when
+  the owner asks`. Tell the owner that a later session sees only what reached the branch it starts from: a
+  change pushed to a session's own branch waits until the owner merges it.
 - **Day-1 offer:** skip it. If nothing was imported, offer to import one document or write the first page.
 - **Close:** tell the owner how others use it: they open an agent in this folder. How the folder reaches
-  them (repository, shared folder, copy) is the owner's choice.
+  them (repository, shared folder, copy) is the owner's choice. In a Git repository, offer to commit the new
+  brain: from then on, each save is its own commit. On a no, Git does not track it and nothing is committed.
 
 ```
 <!-- BEGIN:SYNAPTIC -->

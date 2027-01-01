@@ -150,6 +150,8 @@ test('wiki-only: a second boot template, and the full one keeps every part on', 
   assert(/^parts: \[knowledge, registries, references\]$/m.test(wiki), 'the wiki template lacks its parts');
   assert(!/^parts:/m.test(full), 'the full template must not carry parts: absent means all');
   assert(!/`(?:journal|harness|playgrounds|tasks|proposals|templates)\//.test(wiki), 'the wiki template points at a part it lacks');
+  assert(/commit each save at once/.test(wiki) && /Push: \{\{only when the owner asks \|/.test(wiki), 'the wiki template lacks its commit rule or the owner\'s push choice');
+  assert(!/commit each save/.test(full), 'the commit rule is for knowledge-only brains');
 });
 
 test('check.js: a missing path exits 1', () => {
