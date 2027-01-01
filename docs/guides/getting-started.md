@@ -6,15 +6,17 @@ Go from zero to a working, plain-Markdown AI brain in about 15 minutes — sensi
   <img src="../assets/synaptic-lifecycle.svg" alt="Five-step Synaptic lifecycle: install one skill, set up the brain, work normally, consolidate on request, resume and share" width="100%">
 </p>
 
-## Five words to keep separate
+## Four words to keep separate
 
 | Word | Meaning |
 |---|---|
-| **Brain** | The `.synaptic/` folder of plain Markdown notes your agent reads and updates. |
+| **Brain** | The `.synaptic/` (or `~/.synaptic/`) folder of plain Markdown notes your agent reads and updates. |
 | **Skill** | The single `synaptic` instruction pack ([`standalone/synaptic/SKILL.md`](../../standalone/synaptic/SKILL.md)) that teaches your agent how to build and maintain a brain. |
-| **Engine** | The versioned release of the skill (currently **`v1.8.1`**), separate from the brain file format (schema **`1.0`**). |
 | **Install** | Putting the `synaptic` skill where your agent can discover it. This creates no brain and touches no notes. |
-| **Set up** | Running `/synaptic-init` to create `.synaptic/` and link it to `AGENTS.md` or `CLAUDE.md`. |
+| **Set up** | Running `/synaptic-init` (or asking *"Set up my Synaptic brain"*) to create the brain folder and link it to `AGENTS.md` or `CLAUDE.md`. |
+
+> **Engine vs brain schema:** the skill's release version (**`v1.8.1`**) is separate from the brain
+> file format (schema **`1.0`**). Upgrading the skill never rewrites your notes.
 
 ## Step 1 — Install the skill (once)
 
@@ -24,9 +26,11 @@ Go from zero to a working, plain-Markdown AI brain in about 15 minutes — sensi
 npx skills add diego-alfadev/synaptic-core@v1.8.1 --copy
 ```
 
-- `--copy` writes real files instead of symlinks (safe on Windows and OneDrive).
+- `--copy` writes real files instead of symlinks (safe on Windows and OneDrive for the **skill** folder; keep any **private multi-client brain** out of cloud-synced or shared repos).
 - Add `--no-telemetry` if you prefer no CLI telemetry.
 - Re-running the same command pins the skill and records the resolved hash in `skills-lock.json`; it does not touch `.synaptic/`.
+- Optional CLI tools (`tools/check.js`, `tools/graph.js`, `tools/cortex.js`) ship in the repository and release tarball, **not** inside `npx skills add`.
+- **Cursor note:** `npx skills add` installs the skill files; wiring a Cursor rule file requires pasting a short manual snippet ([Advanced Setup](advanced.md#coexisting-with-your-own-harness)).
 
 **Without Node, or if you want strict SHA-256 release verification**, paste this into your agent:
 
@@ -45,7 +49,7 @@ Open your agent in your project folder (or a home/workspace folder for a persona
 
 Setup asks a few short questions, one or two at a time:
 
-1. **Scope & reach:** one project folder, several folders (user-global brain), or a multi-folder workspace.
+1. **Scope & reach:** a **project brain** (`.synaptic/` inside one repo), one **personal global brain** (`~/.synaptic/` across several folders — see [`multi-folder.md`](../../standalone/synaptic/references/multi-folder.md) for host loading limits), or a multi-folder workspace.
 2. **Coverage & role:** a 2–4 line context capsule stored in `BRAIN.md` (not persona or tone).
 3. **Capture policy:** `selective`, `balanced` (default), or `capture-all`. You can change this one word later.
 4. **Main topic clusters:** seeds `knowledge/INDEX.md` and your first `{cluster}/_index.md`.
@@ -53,20 +57,21 @@ Setup asks a few short questions, one or two at a time:
 
 Setup then:
 
-- creates `.synaptic/` from bundled templates,
+- creates `.synaptic/` (or `~/.synaptic/`) from bundled templates,
 - adds one short `<!-- BEGIN:SYNAPTIC -->` pointer block to `AGENTS.md` or `CLAUDE.md` without altering your own rules or persona,
 - reports each capability honestly (`verified`, `not enabled`, `needs checking`, `unavailable here`, or `failed/pending`), and
-- offers an optional 10-minute guided walkthrough.
+- offers an optional **10-minute guided walkthrough** (captures one thing you own → retrieves it back → builds a starter handover brief).
 
-> **Already have your own harness?** Decline `BEGIN:SYNAPTIC-RULES`, optional hooks, and `/` command stubs during setup. See [Coexisting with your own harness](advanced.md#coexisting-with-your-own-harness).
+> **Already have your own harness (`AGENTS.md`, Engram, GSD, ODD)?** Keep only the short `<!-- BEGIN:SYNAPTIC -->` pointer block. Decline **`BEGIN:SYNAPTIC-RULES`** (an optional auto-generated copy of `.synaptic/harness/conventions.md` and `guardrails.md`), optional hooks, and `/` command stubs during setup. See [Coexisting with your own harness](advanced.md#coexisting-with-your-own-harness).
 
 ## Step 3 — Complete your first loop
 
-1. **Work normally.** Your agent boots from `.synaptic/BRAIN.md` and appends short journal breadcrumbs during meaningful turns (best-effort instruction; optional shell hooks add a mechanical activity marker where supported).
+1. **Work normally.** Your agent boots from `BRAIN.md` and appends short journal breadcrumbs during meaningful turns (best-effort instruction; optional shell hooks add a mechanical activity marker where supported).
 2. **Consolidate when something is worth keeping.** Run `/synaptic-consolidate` (or ask *"save that decision to the brain"*). The agent writes or updates an atomic note, links related pages with `[[wikilinks]]`, and registers it in the cluster `_index.md`.
-3. **Cold resume in a fresh chat.** Open a new session and ask *"resume where we left off"* or a question about what you just saved. The agent reads `BRAIN.md` → `knowledge/INDEX.md` → `{cluster}/_index.md` → the note, and cites the file path.
+3. **Or distil an existing document.** Run `/synaptic-ingest path/to/doc.md` (or point it at a notes/task folder) to extract durable conclusions into a linked note and store large verbatim text sources in `references/raw/`.
+4. **Cold resume in a fresh chat.** Open a new session and ask *"resume where we left off"* or a question about what you just saved. The agent reads `BRAIN.md` → `knowledge/INDEX.md` → `{cluster}/_index.md` → the note, and cites the file path.
 
-## Daily commands
+## Daily commands (6 core commands)
 
 On hosts that support per-command menus (Claude Code and VS Code Local), setup can optionally generate `/` stubs. On every other host (Codex, Gemini CLI, Cursor, Antigravity, plain chat), invoke the `synaptic` skill or ask in plain words.
 

@@ -6,7 +6,7 @@ Everything beyond the default one-skill Quickstart: keeping your existing harnes
 
 Synaptic is designed to sit beside your rules and tools without replacing them.
 
-- **Keep only the L1 bridge:** allow the short `<!-- BEGIN:SYNAPTIC -->` block in `AGENTS.md` or `CLAUDE.md`, and decline `BEGIN:SYNAPTIC-RULES`, optional hooks, and `/` command stubs during `/synaptic-init`.
+- **Keep only the L1 bridge:** allow the short `<!-- BEGIN:SYNAPTIC -->` block in `AGENTS.md` or `CLAUDE.md`, and decline **`BEGIN:SYNAPTIC-RULES`** (an optional auto-generated copy of `.synaptic/harness/conventions.md` and `guardrails.md`), optional hooks, and `/` command stubs during `/synaptic-init`.
 - **Keep your task files where they live:** if another tool owns task tracking (for example ODD at `odd/tasks/`), tell init `Task files: owned by <harness> at <path>`. Synaptic records that line once in `BRAIN.md` and reads those files in place without copying them.
 - **Cursor rule snippet (manual):** the presence of `.cursor/` never authorizes automatic writes. If you want a Cursor pointer, add this snippet manually to your chosen rule file:
 
@@ -77,6 +77,7 @@ Use a node store (`synaptic: store`) to lint an existing handbook or shared docs
 
 Cortex is an optional, read-only local preview over current Markdown files — no model API, network call, or background daemon is needed.
 
+- **Where the tools live:** `tools/` (`check.js`, `graph.js`, `cortex.js`, `mcp/server.js`) ships in the repository and release tarball — **not** inside `npx skills add`.
 - **Node floor:** existing CLI tools (`check.js`, `graph.js`, `export.js`, `cortex.js --no-sqlite`) run on **Node 18+**. The SQLite/FTS5 path is validated on **Node 24** and falls back automatically to unranked direct-file lexical search if `node:sqlite` is unavailable.
 - **Commands:**
 
@@ -84,6 +85,7 @@ Cortex is an optional, read-only local preview over current Markdown files — n
   node tools/cortex.js /path/to/.synaptic status
   node tools/cortex.js /path/to/.synaptic search "current decision"
   node tools/cortex.js /path/to/.synaptic read knowledge/topic/decision.md
+  node tools/graph.js /path/to/.synaptic --neighbours eu-retention-window --type contradicts --direction both
   node tools/mcp/server.js /path/to/.synaptic
   ```
 

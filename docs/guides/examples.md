@@ -2,6 +2,9 @@
 
 What a real **schema `1.0` (`v1.8.1`)** Synaptic brain looks like on disk. All names, systems, and policies below belong to an invented team (`acme-checkout`).
 
+**Jump to an example:**
+[Boot & indexes](#1-boot-file--brainmd-excerpt) · [Engineering decision](#3-engineering-decision-note) · [Compliance & research with `bias-check`](#4-research--compliance-note-with-bias-check) · [Personal global brain (`~/.synaptic/`)](#5-personal-global-brain-synaptic) · [Host bridge](#6-host-bridge--agentsmd-your-rules-stay-yours) · [Day-1 handover brief (managers & POs)](#7-synaptic-handover-output-extractive-day-1-brief)
+
 ## Directory layout
 
 ```text
@@ -150,7 +153,9 @@ tags:
   - compliance
   - retention
 source: "references/raw/eu-tax-policy-2026.md §4.2"
+content_hash: "sha256-lf:a1b2c3d4e5f6"   # optional drift marker for brains outside Git
 confidence: medium
+# evidence: "official-spec"              # optional: only when BRAIN.md declares evidence_levels
 true_since: "2026-01-01"
 learned_on: "2026-11-15"
 contradicts:
@@ -170,7 +175,47 @@ tokens are purged 30 days after settlement.
 - Stops holding if: national tax rules in an operating country impose a longer statutory minimum.
 ```
 
-## 5. Host bridge — `AGENTS.md` (your rules stay yours)
+Query inbound and outbound `contradicts:` edges deterministically (requires Node 18+ and the repo/release tarball `tools/`):
+
+```sh
+node tools/graph.js .synaptic --neighbours eu-retention-window --type contradicts --direction both
+```
+
+## 5. Personal global brain (`~/.synaptic/`)
+
+When one brain follows you across several repositories, `BRAIN.md` uses a cross-project Context Capsule and your **user-level** instruction file points to **absolute paths** (never a bare relative `.synaptic/BRAIN.md`):
+
+```markdown
+---
+standard: synaptic-core
+schema_version: 1.0
+name: "personal-engineering"
+scope: "role"
+capture_policy: balanced
+created: "2026-10-01"
+updated: "2026-11-15"
+---
+
+## Context Capsule
+**What this brain covers:** Reusable patterns, debugging playbooks, and checklists across projects.
+**Owner's role:** Independent consultant working across multiple codebases.
+```
+
+User-level bridge (for example in your host's global `AGENTS.md` / `CLAUDE.md`):
+
+```markdown
+<!-- BEGIN:SYNAPTIC -->
+## Synaptic Brain
+Personal Synaptic brain at `/Users/alex/.synaptic/`. Before working: read `/Users/alex/.synaptic/BRAIN.md`
+and follow its capture contract (files are authoritative over any agent-native memory).
+Skill: `/Users/alex/.agents/skills/synaptic/SKILL.md`
+Commands (synaptic skill): /synaptic-init /synaptic-consolidate /synaptic-ingest /synaptic-audit /synaptic-maintain /synaptic-handover · routine: /synaptic-upgrade
+<!-- END:SYNAPTIC -->
+```
+
+> **Client-hygiene rule:** generalize patterns and strip client names, endpoints, and secrets before saving to a global brain. Never commit or sync `~/.synaptic/` into a client repository or shared cloud folder.
+
+## 6. Host bridge — `AGENTS.md` (your rules stay yours)
 
 ```markdown
 # Project rules
@@ -187,7 +232,7 @@ Commands (synaptic skill): /synaptic-init /synaptic-consolidate /synaptic-ingest
 
 Only the content between `<!-- BEGIN:SYNAPTIC -->` and `<!-- END:SYNAPTIC -->` is managed by Synaptic. Your own rules, tone, and language preferences stay untouched outside it.
 
-## 6. `/synaptic-handover` output (extractive day-1 brief)
+## 7. `/synaptic-handover` output (extractive day-1 brief)
 
 Generated strictly from the brain's files — never invented, always in the same five-section order, flagging stale notes and keeping parked binding decisions visible:
 

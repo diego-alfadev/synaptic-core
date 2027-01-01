@@ -6,6 +6,8 @@ Synaptic uses one plain-Markdown brain format for very different kinds of work. 
   <img src="../assets/synaptic-use-cases.svg" alt="Four Synaptic workflows: software projects, personal cross-project brain, research and synthesis, and team onboarding and handover" width="100%">
 </p>
 
+*The visual highlights the four core workflows. Sections 3 and 6 below add harness coexistence and linting existing doc folders in place.*
+
 ## 1. Software projects across sessions and agent switches
 
 - **Who it is for:** developers tired of re-briefing a new chat or losing architecture decisions inside old transcripts.
@@ -18,8 +20,9 @@ Synaptic uses one plain-Markdown brain format for very different kinds of work. 
 - **Who it is for:** engineers, consultants, and builders working across several repositories who want lessons to travel with them.
 - **Setup:** one user-global brain (for example `~/.synaptic/`) connected via a user-level `AGENTS.md` or `CLAUDE.md` bridge.
 - **Example:** You solve a flaky container health-check pattern in one service and save it to your global brain. Two months later, in a completely different repo, your agent boots from your global `BRAIN.md`, spots the pattern via `knowledge/INDEX.md`, and avoids repeating the mistake.
-- **Multi-folder rule (`v1.8.1`):** when a session opens several folders, each brain serves only its own folder tree; a user-global brain covers folders without an enclosing project brain, and capture outside the session's primary folder stays manual.
-- **Confidentiality rule:** a personal brain spanning multiple clients or projects must **never** be committed or synced into someone else's repository. See [Brain reach](../concepts/reach.md).
+- **Multi-folder rule (`v1.8.1`):** when a session opens several folders, each brain serves only its own folder tree; a user-global brain covers folders without an enclosing project brain, and capture outside the session's primary folder stays manual. See [`multi-folder.md`](../../standalone/synaptic/references/multi-folder.md) for host-specific loading limits.
+- **Nesting note:** placing a second project brain inside a folder already covered by a global brain triggers an advisory warning during init (full multi-brain arbitration is deferred past `v1.8.1`).
+- **Confidentiality & client hygiene:** a personal brain spanning multiple clients or projects must **never** be committed or synced into someone else's repository (including OneDrive/shared folders). Generalize lessons and strip client names, endpoints, and credentials before saving — Synaptic blocks repo/sync leaks, not what an agent sends inside another repo's cloud LLM session. See [Brain reach](../concepts/reach.md).
 
 ## 3. Coexisting with your own harness
 
@@ -32,8 +35,12 @@ Synaptic uses one plain-Markdown brain format for very different kinds of work. 
 
 - **Who it is for:** analysts, architects, and researchers who need traceable claims, explicit contradictions, and reviewable history.
 - **Setup:** project or domain brain with `selective` or `balanced` capture; optional `source:`, `confidence:`, `true_since:`, `learned_on:`, and `## bias-check`.
-- **Example (`northwind-ops`):** You drop two vendor PDFs into `references/raw/` and run `/synaptic-ingest`. Atomic notes record the retention rules with `source:` locators and `confidence: medium`. When a newer legal memo disagrees, you link the new note with `contradicts: ["[[legacy-retention-note]]"]` and record the open question under `## bias-check`. Nothing is silently overwritten.
-- **Honest limit:** edges are authored by you or proposed by the agent for confirmation — there is no automatic extraction pipeline or semantic embedding index in CORE. See [Epistemic honesty](../concepts/epistemic-honesty.md) and [Typed edges](../concepts/typed-edges.md).
+- **Example (`northwind-ops`):** You drop vendor specs, memos, or Markdown/text exports into `references/raw/` (convert binary PDFs to `.md` or `.txt` first if your agent cannot read PDFs directly) and run `/synaptic-ingest`. Atomic notes record the retention rules with `source:` locators and `confidence: medium`. When a newer legal memo disagrees, you link the new note with `contradicts: ["[[legacy-retention-note]]"]` and record the open question under `## bias-check`. Nothing is silently overwritten.
+- **Track drift & query conflicts:** run `/synaptic-maintain synthesize` to capture cross-source patterns and how a decision evolved across quarters (`supersedes:` + bi-temporal dates). When Node 18+ and the repo/tarball `tools/` are available, query depth-1 links deterministically:
+  ```sh
+  node tools/graph.js .synaptic --neighbours eu-retention-window --type contradicts --direction both
+  ```
+- **Honest limit:** edges are authored by you or proposed by the agent for confirmation — there is no automatic extraction pipeline, built-in PDF parser, or semantic embedding index in CORE. See [Epistemic honesty](../concepts/epistemic-honesty.md) and [Typed edges](../concepts/typed-edges.md).
 
 ## 5. Team onboarding and leave handover
 
