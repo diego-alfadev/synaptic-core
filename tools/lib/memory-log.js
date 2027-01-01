@@ -199,13 +199,14 @@ function capture(input,op,data,provider) {
   const event = op === 'replay' ? null : render(op,data);
   brain.read(ref); // Reject symlink components before writing anything beside it.
   const tag = provider && event ? tagFor(eventId(project,event)) : '';
-  const saved = event && update(root,brain,(lines,cr)=>insert(lines,event,tag,cr));
+  const check = journal => ({provider:provider ? provider.name : 'journal', journal, action:'CHECK_JOURNAL'});
+  // Exit 1 means "not saved", so look before saying it: a second copy would follow.
+  const present = () => { try { return !insert(parse(brain.read(ref).text),event,'',''); } catch (_) { return false; } };
+  let saved;
+  try { saved = event && update(root,brain,(lines,cr)=>insert(lines,event,tag,cr)); }
+  catch (e) { if (event && present()) return check('present'); throw e; }
   try { return deliver(root,brain,project,provider,saved ? 'saved' : event ? 'present' : 'unchanged'); }
-  catch (e) {
-    // The entry is in: exit 1 would invite a second copy.
-    if (!event) throw e;
-    return {provider:provider ? provider.name : 'journal', journal:saved ? 'saved' : 'present', action:'CHECK_JOURNAL'};
-  }
+  catch (e) { if (!event) throw e; return check(saved ? 'saved' : 'present'); }
 }
 
 function deliver(root,brain,project,provider,journal) {

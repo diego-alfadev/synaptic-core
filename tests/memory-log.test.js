@@ -195,6 +195,20 @@ try {
     assert.equal(read(raced).split('late hook').length,2);
   }
   if (process.platform !== 'win32') {
+    // The file is already replaced when recovering a late hook line fails: the entry is in.
+    const {capture} = require('../tools/lib/memory-log');
+    const partial = brain('failed recovery');
+    const rename = fs.renameSync, append = fs.appendFileSync;
+    fs.renameSync = (from,to)=>{
+      append(to,'- breadcrumb: late hook\n'); rename(from,to);
+      fs.appendFileSync = ()=>{ throw Object.assign(Error('full'),{code:'ENOSPC'}); };
+    };
+    let result;
+    try { result = capture(partial,'boundary',handoff); } finally { fs.renameSync = rename; fs.appendFileSync = append; }
+    assert.deepEqual(result,{provider:'journal',journal:'present',action:'CHECK_JOURNAL'});
+    assert.equal(read(partial).split(handoff.accomplished).length,2);
+  }
+  if (process.platform !== 'win32') {
     const linked = brain('linked');
     fs.unlinkSync(file(linked)); fs.symlinkSync(file(root),file(linked));
     assert.match(run(linked,'append',entry,[],1),/SYMLINK_REF/);

@@ -53,7 +53,7 @@ It is not a wiki, a backup of arbitrary file edits or a replacement for consolid
 | Exit | What to do |
 |---|---|
 | 0 | Journal saved, already present or unchanged. Native mode never drains the queue; `pendingMarkers` flags existing retry work. |
-| 2 | Journal is safe; the provider's copy is not complete. **Do not write again by hand.** `REPLAY_REQUIRED`: fix what `reason` names and replay. `RECONCILE_MARKERS`: see damaged records below. `CHECK_JOURNAL`: the entry is in, but the file changed right after; look at it. |
+| 2 | Journal is safe; the provider's copy is not complete. **Do not write again by hand.** `REPLAY_REQUIRED`: fix what `reason` names and replay. `RECONCILE_MARKERS`: see damaged records below. `CHECK_JOURNAL`: the entry is in, but a later step failed or the file changed; look at it. |
 | 1 | Nothing was saved. Fix invalid input or an unsafe path, or retry a busy journal. If it still fails, write the line directly. |
 
 `overBudget: true` means the journal passed its 80-line budget. The entry is saved all the same:
