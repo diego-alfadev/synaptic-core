@@ -26,10 +26,10 @@
   <g font-size="11" font-weight="700" fill="#cbd5e1">
     <rect x="64" y="218" width="84" height="22" rx="11" fill="#0e152b" stroke="#2b3766"/>
     <text x="106" y="233" text-anchor="middle">BRAIN.md</text>
-    <rect x="156" y="218" width="144" height="22" rx="11" fill="#0e152b" stroke="#2b3766"/>
-    <text x="228" y="233" text-anchor="middle">/synaptic-consolidate</text>
-    <rect x="308" y="218" width="90" height="22" rx="11" fill="#0e152b" stroke="#2b3766"/>
-    <text x="353" y="233" text-anchor="middle">git-diffable</text>
+    <rect x="156" y="218" width="116" height="22" rx="11" fill="#0e152b" stroke="#2b3766"/>
+    <text x="214" y="233" text-anchor="middle">plain Markdown</text>
+    <rect x="280" y="218" width="92" height="22" rx="11" fill="#0e152b" stroke="#2b3766"/>
+    <text x="326" y="233" text-anchor="middle">git-diffable</text>
   </g>
 
   <!-- Card 2: Personal Cross-Project Brain -->
@@ -43,8 +43,8 @@
   <rect x="1032" y="128" width="104" height="24" rx="12" fill="#0e2a29" stroke="#34d399" stroke-opacity="0.45"/>
   <text x="1084" y="144" text-anchor="middle" font-size="11" font-weight="700" fill="#34d399">Global reach</text>
   <text x="688" y="152" font-size="17" font-weight="700" fill="#f8fafc">Personal Cross-Project Brain</text>
-  <text x="634" y="184" font-size="13" fill="#aeb8da">One user-level brain across repos so hard-won patterns travel with you.</text>
-  <text x="634" y="203" font-size="13" fill="#aeb8da">Multi-folder safe in v1.8.1 — stays outside client repositories.</text>
+  <text x="634" y="184" font-size="12.5" fill="#aeb8da">One ~/.synaptic/ follows you across repos so patterns travel with you.</text>
+  <text x="634" y="203" font-size="12.5" fill="#aeb8da">Each repo brain keeps its own tree (v1.8.1); stay out of client repos.</text>
   <g font-size="11" font-weight="700" fill="#cbd5e1">
     <rect x="634" y="218" width="118" height="22" rx="11" fill="#0e152b" stroke="#2b3766"/>
     <text x="693" y="233" text-anchor="middle">user-level bridge</text>
@@ -68,15 +68,15 @@
   <rect x="444" y="292" width="122" height="24" rx="12" fill="#1d1e42" stroke="#818cf8" stroke-opacity="0.45"/>
   <text x="505" y="308" text-anchor="middle" font-size="11" font-weight="700" fill="#818cf8">Epistemic graph</text>
   <text x="118" y="316" font-size="17" font-weight="700" fill="#f8fafc">Research, Audits &amp; Synthesis</text>
-  <text x="64" y="348" font-size="13" fill="#aeb8da">Distil sources into atomic notes with explicit provenance and dates.</text>
-  <text x="64" y="367" font-size="13" fill="#aeb8da">Flag conflicts with contradicts:, confidence levels, and bias-check.</text>
+  <text x="64" y="348" font-size="12.5" fill="#aeb8da">Distil sources into atomic notes with explicit provenance and dates.</text>
+  <text x="64" y="367" font-size="12.5" fill="#aeb8da">Track conflicts with contradicts:, confidence, bias-check, and graph queries.</text>
   <g font-size="11" font-weight="700" fill="#cbd5e1">
     <rect x="64" y="382" width="118" height="22" rx="11" fill="#0e152b" stroke="#2b3766"/>
     <text x="123" y="397" text-anchor="middle">/synaptic-ingest</text>
-    <rect x="190" y="382" width="96" height="22" rx="11" fill="#0e152b" stroke="#2b3766"/>
-    <text x="238" y="397" text-anchor="middle">typed edges</text>
-    <rect x="294" y="382" width="136" height="22" rx="11" fill="#0e152b" stroke="#2b3766"/>
-    <text x="362" y="397" text-anchor="middle">source + confidence</text>
+    <rect x="190" y="382" width="142" height="22" rx="11" fill="#0e152b" stroke="#2b3766"/>
+    <text x="261" y="397" text-anchor="middle">contradicts: + graph</text>
+    <rect x="340" y="382" width="140" height="22" rx="11" fill="#0e152b" stroke="#2b3766"/>
+    <text x="410" y="397" text-anchor="middle">source + bias-check</text>
   </g>
 
   <!-- Card 4: Team Onboarding & Leave Handover -->
@@ -94,11 +94,11 @@
   <text x="634" y="348" font-size="13" fill="#aeb8da">Record owners, binding decisions, and open threads in plain Markdown.</text>
   <text x="634" y="367" font-size="13" fill="#aeb8da">Build an extractive day-1 brief — works in plain chat assistants too.</text>
   <g font-size="11" font-weight="700" fill="#cbd5e1">
-    <rect x="634" y="382" width="132" height="22" rx="11" fill="#0e152b" stroke="#2b3766"/>
-    <text x="700" y="397" text-anchor="middle">/synaptic-handover</text>
-    <rect x="774" y="382" width="120" height="22" rx="11" fill="#0e152b" stroke="#2b3766"/>
-    <text x="834" y="397" text-anchor="middle">managers &amp; POs</text>
-    <rect x="902" y="382" width="80" height="22" rx="11" fill="#0e152b" stroke="#2b3766"/>
-    <text x="942" y="397" text-anchor="middle">files only</text>
+    <rect x="634" y="382" width="110" height="22" rx="11" fill="#0e152b" stroke="#2b3766"/>
+    <text x="689" y="397" text-anchor="middle">handover brief</text>
+    <rect x="752" y="382" width="124" height="22" rx="11" fill="#0e152b" stroke="#2b3766"/>
+    <text x="814" y="397" text-anchor="middle">plain chat works</text>
+    <rect x="884" y="382" width="104" height="22" rx="11" fill="#0e152b" stroke="#2b3766"/>
+    <text x="936" y="397" text-anchor="middle">no dev setup</text>
   </g>
 </svg>

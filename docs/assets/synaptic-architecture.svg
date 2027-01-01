@@ -15,9 +15,9 @@
     <circle cx="766" cy="38" r="5" fill="#34d399"/>
     <text x="777" y="42">Boot</text>
     <circle cx="826" cy="38" r="5" fill="#60a5fa"/>
-    <text x="837" y="42">Wiki</text>
+    <text x="837" y="42">Notes</text>
     <circle cx="886" cy="38" r="5" fill="#fbbf24"/>
-    <text x="897" y="42">Harness source</text>
+    <text x="897" y="42">Optional rules</text>
     <circle cx="1012" cy="38" r="5" fill="#94a3b8"/>
     <text x="1023" y="42">Working memory</text>
   </g>
@@ -88,24 +88,24 @@
   <rect x="584" y="150" width="552" height="76" rx="10" fill="#141b38" stroke="#243056" stroke-width="1.5"/>
   <rect x="584" y="160" width="4" height="56" rx="2" fill="#60a5fa"/>
   <text x="606" y="181" font-size="16" font-weight="700" fill="#f8fafc">registries/</text>
-  <rect x="1032" y="164" width="84" height="22" rx="11" fill="#122342" stroke="#60a5fa" stroke-opacity="0.45"/>
-  <text x="1074" y="179" text-anchor="middle" font-size="11" font-weight="700" fill="#60a5fa">Wiki plane</text>
+  <rect x="1012" y="164" width="104" height="22" rx="11" fill="#122342" stroke="#60a5fa" stroke-opacity="0.45"/>
+  <text x="1064" y="179" text-anchor="middle" font-size="11" font-weight="700" fill="#60a5fa">Lookup tables</text>
   <text x="606" y="208" font-size="12.5" fill="#aeb8da">Tabular lookup tables — repos, environments, resources, glossary.</text>
 
   <!-- Card 2: references/ + raw/ -->
   <rect x="584" y="242" width="552" height="76" rx="10" fill="#141b38" stroke="#243056" stroke-width="1.5"/>
   <rect x="584" y="252" width="4" height="56" rx="2" fill="#818cf8"/>
   <text x="606" y="273" font-size="16" font-weight="700" fill="#f8fafc">references/ + raw/</text>
-  <rect x="1032" y="256" width="84" height="22" rx="11" fill="#1d1e42" stroke="#818cf8" stroke-opacity="0.45"/>
-  <text x="1074" y="271" text-anchor="middle" font-size="11" font-weight="700" fill="#818cf8">Wiki plane</text>
-  <text x="606" y="300" font-size="12.5" fill="#aeb8da">Existence index plus verbatim source drop-zone for fine detail.</text>
+  <rect x="1018" y="256" width="98" height="22" rx="11" fill="#1d1e42" stroke="#818cf8" stroke-opacity="0.45"/>
+  <text x="1067" y="271" text-anchor="middle" font-size="11" font-weight="700" fill="#818cf8">Raw sources</text>
+  <text x="606" y="300" font-size="12.5" fill="#aeb8da">Verbatim specs &amp; memos — distilled into notes with source: and contradicts:.</text>
 
   <!-- Card 3: harness/ -->
   <rect x="584" y="334" width="552" height="76" rx="10" fill="#141b38" stroke="#243056" stroke-width="1.5"/>
   <rect x="584" y="344" width="4" height="56" rx="2" fill="#fbbf24"/>
   <text x="606" y="365" font-size="16" font-weight="700" fill="#f8fafc">harness/</text>
-  <rect x="986" y="348" width="130" height="22" rx="11" fill="#2f2514" stroke="#fbbf24" stroke-opacity="0.45"/>
-  <text x="1051" y="363" text-anchor="middle" font-size="11" font-weight="700" fill="#fbbf24">Deployable source</text>
+  <rect x="1008" y="348" width="108" height="22" rx="11" fill="#2f2514" stroke="#fbbf24" stroke-opacity="0.45"/>
+  <text x="1062" y="363" text-anchor="middle" font-size="11" font-weight="700" fill="#fbbf24">Optional rules</text>
   <text x="606" y="392" font-size="12.5" fill="#aeb8da">Conventions &amp; guardrails deployed only when approved, never read at boot.</text>
 
   <!-- Card 4: journal/ + tasks/ + playgrounds/ -->
