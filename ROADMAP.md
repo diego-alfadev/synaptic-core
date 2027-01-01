@@ -128,6 +128,12 @@ The v1 file contract (frontmatter + tags + INDEX + `[[wikilinks]]` + registries)
 
 **Not this:** read-only mounts of a node store (planned) are not multi-brain coexistence. A store never boots and nothing is captured into it (`references/contract.md` §8).
 
+**Related, not scheduled:** two brains with different owners, each in its own workspace, that share
+knowledge. The draft note [Coordinated brains](docs/specs/coordinated-brains.md) proposes one home for
+each kind of knowledge and a pointer in the other brain, keeps each task with whoever ordered it
+(including several owners in one brain, as a mode that turns on with use), and lists what must be seen
+before anything is built.
+
 ### Engram-style searchable journal — **Cortex**
 
 **What:** a derived SQLite + FTS5 layer **over the journal** — fast full-text history ("did I solve a ticket like this before?"), change-history queries, and O(log n) lookups, all built from the files.
