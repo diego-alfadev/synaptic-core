@@ -113,8 +113,9 @@ function locked(root,work) {
   const dir = path.join(root,scratch);
   fs.mkdirSync(dir,{recursive:true});
   if (fs.lstatSync(dir).isSymbolicLink()) throw fault('SYMLINK_REF');
-  const ignore = path.join(dir,'.gitignore');
-  if (!fs.existsSync(ignore)) fs.writeFileSync(ignore,'*\n!.gitignore\n');
+  // Exclusive, so a dangling link in a copied brain is never followed.
+  try { fs.writeFileSync(path.join(dir,'.gitignore'),'*\n!.gitignore\n',{flag:'wx'}); }
+  catch (e) { if (e.code !== 'EEXIST') throw e; }
   const lock = path.join(dir,'.memory-log.lock');
   const token = randomUUID();
   for (const deadline = Date.now()+WAIT_MS;;) {
@@ -199,16 +200,26 @@ function capture(input,op,data,provider) {
   brain.read(ref); // Reject symlink components before writing anything beside it.
   const tag = provider && event ? tagFor(eventId(project,event)) : '';
   const saved = event && update(root,brain,(lines,cr)=>insert(lines,event,tag,cr));
+  try { return deliver(root,brain,project,provider,saved ? 'saved' : event ? 'present' : 'unchanged'); }
+  catch (e) {
+    // The entry is in: exit 1 would invite a second copy.
+    if (!event) throw e;
+    return {provider:provider ? provider.name : 'journal', journal:saved ? 'saved' : 'present', action:'CHECK_JOURNAL'};
+  }
+}
+
+function deliver(root,brain,project,provider,journal) {
   const lines = parse(brain.read(ref).text);
   const result = {provider:provider ? provider.name : 'journal',
-    journal:saved ? 'saved' : event ? 'present' : 'unchanged',
+    journal,
     ...(lines.length > BUDGET ? {overBudget:true} : {})};
   if (!provider) return {...result, pendingMarkers:lines.some(line=>markers.test(body(line)))};
   const {ready,invalid} = queue(lines,project);
   const done = [];
+  let reason;
   for (const item of ready) {
-    try { if (!provider.save({root,project,id:item.id,lines:item.lines})) break; }
-    catch (_) { break; }
+    try { provider.save({root,project,id:item.id,lines:item.lines}); }
+    catch (e) { reason = e.code && /^[A-Z_]+$/.test(e.code) ? e.code : 'PROVIDER_FAILED'; break; }
     done.push(tagFor(item.id));
   }
   let delivered = done.length;
@@ -222,11 +233,11 @@ function capture(input,op,data,provider) {
         }
         return changed;
       });
-    } catch (_) { delivered = 0; } // A lost local acknowledgement is retryable too.
+    } catch (_) { delivered = 0; reason = 'NOT_ACKNOWLEDGED'; } // Retryable too.
   }
   const pending = ready.length-delivered;
   return {...result,project,delivered,pending,
     ...(invalid ? {invalidMarkers:invalid} : {}),
-    ...(pending ? {action:'REPLAY_REQUIRED'} : invalid ? {action:'RECONCILE_MARKERS'} : {})};
+    ...(pending ? {action:'REPLAY_REQUIRED',reason} : invalid ? {action:'RECONCILE_MARKERS'} : {})};
 }
 module.exports = {capture};

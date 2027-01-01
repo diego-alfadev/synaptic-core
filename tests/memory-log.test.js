@@ -37,6 +37,7 @@ function exercise(bin, fake) {
   const fail = run(root,'append',entry,missing,2);
   assert.equal(fail.pending,1);
   assert.equal(fail.journal,'saved');
+  assert.equal(fail.reason,'BINARY_NOT_FOUND');
   assert.ok(read(root).includes(entry.text));
   assert.equal(run(root,'boundary',handoff,missing,2).pending,2);
   const pending = read(root);
@@ -172,6 +173,17 @@ try {
     assert.equal(read(taken),template);
     assert.equal(fs.readFileSync(held,'utf8'),'another writer');
   }
+  {
+    // Once the entry is in, a later failure is not "nothing was saved".
+    const {capture} = require('../tools/lib/memory-log');
+    const broken = brain('broken after saving');
+    const append = fs.appendFileSync;
+    fs.appendFileSync = (to,text)=>{ append(to,text); fs.writeFileSync(to,read(broken).replace('## Watch List','## Renamed')); };
+    let result;
+    try { result = capture(broken,'append',entry,{name:'test',save:()=>true}); } finally { fs.appendFileSync = append; }
+    assert.deepEqual([result.journal,result.action],['saved','CHECK_JOURNAL']);
+    assert.ok(read(broken).includes(entry.text));
+  }
   if (process.platform !== 'win32') {
     // A hook ignores the lock: its line may land just before a boundary replaces the file.
     const {capture} = require('../tools/lib/memory-log');
@@ -197,6 +209,11 @@ try {
     if (fs.existsSync(upper)) // One brain, one project, whatever the spelling of its path.
       assert.equal(run(upper,'append',entry,['--engram',fake,state],2).project,
         run(spelled,'append',entry,['--engram',fake,state]).project);
+    const open = path.join(tmp,'open-directory');
+    fs.mkdirSync(open); fs.chmodSync(open,0o755);
+    const misplaced = brain('misconfigured');
+    for (const [bin,dir,reason] of [[fake,open,'DIRECTORY_NOT_PRIVATE'],['engram',state,'PATH_NOT_ABSOLUTE']])
+      assert.equal(run(misplaced,'append',entry,['--engram',bin,dir],2).reason,reason);
     const shared = brain('shared fields');
     const absent = ['--engram',path.join(tmp,'absent'),state];
     run(shared,'boundary',handoff,absent,2);
