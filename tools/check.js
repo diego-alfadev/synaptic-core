@@ -1,19 +1,21 @@
 #!/usr/bin/env node
 // tools/check.js — Synaptic Brain lint helper (v1.0)
-// Usage: node tools/check.js [path-to-.synaptic]   (default: ./.synaptic)
-// Node >= 18, zero npm dependencies — only node:fs, node:path, node:process.
+// Usage: node tools/check.js [path-to-.synaptic] [--deep]   (default: ./.synaptic)
+//   --deep also lints every node store the brain mounts (its owner normally does).
+// Node >= 18, zero npm dependencies — only node:* modules.
 
 'use strict';
 
 const fs   = require('node:fs');
 const path = require('node:path');
+const { spawnSync } = require('node:child_process');
 
 // Shared, canonical knowledge-scoped / MOC-excluded edge-graph universe.
 // KEEP IN SYNC: this is the SAME module tools/graph.js imports, so check.js and
 // graph.html always report the identical topology (council cross-cutting rule).
 const {
   buildBrainGraph, extractMarkdownLinks, classifyMarkdownTarget, markdownLinkTargets,
-  extractFrontmatterEdgesTyped, isExcludedPath,
+  extractFrontmatterEdgesTyped, isExcludedPath, mountTarget,
 } = require('./lib/brain-graph');
 const { parseFrontmatter, resolveManifest } = require('./lib/brain-manifest');
 
@@ -21,7 +23,9 @@ const { parseFrontmatter, resolveManifest } = require('./lib/brain-manifest');
 // CLI
 // ---------------------------------------------------------------------------
 
-const brainRoot = path.resolve(process.argv[2] || './.synaptic');
+const cliArgs   = process.argv.slice(2);
+const deep      = cliArgs.includes('--deep');
+const brainRoot = path.resolve(cliArgs.filter(a => a !== '--deep')[0] || './.synaptic');
 
 if (!fs.existsSync(brainRoot)) {
   console.error(`ERROR: path not found: ${brainRoot}`);
@@ -592,6 +596,20 @@ function checkMocCoverage() {
   }
 }
 
+/** Each mount is spelled as on disk and linked from the hub: BRAIN → hub → store INDEX → node. */
+function checkMounts() {
+  const hub = path.join(nodeRoot, 'INDEX.md');
+  const hubLinks = fs.existsSync(hub) && wikiLinks ? extractWikilinks(readLines(hub)).map(normLink) : [];
+  const hubPaths = fs.existsSync(hub) && mdLinks ? markdownLinkTargets(hub) : new Set();
+  for (const m of manifest.mounts) {
+    const spelled = resolveExactCase(brainRoot, m.declared);
+    if (!spelled.ok) err(manifest.file, `mount "${m.declared}": case differs on disk: ${spelled.onDisk}`);
+    if (!hubLinks.includes(`${m.id}/INDEX`) && !hubLinks.includes(`${m.id}/INDEX.md`) && !hubPaths.has(m.file)) {
+      err(hub, `mount \`${m.id}\` is not linked from knowledge/INDEX.md: link its INDEX.md`);
+    }
+  }
+}
+
 // ---------------------------------------------------------------------------
 // Check 5: Broken [[wikilinks]]
 // ---------------------------------------------------------------------------
@@ -631,7 +649,8 @@ function checkBrokenLinks() {
       if (!target) continue;
       // Skip placeholder links like [[{{example-cluster}}/_index]]
       if (target.includes('{{')) continue;
-      if (!linkIndex.has(target)) {
+      const mounted = mountTarget(manifest.mounts, target);
+      if (mounted ? !(mounted.rel && resolveExactCase(mounted.mount.root, mounted.rel).ok) : !linkIndex.has(target)) {
         err(filePath, `broken wikilink: [[${rawLink}]]`);
       }
     }
@@ -1035,6 +1054,7 @@ checkLayout();
 checkFrontmatter();
 checkNaming();
 checkMocCoverage();
+checkMounts();
 checkBrokenLinks();
 checkNonLiveArtifacts();
 checkRegistries();
@@ -1102,6 +1122,9 @@ function printRetrievalReadiness() {
   console.log(`  Orphans          : ${orphans} (degree-0 knowledge nodes; ${orphanPctStr} of nodes)`);
   console.log(`  Edges per node   : ${epnStr}`);
   console.log(`  MOC-reachable    : ${mocReachable} / ${nodes} (linked from INDEX.md or a cluster _index.md)`);
+  for (const m of g.mounts) {
+    console.log(`  ${m.nodeCount} nodes in mount \`${m.id}\`, ${m.linkCount} link(s) into it from this brain (not in the numbers above)`);
+  }
 
   // ---------------------------------------------------------------------------
   // Graph-health heuristics (v1.3.0 §3) — god-nodes + surprising (cross-cluster)
@@ -1175,7 +1198,19 @@ function printRetrievalReadiness() {
 
 printRetrievalReadiness();
 
-console.log(`\nSummary: ${totalErrors} error(s), ${totalWarnings} warning(s)` +
-  (unverified.length ? `, ${unverified.length} unverified` : ''));
+// A store is linted as its owner would: by its own run, so nothing of the brain's layout leaks in.
+let failedMounts = 0;
+for (const m of deep ? manifest.mounts : []) {
+  const run = spawnSync(process.execPath, [__filename, m.root], { encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 });
+  if (run.status !== 0) failedMounts++;
+  console.log(`\nMount \`${m.id}\` (--deep):`);
+  console.log(`${run.stdout || ''}${run.stderr || ''}`.trim().replace(/^(?=.)/gm, '  '));
+  if (run.status === null) console.log(`  the check did not finish: ${run.error ? run.error.message : run.signal}`);
+}
 
-process.exit(totalErrors > 0 ? 1 : 0);
+console.log(`\nSummary: ${totalErrors} error(s), ${totalWarnings} warning(s)` +
+  (unverified.length ? `, ${unverified.length} unverified` : '') +
+  (failedMounts ? `, ${failedMounts} mount${failedMounts > 1 ? 's' : ''} failed` : ''));
+
+// Not process.exit(): it drops what a pipe has not taken yet, which cuts a long report short.
+process.exitCode = totalErrors > 0 || failedMounts > 0 ? 1 : 0;

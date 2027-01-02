@@ -34,8 +34,8 @@ command and no sync; the owner runs git.
    needs `links: markdown` or `both`). Do **not** archive it: its successor would be computed from an
    inbound `supersedes`, which would have to live in the parent, so an archived child node would read
    as "no replacement recorded" (status rule, `references/weave.md`). If nothing case-specific remains,
-   the node becomes a one-line pointer and stays `active`. Until read-only mounts ship (planned), that
-   link is existence-checked only, not an edge.
+   the node becomes a one-line pointer and stays `active`. That link is an edge when the child mounts
+   the store (`mounts`, contract §8); otherwise it is existence-checked only.
 7. **Record it in the ledger.** Append one row: date, child locator, parent commit, evidence before →
    after. Then close the proposal row (`[x]`, the parent commit as proof).
 

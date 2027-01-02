@@ -91,10 +91,59 @@ function normalizePrefix(p) {
   return String(p).trim().replace(/\\/g, '/').replace(/^(\.\/)+/, '').replace(/\/+$/, '');
 }
 
+/** The folder a mount must stay inside: the enclosing git work tree, or the brain's parent without git. */
+function mountBoundary(brainRoot) {
+  for (let dir = brainRoot; ; dir = path.dirname(dir)) {
+    if (fs.existsSync(path.join(dir, '.git'))) return dir;
+    if (path.dirname(dir) === dir) return path.dirname(brainRoot);
+  }
+}
+
+const isInside = (parent, child) => {
+  const rel = path.relative(parent, child);
+  return rel === '' || (rel !== '..' && !rel.startsWith('..' + path.sep) && !path.isAbsolute(rel));
+};
+
+/** Names a mount cannot take: `[[<name>/…]]` already means something in the brain. */
+function takenNames(brainRoot) {
+  const dirs = (dir) => (fs.existsSync(dir) ? fs.readdirSync(dir, { withFileTypes: true }).filter(e => e.isDirectory()).map(e => e.name) : []);
+  return new Set(['knowledge', 'registries', 'references', 'harness', 'audits', ...dirs(brainRoot), ...dirs(path.join(brainRoot, 'knowledge'))]);
+}
+
+/**
+ * The stores a brain mounts read-only. Only valid ones are returned, so a link into a rejected
+ * mount reads as broken; the reason is in `problems`.
+ */
+function resolveMounts(brainRoot, file, declared, problems) {
+  const mounts = [];
+  if (!declared.length) return mounts;
+  const taken = takenNames(brainRoot);
+  for (const value of declared.map(v => String(v).trim()).filter(Boolean)) {
+    const fail = (why) => problems.push({ file, message: `mount "${value}": ${why}` });
+    const rel = normalizePrefix(value);
+    if (path.isAbsolute(value) || /^([a-z]:|\/|~)/i.test(rel)) { fail('must be relative to the brain folder'); continue; }
+    const root = path.resolve(brainRoot, rel);
+    if (!fs.existsSync(root) || !fs.statSync(root).isDirectory()) { fail('folder not found'); continue; }
+    const real = fs.realpathSync(root);
+    const realBrain = fs.realpathSync(brainRoot);
+    if (!isInside(mountBoundary(realBrain), real)) { fail('outside the repository that holds the brain'); continue; }
+    if (isInside(realBrain, real) || isInside(real, realBrain)) { fail('overlaps the brain folder'); continue; }
+    // A brain is refused before its own manifest is read: two that mount each other would never end.
+    const store = fs.existsSync(path.join(root, 'BRAIN.md')) ? null : resolveManifest(root);
+    if (!store || store.kind !== 'store') { fail('not a node store (its INDEX.md must declare "synaptic: store", with no BRAIN.md beside it)'); continue; }
+    const id = path.basename(root);
+    if (taken.has(id)) { fail(`the name "${id}" is already taken by a folder of the brain or another mount`); continue; }
+    taken.add(id);
+    mounts.push({ id, declared: rel, root, file: store.file, exclude: store.exclude });
+  }
+  return mounts;
+}
+
 /**
  * @param {string} arg the path given to check.js.
  * @returns {{kind: 'brain'|'store', root: string, nodeRoot: string, file: string,
  *   links: 'wikilink'|'markdown'|'both', exclude: string[], evidenceLevels: string[]|null,
+ *   mounts: Array<{id: string, declared: string, root: string, file: string, exclude: string[]}>,
  *   problems: Array<{file: string, message: string}>}}
  *   `file` is the manifest file; `problems` are errors for check.js to report.
  */
@@ -126,8 +175,13 @@ function resolveManifest(arg) {
     ? null
     : asList(fm.evidence_levels).map(v => String(v).trim()).filter(Boolean);
 
+  const declaredMounts = asList(fm.mounts);
+  let mounts = [];
+  if (kind === 'brain') mounts = resolveMounts(root, file, declaredMounts, problems);
+  else if (declaredMounts.length) problems.push({ file, message: 'mounts belongs in a BRAIN.md: a store cannot mount another store' });
+
   return {
-    kind, root, file,
+    kind, root, file, mounts,
     nodeRoot: kind === 'store' ? root : path.join(root, 'knowledge'),
     links, exclude, evidenceLevels, problems,
   };
