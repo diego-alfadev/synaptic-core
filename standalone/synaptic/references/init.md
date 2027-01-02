@@ -158,8 +158,8 @@ migration/upgrade or when the brain already has nodes. This is an *offered* path
 For a handbook, a subject or a shared reference that people consult and correct, or for an owner whose
 other tools already handle tasks and session memory. The rest of this file applies with these changes:
 
-- **Interview:** Rounds 0, 0.5, 1, 2, 4 and 5. Skip 1b (capture policy) and 3 (rules). The stop
-  condition is scope + one cluster.
+- **Interview:** Rounds 0, 0.5, 1, 2, 4 and 5. Skip 1b (capture policy), 1c (session memory:
+  there is no journal to narrow) and 3 (rules). The stop condition is scope + one cluster.
 - **Generate:** `BRAIN.md` from `templates/BRAIN.wiki.md`, `knowledge/INDEX.md` with one `_index.md` per
   cluster, `registries/_index.md`, `references/_index.md` and `references/raw/`. No other folder: a lesson
   is a page in its cluster, so drop the lessons link from `knowledge/INDEX.md`, and drop any line that
