@@ -18,6 +18,11 @@ the Autonomy Tiers table in your deployed rules (source: `harness/guardrails.md`
 the skill default in `references/contract.md` §5 — read it there if no
 deployed copy exists); the steps below name the action, and that table sets its tier.
 
+> **Parts.** If `BRAIN.md` has `parts:`, skip every step that only serves a part it leaves out
+> (`references/contract.md` §8). With `journal` off the source is this session, and only what the
+> owner asked to keep or accepts when offered; there is no Journal Trim. With `tasks` off there are no
+> task, proposal or playground rows: say what has no home.
+
 **Six-step formula** (the capture contract — same algorithm compressed in `BRAIN.md`):
 
 > **Capture policy.** Read `capture_policy:` from `BRAIN.md` frontmatter (`selective` | `balanced` | `capture-all`; default `balanced`, or a custom 1-line rule). It is the **PROMOTION axis** — how aggressively things reach the wiki — and is **orthogonal to the passivity dial** (when capture triggers). It tunes the *threshold* of Step 2 (promotion) and Step 6 (quality gate) — not the steps themselves:
@@ -115,7 +120,7 @@ Before writing:
 2. **Frontmatter (D1):** fill `description`, `type`, `status: active`, `updated: {today}`, `tags: [cluster-tag, topic-tags]`. No placeholders.
 3. **`[[wikilinks]]`:** add wikilinks to related nodes at first mention. One link per target page per source page is sufficient.
 3a. **Lifecycle (OPTIONAL):** set `lifecycle:` **only** if the node is a live project (`lifecycle: project`) or clearly someday reference material (`lifecycle: resource`); otherwise **leave it absent** (absent → treated as `area`). Enum: `project | area | resource | dormant`. It is **orthogonal to `status`** — see `references/contract.md` §2. A `project` node SHOULD link OUT to a durable `area`/`resource` node so its knowledge survives when it later cools to `dormant`.
-4. **Register** the node in `knowledge/{cluster}/_index.md` with one MOC line: `- [[node-name]] — <routing text>`. **Routing text** is written for the next agent deciding whether to open the node: what it answers or when to reach for it. It is **non-empty, ≤120 characters**, and independent of `description:` (it may say the same thing, but it is not a copy and is not kept in sync with it). `/synaptic-audit` Step 4 checks both limits. If the cluster does not exist, create the `_index.md` from `templates/node.md` pattern and add the cluster to `knowledge/INDEX.md`.
+4. **Register** the node in `knowledge/{cluster}/_index.md` with one MOC line: `- [[node-name]] — <routing text>`. **Routing text** is written for the next agent deciding whether to open the node: what it answers or when to reach for it. It is **non-empty, ≤120 characters**, and independent of `description:` (it may say the same thing, but it is not a copy and is not kept in sync with it). `/synaptic-audit` Step 4 checks both limits. If the cluster does not exist, create the `_index.md` from `templates/node.md` pattern and add the cluster to `knowledge/INDEX.md`. When a change makes what an index says about the cluster untrue (a count, something that ended), correct both the cluster `_index.md` and its line in `knowledge/INDEX.md`: `tools/check.js` cannot see it.
 5. **Tabular data** → update or create the relevant `registries/{table}.md`; register in `registries/_index.md`.
 6. **Large verbatim artifact** → copy to `references/raw/`; add one-line entry to `references/_index.md`; create a distilled knowledge node with `type: reference` that links to the artifact entry. **Record its `source`** on the distilled node, plus a `content_hash` when the brain is outside git (see below), so future runs can detect that the raw artifact changed.
 7. **Written from work** → a node or lesson distilled from a work document records where it came from in

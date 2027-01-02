@@ -22,6 +22,7 @@
 
 const fs   = require('node:fs');
 const path = require('node:path');
+const { parseFrontmatter } = require('./lib/brain-manifest.js');
 
 // ---------------------------------------------------------------------------
 // CLI
@@ -91,6 +92,16 @@ function walkDir(dir) {
   }
   walk(dir);
   return { mdFiles, binaryFiles };
+}
+
+/**
+ * The `name:` of BRAIN.md. Never the folder: exports are shared, and a path carries the user's name
+ * (for a brain in the home folder, so does the parent folder alone).
+ */
+function brainName(brainRoot) {
+  const file = path.join(brainRoot, 'BRAIN.md');
+  const fields = fs.existsSync(file) ? parseFrontmatter(readText(file).split('\n')) : null;
+  return (fields && fields.name) || 'unnamed';
 }
 
 /**
@@ -308,7 +319,7 @@ function exportSingle(brainRoot, outFile) {
   const parts    = [];
 
   parts.push(`# Synaptic Brain Export\n`);
-  parts.push(`> Brain: \`${brainRoot}\`\n> Exported: ${new Date().toISOString()}\n`);
+  parts.push(`> Brain: ${brainName(brainRoot)}\n> Exported: ${new Date().toISOString()}\n`);
   parts.push('---\n');
   parts.push(buildToc(sections, brainRoot));
   parts.push('---\n');
@@ -365,8 +376,8 @@ function exportSplit(brainRoot, prefix) {
 
   for (const split of splitMap) {
     const parts = [];
-    parts.push(`# Synaptic Brain Export — ${split.outFile}\n`);
-    parts.push(`> Brain: \`${brainRoot}\`\n> Exported: ${new Date().toISOString()}\n`);
+    parts.push(`# Synaptic Brain Export — ${path.basename(split.outFile)}\n`);
+    parts.push(`> Brain: ${brainName(brainRoot)}\n> Exported: ${new Date().toISOString()}\n`);
     parts.push('---\n');
 
     let fileCount = 0;

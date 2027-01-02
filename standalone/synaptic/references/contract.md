@@ -302,6 +302,7 @@ another owner maintains in place, such as a shared library or a handbook. Adopti
 | `links` | brain or store | `wikilink` | `wikilink` \| `markdown` \| `both`: which link syntax makes edges and MOC membership; any other value is an ERROR |
 | `exclude` | brain or store | `[]` | path prefixes under the node root that are not nodes (payloads), matched on whole path segments |
 | `evidence_levels` | brain or store | absent | ordered list, weakest first; validates the optional `evidence` field (§1) |
+| `parts` | brain | absent: every part | list of the parts this brain uses (*Parts*, below) |
 | `fixture` | brain | absent | `true` marks a test or benchmark brain. It boots as usual when its folder is the CWD, but is never resolved or announced for work that reaches it from another folder (`references/multi-folder.md`) |
 
 In a brain, nodes, edges and `exclude` are scoped to `knowledge/`; with `links: markdown` or `both`,
@@ -310,6 +311,23 @@ Markdown-link existence is checked brain-wide (every `.md` outside `templates/`,
 then a brain reaches a store's files with relative Markdown links, as out-of-root files (existence-
 checked, never edges). Only `tools/check.js` and its readiness block read the manifest today; other
 tools see a brain's `[[wikilinks]]` only.
+
+**Parts.** `parts:` in `BRAIN.md` lists what a brain uses: `knowledge` (always on), `registries`,
+`references`, `tasks` (with `proposals/` and `playgrounds/`), `journal` (with capture hooks) and
+`harness` (rules and setup record). **Without the key every part is on**, as in any brain made before it.
+
+A part that the list leaves out is off on purpose. No procedure creates it, writes to it, asks for it,
+deploys its hooks or reports it as missing or low; a step that only serves it is skipped. What would
+have gone there goes to a part that is on, or the owner is told that it has no home. Turning a part on is
+the owner's choice: add its name, then create its folder from `templates/`. Nothing is migrated. A folder
+that exists but is not listed is reported once, never deleted.
+
+The key guides agents; scripts do not read it. A capture hook already installed for every folder, or the
+VS Code helper, would still create its own folder (`journal/_activity/`, `harness/setup/`). Wire neither
+for a brain without that part, and tell an owner who has such a hook.
+
+`parts: [knowledge, registries, references]` is a **wiki-only** brain (`templates/BRAIN.wiki.md`). It
+boots, so it is for people who open an agent *in* it. Knowledge that other projects inherit is a node store.
 
 **Resolution** (`node tools/check.js <folder>`):
 

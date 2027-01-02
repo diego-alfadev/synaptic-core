@@ -112,6 +112,53 @@ const PROP_HEAD = '| id | status | title | from | to | note | updated |\n|---|--
 // --- check.js: the contract -----------------------------------------------------------------------
 test('check.js: a minimal valid brain exits 0', () => { check(validBrain(), 0); });
 
+// The wiki-only layout exactly as references/init.md generates it: shipped templates, filled in.
+function wikiBrain() {
+  const b = path.join(tmp('wiki'), '.synaptic');
+  const templates = path.join(__dirname, '..', 'standalone', 'synaptic', 'templates');
+  const fill = (rel) => fs.readFileSync(path.join(templates, rel), 'utf8')
+    .replace(/\{\{YYYY-MM-DD\}\}/g, TODAY).replace(/\{\{project\|role\|org\|life\}\}/g, 'project');
+  write(b, 'BRAIN.md', fill('BRAIN.wiki.md').replace(/\{\{[^}]*\}\}/g, 'Synthetic'));
+  write(b, 'knowledge/INDEX.md', '# Index\n\n- [[alpha/_index]] — first cluster\n');
+  write(b, 'knowledge/alpha/_index.md', '# Alpha\n\n- [[node-one]] — first page\n- [[node-two]] — second page\n');
+  write(b, 'knowledge/alpha/node-one.md', node('Node one', 'See [[node-two]]; the table is [[environments]].'));
+  write(b, 'knowledge/alpha/node-two.md', node('Node two', 'See [[node-one]].'));
+  write(b, 'registries/_index.md', `${fill('registries/_index.md')}\n- [[environments]] — where it runs\n`);
+  write(b, 'registries/environments.md', node('Environments', '| Name |\n|---|\n| test |', [
+    'description: Environments', 'type: registry', 'status: active', `updated: ${TODAY}`, 'tags: [ci]']));
+  write(b, 'references/_index.md', fill('references/_index.md'));
+  return b;
+}
+
+test('wiki-only: the generated layout passes clean and no tool adds another part', () => {
+  const b = wikiBrain(), before = snapshot(b);
+  check(b, 0, ['0 error(s), 0 warning(s)']);
+  const out = path.join(tmp('wiki-out'), 'export.md');
+  const exported = tool('export.js', [b, out]);
+  assert(exported.code === 0, tail(exported.out));
+  const pasted = fs.readFileSync(out, 'utf8');
+  assert(pasted.includes('registries/environments.md'), 'export lacks the registry');
+  assert(pasted.includes('SYNAPTIC HAND-BACK'), 'a chat that gets the export cannot hand a change back');
+  const entry = JSON.stringify({ date: TODAY, text: 'No journal here' });
+  const log = spawnSync(process.execPath, [path.join(__dirname, '..', 'tools', 'memory-log.js'), b, 'append'], { input: entry, encoding: 'utf8' });
+  assert(log.status === 1, `memory-log must refuse a brain without a journal: ${log.stdout}`);
+  assert(snapshot(b) === before, 'a tool changed the brain');
+});
+
+test('wiki-only: a second boot template, and the full one keeps every part on', () => {
+  const templates = path.join(__dirname, '..', 'standalone', 'synaptic', 'templates');
+  const wiki = fs.readFileSync(path.join(templates, 'BRAIN.wiki.md'), 'utf8');
+  const full = fs.readFileSync(path.join(templates, 'BRAIN.md'), 'utf8');
+  assert(/^parts: \[knowledge, registries, references\]$/m.test(wiki), 'the wiki template lacks its parts');
+  assert(!/^parts:/m.test(full), 'the full template must not carry parts: absent means all');
+  assert(!/`(?:journal|harness|playgrounds|tasks|proposals|templates)\//.test(wiki), 'the wiki template points at a part it lacks');
+  assert(/commit each save at once/.test(wiki) && /Push: \{\{only when the owner asks \|/.test(wiki), 'the wiki template lacks its commit rule or the owner\'s push choice');
+  assert(!/commit each save/.test(full), 'the commit rule is for knowledge-only brains');
+  assert(/When the owner pastes such a block/.test(wiki) && !/When you receive such a block/.test(wiki), 'a block from anyone would be saved as if the owner had asked');
+  assert(/follow the indexes before you say that it is not recorded/.test(wiki), 'a failed text search would pass for an answer');
+  assert(/fetch before each save/.test(wiki) && /never force/.test(wiki) && /conversation resumed later/.test(wiki), 'the wiki template lets a session save over newer work');
+});
+
 test('check.js: a missing path exits 1', () => {
   check(path.join(tmp('nopath'), 'does-not-exist'), 1, ['path not found']);
 });
@@ -462,6 +509,23 @@ test('export.js: --split skips (does not write) a section with no files, and sti
   assert(fs.existsSync(`${prefix}-core.md`) && fs.existsSync(`${prefix}-knowledge.md`), 'non-empty sections not written');
   assert(!fs.existsSync(`${prefix}-registries.md`), 'an empty registries section was written');
   assert(r.out.includes('Skipped'), `no "Skipped" notice for empty sections\n${tail(r.out)}`);
+});
+
+test('export.js: names the brain and never writes the path of its folder or of the output', () => {
+  const named = validBrain();
+  const unnamed = validBrain();   // its BRAIN.md has no frontmatter
+  write(named, 'BRAIN.md', '---\nstandard: synaptic-core\nname: "River Club"\nscope: "project"\n---\n\n# River Club\n');
+  for (const [b, expected] of [[named, '> Brain: River Club\n'], [unnamed, '> Brain: unnamed\n']]) {
+    const dir = tmp('export-path');
+    assert(tool('export.js', [b, path.join(dir, 'brain.md')]).code === 0, 'single export failed');
+    assert(tool('export.js', [b, path.join(dir, 'part'), '--split']).code === 0, 'split export failed');
+    for (const name of ['brain.md', 'part-core.md', 'part-knowledge.md']) {
+      const md = fs.readFileSync(path.join(dir, name), 'utf8');
+      assert(md.includes(expected), `${name} lacks "${expected.trim()}"\n${md.slice(0, 300)}`);
+      for (const p of [b, path.dirname(b), dir]) assert(!md.includes(p), `${name} contains the path ${p}`);
+    }
+    assert(fs.readFileSync(path.join(dir, 'part-core.md'), 'utf8').startsWith('# Synaptic Brain Export — part-core.md\n'), 'split title is not the file name');
+  }
 });
 
 // --- deploy.js: the harness writer ------------------------------------------------------------------

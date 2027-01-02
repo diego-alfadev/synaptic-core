@@ -150,6 +150,9 @@ pasting into a chat context. Equivalent to exporting a brain by hand for a hando
 Binary payloads in `references/raw/` are listed as "omitted binary payload (N bytes)"
 rather than embedded.
 
+**Header:** the `name:` of `BRAIN.md` and the export time. It never holds the path of the brain's folder.
+Paths written in the brain's own files are exported as they are.
+
 **Split output (`--split`):** emits 4 named files:
 
 | File | Contents |

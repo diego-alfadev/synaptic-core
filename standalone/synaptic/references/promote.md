@@ -16,7 +16,8 @@ command and no sync; the owner runs git.
 ## The playbook
 
 1. **Propose.** Pick a child node and add a `proposals/INDEX.md` row for it (`from:` the node). The
-   owner approves before anything below is written.
+   owner approves before anything below is written. A brain whose `parts:` leaves out `tasks` has no
+   such index: propose it in the conversation.
 2. **Generality test.** Does the claim still hold with another brand, palette, language or topic? If
    not, stop: it stays in the child. A consumer may add its own tests here.
 3. **Confidentiality gate.** The promoted text leaves the child, so it is egress. Remove third-party

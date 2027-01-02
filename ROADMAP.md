@@ -118,6 +118,20 @@ The v1 file contract (frontmatter + tags + INDEX + `[[wikilinks]]` + registries)
 
 > **Private only.** A shared brain is **private and access-controlled**. A *public* brain pattern is **rejected for any client-facing material** — knowledge bases accrete sensitive context; confidentiality and governance come first. It may be described generically (away from any client context) only as a pattern-with-a-confidentiality-caveat.
 
+### Brains read from chat apps — **parked until an app can open a repository from a phone**
+
+**What:** ask a brain from an assistant that is not a coding agent (the Gemini app was the first candidate, through its GitHub import), and get an exact answer that names its page.
+
+**First, reading.** The bar is that it finds its way from `BRAIN.md` to the right page without taking in the whole brain, also in a large one. This is not measured yet. An exported file carries everything at once, so it only suits a small brain.
+
+**Then, bringing work back.** An app that cannot write to the repository can still hand over a change, a brief or a finding for a session with files to save. A wiki-only brain already describes that block for a change.
+
+**Why it is parked:** on 2027-01-01 Gemini's GitHub import works only on a computer and takes a copy that does not sync, so each question about the current brain would start at a computer. Cloud coding sessions clone the repository each time and can be started from a phone; they are the way in meanwhile.
+
+**Checkpoint:** test reading when the app can open the current repository from a phone. Try direct writing when Google's agent, tasks or custom apps reach the European Economic Area; on 2027-01-01 its help pages exclude it.
+
+**Constraint:** sending a private brain to another provider is the owner's choice, made for each brain.
+
 ### Multi-brain coexistence — **deferred (Cortex / v2.0)**
 
 **What:** more than one brain active over the same folder at once, with deterministic arbitration between them (today it stays **one brain per workspace** — reach means one brain reachable from more folders, not two active brains firing together).

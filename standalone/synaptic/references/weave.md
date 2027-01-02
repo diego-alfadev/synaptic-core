@@ -127,7 +127,7 @@ Search for nodes whose titles, descriptions, or tag sets overlap significantly:
 
 ### Pass 5 — Theme promotion (journal/playground → knowledge)
 
-Review `journal/_current.md` and any open `playgrounds/`:
+Review `journal/_current.md` and any open `playgrounds/` (skip this pass if `parts:` leaves both out):
 
 - Apply the **2+-instances rule in reverse**: if a concept, pattern, or problem appears in
   2 or more recent journal entries or playground artifacts but has no node in `knowledge/`:

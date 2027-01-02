@@ -3,6 +3,7 @@
 # Capture mechanism — deploy host hooks
 
 > Read when init or the upgrade routine deploys capture hooks (`references/init.md`, Self-Wire step d).
+> Never for a brain whose `parts:` leaves out `journal`: every hook here would create that folder.
 
 ## Capture mechanism — deploy host hooks (CORE; v1-final §5.9)
 

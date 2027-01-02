@@ -57,6 +57,11 @@ capture events, MCP discovery or model curation. Report those integration result
 > paste-to-your-agent form of all of this is **`docs/UPGRADE-v0.3-to-v1.AGENT.md`** (written for v0.3 sources; for a v0.4 / v0.5 brain follow this file) — prefer driving a
 > real migration from there. Where this addendum and the older body differ, **the addendum wins.**
 
+> **Parts.** If `BRAIN.md` has `parts:`, an upgrade creates nothing for a part it leaves out
+> (`references/contract.md` §8): without `journal`, no `journal/_activity/` and no hooks; without
+> `tasks`, no `playgrounds/.gitignore`. A wiki-only brain keeps its own shorter bridge (`references/init.md`,
+> *Wiki-only brain*).
+
 ## v1.5.0 addendum — deploy the activity marker (the mechanical capture floor)
 
 > Runs on **every** `/synaptic-upgrade` (and `/synaptic-init`), including the light already-schema-`1.0`
