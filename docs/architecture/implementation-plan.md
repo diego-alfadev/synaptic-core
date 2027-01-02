@@ -4,7 +4,7 @@
 > structures described here (`identity/`, `BOOTSTRAP.md`/`MANIFEST.md`, `_tree.yaml`, `areas/`+`domains/`,
 > per-brain `skills/`, the `seed/` notion, the CORE/TOOLS/ECOSYSTEM naming) were **replaced** by later
 > decisions. For the current design read, in order: ADR-001 → ADR-002 → ADR-003, then `ROADMAP.md` and
-> `strategy/v1-final.md`. In v1: there is **no `seed/`** (the skill bundle's `templates/` are the single
+> `strategy/v1-final.md` (an external pre-v1 design note not shipped in this repository; see ADR-001 through ADR-004 and `docs/concepts/_index.md`). In v1: there is **no `seed/`** (the skill bundle's `templates/` are the single
 > source of truth; the example brain is assembled on demand), the layer naming is **CORE · Cortex ·
 > Ecosystem** (with **MCP = Cortex** and **hooks = CORE**), and **canvas is not a feature**. Kept for
 > provenance only.

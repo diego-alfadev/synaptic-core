@@ -25,11 +25,18 @@ These are not three products or three modes. They are the same brain with its br
 
 "Going global" is simply moving the bridge up to user level — **with no need to move the brain folder.** The far end of the axis (a truly-global brain that serves all your folders) is nothing more special than *the bridge wired at user level.*
 
-## One reach at a time (v1.4.0)
+## One reach at a time (and multi-folder workspaces in v1.8.1)
 
-v1.4.0 ships **one reach at a time**: whichever point on the axis you pick, exactly **one** brain is active over a given workspace. Choosing a reach point is *not* running two brains — it is one brain reachable from more folders. Two active bridges over the same location remains undefined and unsupported.
+Synaptic keeps **one active brain per workspace tree**: whichever point on the axis you pick, a
+single brain owns that tree. Choosing a reach point is *not* running two overlapping brains — it is
+one brain reaching *farther*. Two active bridges over the exact same path remains undefined and
+unsupported.
 
-This is the same **one-brain-per-workspace** contract Synaptic has always held, just stated on the reach axis: reach means one brain reaching *farther*, never two brains overlapping. Multi-brain **coexistence** — deliberately running, say, a separate per-client brain alongside a global one — is a *convenience* deferred to a later release (v2.0 / Cortex). It is not a confidentiality requirement (see below), and until it ships you keep one brain per workspace.
+In **multi-folder sessions (v1.8.1)**, each folder brain owns only its own tree (nearest enclosing
+valid `.synaptic/BRAIN.md`), while a user-global brain covers paths with no enclosing project brain.
+Capture hooks run only for the session's primary folder; capture in added folders is manual. Full
+coexistence arbitration between a global brain and a folder brain on the same path remains deferred
+to **v2.0 / Cortex**. See `standalone/synaptic/references/multi-folder.md`.
 
 ## The confidentiality control — the leak rule
 
@@ -45,12 +52,12 @@ The exception, so the rule is not over-read: a **project-scoped brain that holds
 
 ## A note on VS Code Copilot (`*.instructions.md`)
 
-VS Code Copilot splits what other hosts keep in one `AGENTS.md` into `*.instructions.md` (and `*.chatmode.md`) files. Its `applyTo:` globs only scope *which files within a workspace* a fragment attaches to — they do **not** grant reach. Reach still comes from **placement level**: a user-level `*.instructions.md` fragment *is* "the bridge at user level"; a workspace fragment gives project reach. Treat Copilot's `*.instructions.md` as the same bridge content other hosts hold in `AGENTS.md`, fragmented per Copilot's convention. `AGENTS.md` is the emerging cross-tool standard for this content; other hosts' files are host-specific carriers of the same thing.
+VS Code Copilot splits what other hosts keep in one `AGENTS.md` into `*.instructions.md` (and historical `*.chatmode.md`) files. Its `applyTo:` globs only scope *which files within a workspace* a fragment attaches to — they do **not** grant reach. Reach still comes from **placement level**: a user-level `*.instructions.md` fragment *is* "the bridge at user level"; a workspace fragment gives project reach. Treat Copilot's `*.instructions.md` as the same bridge content other hosts hold in `AGENTS.md`, fragmented per Copilot's convention. `AGENTS.md` is the emerging cross-tool standard for this content; other hosts' files are host-specific carriers of the same thing.
 
 ---
 
 **Related:**
 - [Local-vs-remote data boundary](./local-vs-remote-boundary.md) — where the data goes; the leak rule here is the placement side of that governance line
-- [Navigation and the two-plane model](./navigation-and-planes.md) — the wiki/harness planes; the bridge lives in the harness plane
+- [Navigation and the two-plane model](./navigation-and-planes.md) — the wiki/harness planes; the bridge lives in the outer user harness
 - [Simplicity guardrail](./simplicity-guardrail.md) — why "reach" adds no new mode or schema, only placement
 - Back to the [concepts index](./_index.md) · the [README](../../README.md)

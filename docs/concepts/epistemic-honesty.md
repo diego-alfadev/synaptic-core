@@ -20,6 +20,35 @@ This is the difference between a knowledge base that *holds* answers and one tha
 
 And because all three affordances are **optional and additive**, they cost nothing where they are not needed. A personal brain can ignore them entirely; a brain supporting regulated work can lean on them heavily. The format is the same either way — nothing forks when the governance requirement appears.
 
+## Worked example — one auditable knowledge node
+
+```markdown
+---
+description: "Risk lead signs off production releases before the Friday noon cutoff"
+type: decision
+status: active
+updated: 2026-11-15
+tags:
+  - releases
+  - governance
+source: "Release review meeting 2026-11-15"
+confidence: high
+evidence: team-approved
+depends_on:
+  - "[[release-checklist]]"
+---
+
+# Release sign-off policy
+
+Every production release requires written approval from the risk lead before Friday 12:00 UTC.
+Emergency hotfixes follow the rollback procedure and are reviewed on the next business day.
+
+## bias-check
+
+- Open question: backup approver while the risk lead is on leave is not yet documented.
+- Condition to revisit: if the release cadence moves from weekly to continuous delivery.
+```
+
 ## The clean separation
 
 Note the boundary one more time, because it is load-bearing: the bias-check (and all epistemic metadata) scopes **knowledge**, not the agent. "This claim is low-confidence and contradicted by X" is a fact about the knowledge. "Be cautious and hedge your tone" is a behavioural instruction — and that belongs in the harness, never in the brain. Keeping the two apart is what lets the brain travel between a cautious agent and a confident one without either of them inheriting the wrong instructions.
@@ -28,7 +57,7 @@ Note the boundary one more time, because it is load-bearing: the bias-check (and
 
 **Related:**
 - [Typed edges](./typed-edges.md) — the `contradicts` edge that pairs with a node's `## bias-check`
-- [Navigation and planes](./navigation-and-planes.md) — why persona/behaviour lives in the harness plane, not the brain
+- [Navigation and planes](./navigation-and-planes.md) — why persona/behaviour lives in the outer user harness, not inside the brain
 - [RAG vs wiki vs brain](./rag-vs-wiki-vs-brain.md) — why a curated, auditable read beats a re-derived RAG answer for governed work
 - [Capture and consolidation](./capture-and-consolidation.md) — the quality gate where source/confidence get stamped
 - Back to the [concepts index](./_index.md) · the [README](../../README.md)

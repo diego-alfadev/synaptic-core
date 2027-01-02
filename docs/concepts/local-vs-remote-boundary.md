@@ -16,7 +16,7 @@ For a regulated enterprise client the first question is rarely "is it useful?" �
 | **Capture hooks (activity ledger)** | **100% LOCAL.** Host-run shell lines append `boot`/`stop` to `journal/_activity/<host-token>-<date>.log`: per-day counts, a 12-hex host token instead of the machine name, kept out of git by a `.gitignore` (a synced folder still syncs it). | Local usage data for `/synaptic-audit`'s capture-yield check only. Nothing is sent anywhere. The token is pseudonymous, not anonymous. |
 | **TOOLS (`tools/*.js`)** | **100% LOCAL.** Zero-dependency Node (`node:fs`/`path`/`process` only); **no network** — the interactive `graph.html` embeds all JS/CSS inline, with no CDN, `<script src>`, or `<link href>`. | Deterministic local processing; no telemetry, no fetch. |
 | **The agent / harness (host LLM)** | **REMOTE where the host is remote.** When an agent reads brain prose to reason, that prose enters the host LLM's context — governed by **the host's** data policy, not by Synaptic. | This is the **only** egress point, and it is the host's boundary, not ours. Synaptic adds no new egress. On a local/on-prem model, even this stays local. |
-| **Cortex (future, P3)** | Designed all-local (QMD-class on-device models, a sidecar SQLite index built *from* the files). | Named as a future accelerator that **preserves** the local posture; never a mandatory remote service. |
+| **Cortex (local preview; semantic sidecars future)** | **100% LOCAL.** Optional `tools/cortex.js` and stdio MCP server use an in-memory or explicit local SQLite cache with zero network; future semantic sidecars stay on-device. | Local accelerator that preserves the local posture; never a mandatory remote service. |
 
 ## Only one egress point
 

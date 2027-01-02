@@ -25,9 +25,9 @@ touched path, and states the manual-capture limit once.
   capture.
 - **Optional discovery rule.** A path-free `BEGIN:SYNAPTIC-DISCOVERY` block for the user-level
   carrier carries these rules into sessions where the skill is not loaded. It is installed only on
-  explicit request (`references/init.md` §a5), never offered unprompted.
+  explicit request ([`references/init.md`](standalone/synaptic/references/init.md) §a5), never offered unprompted.
 
-The guard lives in an on-demand reference, `references/multi-folder.md`. `SKILL.md` grows by about
+The guard lives in an on-demand reference, [`references/multi-folder.md`](standalone/synaptic/references/multi-folder.md). `SKILL.md` grows by about
 138 tokens per load.
 
 ## Upgrade
@@ -40,7 +40,7 @@ package and reloads it before host detection. An engine older than 1.7.2 starts 
 
 ## Evidence and limits
 
-Claude Code 2.1.327 was probed headless in a scratch directory, including end-to-end runs with and
+Claude Code 2.1.327 was probed headless in a separate OS temp directory, including end-to-end runs with and
 without this change ([spike](research/multi-folder-workspaces.md)). Codex and OpenCode rest on their
 official documentation, and Cursor on forum posts; none of them was probed live. Full automatic
 capture needs the brain's folder as the session's primary folder; elsewhere capture is manual

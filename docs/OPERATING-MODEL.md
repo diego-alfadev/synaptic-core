@@ -1,8 +1,8 @@
-# Synaptic operating model — review baseline
+# Synaptic operating model
 
-Status: agreed product contract as of 1.7.0; implementation claims remain scoped to observed evidence.
-Validation sequence: model → implement the agreed subset → Codex here → GitHub RC → owner-run VS Code migration → stable.
-Conceptual source of truth; host-specific acceptance evidence remains separate.
+Status: product contract for **v1.8.1** (usable beta); implementation and support claims remain
+scoped to observed evidence. Conceptual source of truth; host-specific acceptance evidence remains
+separate.
 
 ## One product, a declared working mode
 
@@ -106,42 +106,36 @@ If downloads are blocked, accept an authorised locally supplied bundle. If Node/
 run, choose the permitted file route and state its verification limits. Do not bypass restrictions
 or repeatedly retry denied capabilities. If minimum access is unmet, stop before changing the install.
 
-## Validation and release sequence
+## Release gates toward stable
 
-1. Close the model; align README, upgrade guide, status language and release-note draft.
-2. Implement the agreed behaviour/status/documentation subset before testing it. Existing candidate
-   tests cannot prove unimplemented model behaviour. Package fixes may start here and are mandatory before RC.
-3. Test Codex here on isolated synthetic data: real fresh-chat carrier proof, source-based resume,
-   capture/consolidation and second fresh-session resume. An inherited subagent is not a fresh-host
-   proof. No paid headless/API batch or client data. Native events/MCP are separate optional drills.
-4. Resolve remaining package/upgrade blockers; prepare a clearly labelled GitHub RC for the pilot. Its public page
-   is not a stable-integration claim. Shared version/source/artifacts stay immutable.
-5. The owner migrates from that page with his own agent on the chosen VS Code environment. Record the
-   actual distribution/harness/version and restrictions then. No editor update/test here now.
-6. Stable needs the real journey, operating/failure cases and agreed automation criterion to pass.
-   Failed pilots produce a new candidate, not a silent rewrite of the old one.
+1. **Coherent documented journey:** aligned README, upgrade guide, status language and release notes.
+2. **Real-host evidence:** live fresh-chat carrier proof, source-based resume, capture/consolidation
+   and second fresh-session resume on each claimed host (an inherited subagent is not fresh-host
+   proof). Native events and MCP are verified separately.
+3. **Owner-run VS Code pilot:** run from a pinned release or release candidate on the target VS Code
+   environment, recording actual distribution, harness/version and restrictions.
+4. **Bounded automatic curation:** at least one supported profile demonstrates a real native event
+   initiating permitted model work, persisted output and provenance, structural checks, bounded
+   retries and visible pending/failure. No unbounded retry, approval bypass or raw transcript capture
+   by default. Structural checks do not prove semantic accuracy. Restricted profiles may remain
+   explicitly assisted. MCP stays optional.
+5. **Immutable artifacts:** failed pilots produce a new version/candidate rather than rewriting
+   published bytes under the same tag.
 
-First-stable curation scope: **decided explicitly** — require one bounded automatic model-curation
-workflow in at least one supported profile. A real native event must initiate permitted model work;
-the agent persists a result and provenance; a checker verifies the persisted outcome. Exhausted
-attempts, interruptions and failures remain visible with pending work retained. No unbounded retry,
-approval bypass or raw transcript capture by default. Structural checks do not prove semantic accuracy.
-Synthetic tests establish adapter behaviour; real event firing and fresh-session retrieval establish
-the live acceptance evidence. Restricted profiles may remain explicitly assisted. MCP stays optional.
-
-The first implementation candidate is an opt-in Codex Stop command adapter: the native event can
-request one continuation from the existing agent, then check its scoped output. This is a build
-choice, not a support claim. No host configuration/trust change or live activation is implied.
+The first implementation candidate for automatic curation is an opt-in Codex `Stop` command adapter:
+the native event can request one continuation from the existing agent, then check its scoped output.
+This is a preview build choice, not a support claim. No host configuration/trust change or live
+activation is implied.
 
 ## Implementation and evidence boundaries
 
-The source candidate repairs the previous bootstrap's implicit-main/live-write path: it prepares
-one committed package, retains source metadata and verifies completeness/content before the agent
-applies selected targets. Same-version content checks and same-source migration dependencies are
-included. General package application remains an agent-run recoverable procedure. The VS Code helper
-adds a bounded, explicit project-file transaction when Node is available: staged candidates and
-preimages, current-byte checks, apply and targeted rollback. The no-Node path remains procedural.
-Neither path can establish loading or native execution merely by installing files.
+The release package flow prepares one committed package, retains source metadata and verifies
+completeness/content before the agent applies selected targets. Same-version content checks and
+same-source migration dependencies are included. General package application remains an agent-run
+recoverable procedure. The VS Code helper adds a bounded, explicit project-file transaction when
+Node is available: staged candidates and preimages, current-byte checks, apply and targeted rollback.
+The no-Node path remains procedural. Neither path can establish loading or native execution merely
+by installing files.
 
 The optional Codex adapter has synthetic state/structure tests and creates unpromoted curated drafts
 from selected saved sources. Native firing, model quality, cold-session retrieval and the host's

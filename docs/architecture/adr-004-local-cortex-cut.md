@@ -35,12 +35,22 @@ behaviour twice in shell would grow the existing maintenance cost.
 8. Use a host-neutral benchmark contract, synthetic fixtures and deterministic dry-run checkers.
    No paid batch and no comparison claim across changed models/settings.
 
+## Correction, January 2027: session memory
+
+The original decision asked a future MemoryLog to copy every entry into the journal and never to expire
+what had not been promoted. The copy is withdrawn: it would reduce a session memory such as Engram to a
+duplicate of the journal. When the owner attaches one, it holds what happened at full strength, and the
+journal keeps the handoff: where work stopped, the next step, open questions and risks. Consolidation reads the tool, read-only. The accepted cost: deleting the tool's store loses the
+detail that has not reached the wiki. No adapter or command is planned.
+
+[Simplicity Guardrail](../concepts/simplicity-guardrail.md): *attached session memory · optional, yes ·
+files-only path intact, yes: the journal · schema unchanged, yes*.
+
 ## Scope and exit criteria
 
 Local checkpoint: complete CORE candidate, conformance fixtures, CLI, lexical retrieval, real stdio
 MCP smoke tests, and a private staged brain upgrade with a tested restore path. MemoryLog, embeddings,
-multi-brain promotion and unattended maintenance are deferred. Keep MemoryLog's dual-write and
-no-expire-unpromoted requirements when it is later implemented.
+multi-brain promotion and unattended maintenance are deferred.
 
 Tests must cover current-file reads, path confinement including symlinks, Unicode/spaced paths,
 missing/corrupt caches, changed/deleted documents, malformed protocol input, and fallback. A small

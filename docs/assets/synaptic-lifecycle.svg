@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1200" height="360" viewBox="0 0 1200 360" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+  <title>Synaptic Daily Lifecycle</title>
+  <desc>Five-step lifecycle from installing the single synaptic skill through setup, work, explicit consolidation, and cold resume or handover.</desc>
+
+  <!-- Canvas -->
+  <rect width="1200" height="360" rx="20" fill="#0b1020"/>
+  <rect x="1" y="1" width="1198" height="358" rx="20" fill="none" stroke="#1e2748" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="40" y="42" font-size="12" font-weight="700" letter-spacing="1.4" fill="#5eead4">FROM INSTALL TO COLD RESUME</text>
+  <text x="40" y="72" font-size="23" font-weight="700" fill="#f8fafc">One skill installs everything — curation stays explicit and under your control</text>
+  <line x1="40" y1="88" x2="1160" y2="88" stroke="#1e2748" stroke-width="1"/>
+
+  <!-- Step 1: Install 1 skill -->
+  <rect x="40" y="106" width="204" height="170" rx="12" fill="#141b38" stroke="#243056" stroke-width="1.5"/>
+  <rect x="58" y="106" width="168" height="3" rx="1.5" fill="#5eead4"/>
+  <text x="58" y="134" font-size="11" font-weight="700" letter-spacing="0.9" fill="#5eead4">01 · ONCE</text>
+  <text x="58" y="160" font-size="17" font-weight="700" fill="#f8fafc">Install 1 skill</text>
+  <text x="58" y="185" font-size="12.5" fill="#aeb8da">Add the single synaptic</text>
+  <text x="58" y="203" font-size="12.5" fill="#aeb8da">skill via npx skills or</text>
+  <text x="58" y="221" font-size="12.5" fill="#aeb8da">the no-Node prompt.</text>
+  <rect x="58" y="240" width="168" height="22" rx="11" fill="#0f2c34" stroke="#5eead4" stroke-opacity="0.45"/>
+  <text x="142" y="255" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5eead4">no brain created yet</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="248" y1="191" x2="259" y2="191" stroke="#5eead4" stroke-width="2"/>
+  <polygon points="258,186 266,191 258,196" fill="#5eead4"/>
+
+  <!-- Step 2: Set up brain -->
+  <rect x="269" y="106" width="204" height="170" rx="12" fill="#141b38" stroke="#243056" stroke-width="1.5"/>
+  <rect x="287" y="106" width="168" height="3" rx="1.5" fill="#34d399"/>
+  <text x="287" y="134" font-size="11" font-weight="700" letter-spacing="0.9" fill="#34d399">02 · ONCE</text>
+  <text x="287" y="160" font-size="17" font-weight="700" fill="#f8fafc">Set up brain</text>
+  <text x="287" y="185" font-size="12.5" fill="#aeb8da">Run /synaptic-init.</text>
+  <text x="287" y="203" font-size="12.5" fill="#aeb8da">Creates .synaptic/ or</text>
+  <text x="287" y="221" font-size="12.5" fill="#aeb8da">~/.synaptic/ + bridge.</text>
+  <rect x="287" y="240" width="168" height="22" rx="11" fill="#0e2a29" stroke="#34d399" stroke-opacity="0.45"/>
+  <text x="371" y="255" text-anchor="middle" font-size="10.5" font-weight="700" fill="#34d399">keeps your rules safe</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="477" y1="191" x2="488" y2="191" stroke="#5eead4" stroke-width="2"/>
+  <polygon points="487,186 495,191 487,196" fill="#5eead4"/>
+
+  <!-- Step 3: Work normally -->
+  <rect x="498" y="106" width="204" height="170" rx="12" fill="#141b38" stroke="#243056" stroke-width="1.5"/>
+  <rect x="516" y="106" width="168" height="3" rx="1.5" fill="#60a5fa"/>
+  <text x="516" y="134" font-size="11" font-weight="700" letter-spacing="0.9" fill="#60a5fa">03 · DAILY</text>
+  <text x="516" y="160" font-size="17" font-weight="700" fill="#f8fafc">Work normally</text>
+  <text x="516" y="185" font-size="12.5" fill="#aeb8da">Boot reads BRAIN.md.</text>
+  <text x="516" y="203" font-size="12.5" fill="#aeb8da">Short breadcrumbs</text>
+  <text x="516" y="221" font-size="12.5" fill="#aeb8da">log key decisions.</text>
+  <rect x="516" y="240" width="168" height="22" rx="11" fill="#122342" stroke="#60a5fa" stroke-opacity="0.45"/>
+  <text x="600" y="255" text-anchor="middle" font-size="10.5" font-weight="700" fill="#60a5fa">stays under your rules</text>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="706" y1="191" x2="717" y2="191" stroke="#5eead4" stroke-width="2"/>
+  <polygon points="716,186 724,191 716,196" fill="#5eead4"/>
+
+  <!-- Step 4: Consolidate -->
+  <rect x="727" y="106" width="204" height="170" rx="12" fill="#141b38" stroke="#243056" stroke-width="1.5"/>
+  <rect x="745" y="106" width="168" height="3" rx="1.5" fill="#818cf8"/>
+  <text x="745" y="134" font-size="11" font-weight="700" letter-spacing="0.9" fill="#818cf8">04 · ON REQUEST</text>
+  <text x="745" y="160" font-size="17" font-weight="700" fill="#f8fafc">Consolidate</text>
+  <text x="745" y="185" font-size="12.5" fill="#aeb8da">/synaptic-consolidate</text>
+  <text x="745" y="203" font-size="12.5" fill="#aeb8da">distils linked notes</text>
+  <text x="745" y="221" font-size="12.5" fill="#aeb8da">and updates the index.</text>
+  <rect x="745" y="240" width="168" height="22" rx="11" fill="#1d1e42" stroke="#818cf8" stroke-opacity="0.45"/>
+  <text x="829" y="255" text-anchor="middle" font-size="10.5" font-weight="700" fill="#818cf8">you approve every save</text>
+
+  <!-- Arrow 4 -> 5 -->
+  <line x1="935" y1="191" x2="946" y2="191" stroke="#5eead4" stroke-width="2"/>
+  <polygon points="945,186 953,191 945,196" fill="#5eead4"/>
+
+  <!-- Step 5: Resume & share -->
+  <rect x="956" y="106" width="204" height="170" rx="12" fill="#141b38" stroke="#243056" stroke-width="1.5"/>
+  <rect x="974" y="106" width="168" height="3" rx="1.5" fill="#fbbf24"/>
+  <text x="974" y="134" font-size="11" font-weight="700" letter-spacing="0.9" fill="#fbbf24">05 · ANYTIME</text>
+  <text x="974" y="160" font-size="17" font-weight="700" fill="#f8fafc">Resume &amp; share</text>
+  <text x="974" y="185" font-size="12.5" fill="#aeb8da">Fresh chat boots cold</text>
+  <text x="974" y="203" font-size="12.5" fill="#aeb8da">from BRAIN.md, or runs</text>
+  <text x="974" y="221" font-size="12.5" fill="#aeb8da">/synaptic-handover.</text>
+  <rect x="974" y="240" width="168" height="22" rx="11" fill="#2f2514" stroke="#fbbf24" stroke-opacity="0.45"/>
+  <text x="1058" y="255" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fbbf24">any agent or teammate</text>
+
+  <!-- Bottom note -->
+  <rect x="40" y="294" width="1120" height="44" rx="10" fill="#10172d" stroke="#243056" stroke-width="1"/>
+  <text x="600" y="321" text-anchor="middle" font-size="12.5" fill="#cbd5e1"><tspan fill="#5eead4" font-weight="700">↺  Steps 3 → 5 repeat across sessions.</tspan> Plain-chat users can skip install with a shared folder; curation runs only when you ask.</text>
+</svg>

@@ -430,6 +430,10 @@ the presence of some text**. A journal that grew a wall of raw, unstructured, du
 "bible") is a capture-quality finding, not a healthy yield; a boot-heartbeat line alone is a boot, not
 a captured summary.
 
+**Session memory attached** (`BRAIN.md` has a `**Session memory:` rule; `references/capture-hooks.md`): the journal holds only the
+handoff. A Resume Anchor dated inside the window **is** the well-formed capture; few or no breadcrumbs are
+expected and are not a finding. Never open the tool to count its notes.
+
 **Capture-yield section (compute from files — journal timestamps + git log / frontmatter `updated`):**
 
 - **breadcrumbs-per-session** — journal breadcrumb count ÷ session (boot) count.

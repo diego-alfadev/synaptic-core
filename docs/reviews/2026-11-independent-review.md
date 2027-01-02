@@ -1,3 +1,5 @@
+> **Internal historical review artifact (pre-v1.8.1, `2.0.0-rc.1` candidate).** Kept for provenance only — not current user documentation.
+
 # Independent review brief — Claude / Fable
 
 Requested by the maintainer, 2026-11-10. This document is a review assignment, not a product

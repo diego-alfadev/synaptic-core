@@ -1,6 +1,6 @@
 # 1.7.2 — Baseline floor
 
-Status: implementation candidate; not a release or live-host acceptance claim.
+Status: shipped in v1.7.2 (retained in v1.8.1); live-host acceptance remains separate.
 
 ## Problem and scope
 
@@ -11,7 +11,8 @@ host configuration, and repeated proof requests.
 
 This patch makes the safe baseline a successful result, preserves selected profiles and
 separates configuration from evidence. Brain schema stays 1.0. Discover-and-auto-wire,
-multi-binding identity, profile discovery and concurrent session anchors belong to 1.8.
+multi-binding identity, profile discovery and concurrent session anchors did not ship in 1.8.0/1.8.1
+and remain deferred.
 
 ## Required behavior
 

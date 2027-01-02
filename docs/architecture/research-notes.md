@@ -4,7 +4,7 @@
 > structure (`BOOTSTRAP.md`, `identity/`, `_tree.yaml`, `inventory/`, `areas/`+`domains/`) that v0.4/v0.5/v1
 > replaced; the patterns themselves were adopted into the current design (write-validation gate,
 > consolidation formula, session rhythm). For the current design see ADR-001 → ADR-003, `ROADMAP.md`, and
-> `strategy/v1-final.md`. Kept for provenance only.
+> `strategy/v1-final.md` (an external pre-v1 design note not shipped in this repository; see ADR-001 through ADR-004 and `docs/concepts/_index.md`). Kept for provenance only.
 
 > Research date: 2026-03-01. Purpose: Identify patterns we can adopt in SYNAPTIC-CORE without compromising lightweight/portable design.
 

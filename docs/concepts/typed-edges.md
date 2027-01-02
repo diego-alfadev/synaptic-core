@@ -24,7 +24,7 @@ Why frozen? A small closed vocabulary stays consistent across every agent and ev
 
 - **Authored, not inferred.** Edges are written at capture time (or *proposed* by `/synaptic-maintain weave` and confirmed). The brain makes **no auto-discovery-of-links claim** — we cite [GraphRAG](https://github.com/microsoft/graphrag) only as **the direction** (multi-hop relational retrieval), not as something we run.
 - **One direction only.** You write `depends_on`; the inverse `required_by` is computed by `grep`, never stored. No index to keep in sync — there is no second copy of the relationship that can rot or disagree with the first.
-- **The frontmatter wikilink *is* the edge.** No separate edges file, no derived graph DB — typed edges are parser-safe block-list `[[wikilinks]]` in a node's frontmatter. Adding them is **backward-compatible** and never bumps the brain `schema_version`.
+- **The frontmatter wikilink *is* the edge.** No separate edges file, no derived graph DB — typed edges are parser-safe block-list `[[wikilinks]]` in a node's frontmatter (or relative `.md` paths when a brain or node store declares `links: markdown | both`, shipped in v1.8.0). Adding them is **backward-compatible** and never bumps the brain `schema_version`.
 
 ## The GraphRAG caveat — "direction, not claim"
 

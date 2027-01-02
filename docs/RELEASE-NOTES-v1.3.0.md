@@ -1,3 +1,5 @@
+> **Historical release notes (v1.3.0).** For the current release see [RELEASE-NOTES.md](../RELEASE-NOTES.md); for upgrades see [UPGRADING.md](../UPGRADING.md).
+
 # Synaptic Core — Release Notes v1.3.0
 
 **Date:** 2026-07-02 · **Engine:** 1.2.0 → **1.3.0** · **Brain schema:** unchanged (still **1.0**)

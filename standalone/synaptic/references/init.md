@@ -102,6 +102,13 @@ always-on journal breadcrumbs (those are a fixed-cost, best-effort instruction �
 `references/capture-hooks.md`). Reassurance if they hesitate: "You can change this one word later;
 `/synaptic-maintain weave` can also prune a `capture-all` brain back toward `selective`."
 
+**Round 1c — Session memory (only if a session memory's tools, such as Engram's, are in this session):**
+> "You already use {tool}. Should it keep what happens in each session, so the brain's journal holds only
+> where work stopped, the next step and open questions?"
+
+Not for a shared or user-global brain. On yes, follow `references/capture-hooks.md`, *Session memory beside the journal*.
+On no, or with no such tools, the journal works as usual and nothing is written about it.
+
 **Round 2 — Main clusters:**
 > "What are the main areas, products, or systems this brain will cover?"
 

@@ -1,60 +1,126 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg width="1000" height="560" viewBox="0 0 1000 560" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
-  <rect width="1000" height="560" rx="16" fill="#ffffff"/>
-  <rect x="1" y="1" width="998" height="558" rx="16" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+<svg width="1200" height="660" viewBox="0 0 1200 660" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+  <title>Synaptic Brain Architecture</title>
+  <desc>Bounded 3-to-4-hop index navigation from BRAIN.md to atomic notes, on-demand planes, and what stays outside the brain.</desc>
 
-  <g font-size="14">
-    <rect x="28" y="24" width="13" height="13" rx="3" fill="#dcfce7" stroke="#16a34a"/><text x="48" y="35" fill="#334155">boot</text>
-    <rect x="110" y="24" width="13" height="13" rx="3" fill="#dbeafe" stroke="#2563eb"/><text x="130" y="35" fill="#334155">wiki - what you know</text>
-    <rect x="320" y="24" width="13" height="13" rx="3" fill="#fef3c7" stroke="#d97706"/><text x="340" y="35" fill="#334155">harness - how you work</text>
-    <rect x="560" y="24" width="13" height="13" rx="3" fill="#f1f5f9" stroke="#64748b"/><text x="580" y="35" fill="#334155">working memory</text>
+  <!-- Canvas -->
+  <rect width="1200" height="660" rx="20" fill="#0b1020"/>
+  <rect x="1" y="1" width="1198" height="658" rx="20" fill="none" stroke="#1e2748" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="40" y="42" font-size="12" font-weight="700" letter-spacing="1.4" fill="#5eead4">HOW AN AGENT READS A SYNAPTIC BRAIN</text>
+
+  <!-- Legend (top right) -->
+  <g font-size="12" fill="#aeb8da">
+    <circle cx="766" cy="38" r="5" fill="#34d399"/>
+    <text x="777" y="42">Boot</text>
+    <circle cx="826" cy="38" r="5" fill="#60a5fa"/>
+    <text x="837" y="42">Notes</text>
+    <circle cx="886" cy="38" r="5" fill="#fbbf24"/>
+    <text x="897" y="42">Optional rules</text>
+    <circle cx="1012" cy="38" r="5" fill="#94a3b8"/>
+    <text x="1023" y="42">Working memory</text>
   </g>
 
-  <g font-size="17" font-weight="700">
-    <rect x="60" y="70" width="300" height="58" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
-    <text x="210" y="95" text-anchor="middle" fill="#14532d">BRAIN.md</text>
-    <text x="210" y="116" text-anchor="middle" font-size="13" font-weight="400" fill="#3f6212">the only file read at session start</text>
+  <text x="40" y="72" font-size="22" font-weight="700" fill="#f8fafc">Bounded index navigation — open only the 1–2 notes needed, never the whole folder</text>
+  <line x1="40" y1="88" x2="1160" y2="88" stroke="#1e2748" stroke-width="1"/>
 
-    <rect x="60" y="166" width="300" height="58" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
-    <text x="210" y="191" text-anchor="middle" fill="#1e3a8a">knowledge/INDEX.md</text>
-    <text x="210" y="212" text-anchor="middle" font-size="13" font-weight="400" fill="#1d4ed8">hub map-of-content / the 7 clusters</text>
+  <!-- Left Panel: Bounded read path -->
+  <rect x="40" y="106" width="490" height="444" rx="14" fill="#0e152b" stroke="#243056" stroke-width="1.5"/>
+  <text x="64" y="134" font-size="11" font-weight="700" letter-spacing="1.2" fill="#94a3b8">BOUNDED READ PATH · 3–4 HOPS</text>
 
-    <rect x="60" y="262" width="300" height="58" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
-    <text x="210" y="287" text-anchor="middle" fill="#1e3a8a">{cluster}/_index.md</text>
-    <text x="210" y="308" text-anchor="middle" font-size="13" font-weight="400" fill="#1d4ed8">sub-map / one line per node</text>
+  <!-- Hop 1: BRAIN.md -->
+  <rect x="64" y="150" width="442" height="72" rx="10" fill="#141b38" stroke="#26544b" stroke-width="1.5"/>
+  <rect x="64" y="160" width="4" height="52" rx="2" fill="#34d399"/>
+  <rect x="82" y="164" width="58" height="20" rx="10" fill="#0e2a29" stroke="#34d399" stroke-opacity="0.55"/>
+  <text x="111" y="178" text-anchor="middle" font-size="10" font-weight="700" fill="#34d399">HOP 1</text>
+  <text x="152" y="180" font-size="16" font-weight="700" fill="#f8fafc">BRAIN.md</text>
+  <text x="82" y="206" font-size="12.5" fill="#aeb8da">The only file read at session start (context capsule + map)</text>
 
-    <rect x="60" y="358" width="300" height="58" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
-    <text x="210" y="383" text-anchor="middle" fill="#1e3a8a">node.md (the 1-2 you need)</text>
-    <text x="210" y="404" text-anchor="middle" font-size="13" font-weight="400" fill="#1d4ed8">atomic / linked with [[wikilinks]]</text>
-  </g>
+  <!-- Arrow 1 -->
+  <line x1="285" y1="222" x2="285" y2="239" stroke="#5eead4" stroke-width="2"/>
+  <polygon points="280,238 290,238 285,246" fill="#5eead4"/>
 
-  <g fill="#2563eb">
-    <rect x="208.5" y="128" width="3" height="32"/><polygon points="205,160 215,160 210,166"/>
-    <rect x="208.5" y="224" width="3" height="32"/><polygon points="205,256 215,256 210,262"/>
-    <rect x="208.5" y="320" width="3" height="32"/><polygon points="205,352 215,352 210,358"/>
-  </g>
-  <text x="210" y="444" text-anchor="middle" font-size="14" font-weight="700" fill="#0f766e">bounded navigation - index first, then only the notes needed</text>
+  <!-- Hop 2: knowledge/INDEX.md -->
+  <rect x="64" y="246" width="442" height="72" rx="10" fill="#141b38" stroke="#243056" stroke-width="1.5"/>
+  <rect x="64" y="256" width="4" height="52" rx="2" fill="#60a5fa"/>
+  <rect x="82" y="260" width="58" height="20" rx="10" fill="#122342" stroke="#60a5fa" stroke-opacity="0.55"/>
+  <text x="111" y="274" text-anchor="middle" font-size="10" font-weight="700" fill="#60a5fa">HOP 2</text>
+  <text x="152" y="276" font-size="16" font-weight="700" fill="#f8fafc">knowledge/INDEX.md</text>
+  <text x="82" y="302" font-size="12.5" fill="#aeb8da">Hub map of content — one line per topic cluster</text>
 
-  <text x="440" y="60" font-size="14" font-weight="700" fill="#64748b">loaded on demand</text>
-  <g font-size="16" font-weight="700">
-    <rect x="440" y="166" width="500" height="54" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
-    <text x="464" y="190" fill="#1e3a8a">registries/</text>
-    <text x="464" y="209" font-size="13" font-weight="400" fill="#1d4ed8">tabular lookups - resources, repos, glossary</text>
+  <!-- Arrow 2 -->
+  <line x1="285" y1="318" x2="285" y2="335" stroke="#5eead4" stroke-width="2"/>
+  <polygon points="280,334 290,334 285,342" fill="#5eead4"/>
 
-    <rect x="440" y="232" width="500" height="54" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
-    <text x="464" y="256" fill="#1e3a8a">references/</text>
-    <text x="464" y="275" font-size="13" font-weight="400" fill="#1d4ed8">existence index + raw/ verbatim drop-zone</text>
+  <!-- Hop 3: {cluster}/_index.md -->
+  <rect x="64" y="342" width="442" height="72" rx="10" fill="#141b38" stroke="#243056" stroke-width="1.5"/>
+  <rect x="64" y="352" width="4" height="52" rx="2" fill="#60a5fa"/>
+  <rect x="82" y="356" width="58" height="20" rx="10" fill="#122342" stroke="#60a5fa" stroke-opacity="0.55"/>
+  <text x="111" y="370" text-anchor="middle" font-size="10" font-weight="700" fill="#60a5fa">HOP 3</text>
+  <text x="152" y="372" font-size="16" font-weight="700" fill="#f8fafc">{cluster}/_index.md</text>
+  <text x="82" y="398" font-size="12.5" fill="#aeb8da">Cluster sub-map — one routing line per note</text>
 
-    <rect x="440" y="298" width="500" height="54" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
-    <text x="464" y="322" fill="#78350f">harness/</text>
-    <text x="464" y="341" font-size="13" font-weight="400" fill="#92400e">conventions / guardrails / skills - deployed, not loaded</text>
+  <!-- Arrow 3 -->
+  <line x1="285" y1="414" x2="285" y2="431" stroke="#5eead4" stroke-width="2"/>
+  <polygon points="280,430 290,430 285,438" fill="#5eead4"/>
 
-    <rect x="440" y="364" width="500" height="54" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
-    <text x="464" y="388" fill="#334155">journal/ + playgrounds/</text>
-    <text x="464" y="407" font-size="13" font-weight="400" fill="#475569">thin working memory / per-task workspaces, archived on close</text>
-  </g>
+  <!-- Hop 4: node.md -->
+  <rect x="64" y="438" width="442" height="72" rx="10" fill="#141b38" stroke="#2c5e63" stroke-width="1.5"/>
+  <rect x="64" y="448" width="4" height="52" rx="2" fill="#5eead4"/>
+  <rect x="82" y="452" width="58" height="20" rx="10" fill="#0f2c34" stroke="#5eead4" stroke-opacity="0.6"/>
+  <text x="111" y="466" text-anchor="middle" font-size="10" font-weight="700" fill="#5eead4">HOP 4</text>
+  <text x="152" y="468" font-size="16" font-weight="700" fill="#f8fafc">node.md (only the 1–2 needed)</text>
+  <text x="82" y="494" font-size="12.5" fill="#aeb8da">Atomic Markdown note linked with [[wikilinks]] &amp; typed edges</text>
 
-  <rect x="60" y="470" width="880" height="58" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-  <text x="500" y="495" text-anchor="middle" font-size="16" font-weight="700" fill="#334155">OUT of the brain - persona, tone, chat language</text>
-  <text x="500" y="516" text-anchor="middle" font-size="13" fill="#64748b">live in your agent harness (AGENTS.md / CLAUDE.md), never inside the brain - your agent stays yours</text>
+  <text x="285" y="534" text-anchor="middle" font-size="12" font-weight="700" fill="#5eead4">Depth stays constant as the brain grows</text>
+
+  <!-- Connector between panels -->
+  <circle cx="506" cy="186" r="4" fill="#5eead4"/>
+  <line x1="510" y1="186" x2="552" y2="186" stroke="#5eead4" stroke-width="1.6" stroke-dasharray="4,4"/>
+  <polygon points="551,182 559,186 551,190" fill="#5eead4"/>
+
+  <!-- Right Panel: Loaded on demand -->
+  <rect x="560" y="106" width="600" height="444" rx="14" fill="#0e152b" stroke="#243056" stroke-width="1.5"/>
+  <text x="584" y="134" font-size="11" font-weight="700" letter-spacing="1.2" fill="#94a3b8">LOADED ON DEMAND · NEVER EAGER-LOADED</text>
+
+  <!-- Card 1: registries/ -->
+  <rect x="584" y="150" width="552" height="76" rx="10" fill="#141b38" stroke="#243056" stroke-width="1.5"/>
+  <rect x="584" y="160" width="4" height="56" rx="2" fill="#60a5fa"/>
+  <text x="606" y="181" font-size="16" font-weight="700" fill="#f8fafc">registries/</text>
+  <rect x="1012" y="164" width="104" height="22" rx="11" fill="#122342" stroke="#60a5fa" stroke-opacity="0.45"/>
+  <text x="1064" y="179" text-anchor="middle" font-size="11" font-weight="700" fill="#60a5fa">Lookup tables</text>
+  <text x="606" y="208" font-size="12.5" fill="#aeb8da">Tabular lookup tables — repos, environments, resources, glossary.</text>
+
+  <!-- Card 2: references/ + raw/ -->
+  <rect x="584" y="242" width="552" height="76" rx="10" fill="#141b38" stroke="#243056" stroke-width="1.5"/>
+  <rect x="584" y="252" width="4" height="56" rx="2" fill="#818cf8"/>
+  <text x="606" y="273" font-size="16" font-weight="700" fill="#f8fafc">references/ + raw/</text>
+  <rect x="1018" y="256" width="98" height="22" rx="11" fill="#1d1e42" stroke="#818cf8" stroke-opacity="0.45"/>
+  <text x="1067" y="271" text-anchor="middle" font-size="11" font-weight="700" fill="#818cf8">Raw sources</text>
+  <text x="606" y="300" font-size="12.5" fill="#aeb8da">Verbatim specs &amp; memos — distilled into notes with source: and contradicts:.</text>
+
+  <!-- Card 3: harness/ -->
+  <rect x="584" y="334" width="552" height="76" rx="10" fill="#141b38" stroke="#243056" stroke-width="1.5"/>
+  <rect x="584" y="344" width="4" height="56" rx="2" fill="#fbbf24"/>
+  <text x="606" y="365" font-size="16" font-weight="700" fill="#f8fafc">harness/</text>
+  <rect x="1008" y="348" width="108" height="22" rx="11" fill="#2f2514" stroke="#fbbf24" stroke-opacity="0.45"/>
+  <text x="1062" y="363" text-anchor="middle" font-size="11" font-weight="700" fill="#fbbf24">Optional rules</text>
+  <text x="606" y="392" font-size="12.5" fill="#aeb8da">Conventions &amp; guardrails deployed only when approved, never read at boot.</text>
+
+  <!-- Card 4: journal/ + tasks/ + playgrounds/ -->
+  <rect x="584" y="426" width="552" height="76" rx="10" fill="#141b38" stroke="#243056" stroke-width="1.5"/>
+  <rect x="584" y="436" width="4" height="56" rx="2" fill="#94a3b8"/>
+  <text x="606" y="457" font-size="16" font-weight="700" fill="#f8fafc">journal/ + tasks/ + playgrounds/</text>
+  <rect x="994" y="440" width="122" height="22" rx="11" fill="#1b2438" stroke="#94a3b8" stroke-opacity="0.45"/>
+  <text x="1055" y="455" text-anchor="middle" font-size="11" font-weight="700" fill="#cbd5e1">Working memory</text>
+  <text x="606" y="484" font-size="12.5" fill="#aeb8da">Thin resume anchor, task index, per-task workspaces archived on close.</text>
+
+  <text x="860" y="534" text-anchor="middle" font-size="12" fill="#94a3b8">templates/ provides scaffolding for new notes, registries, playbooks &amp; work items</text>
+
+  <!-- Bottom Banner: Out of the brain -->
+  <rect x="40" y="568" width="1120" height="68" rx="12" fill="#141b38" stroke="#2b3766" stroke-width="1.5"/>
+  <rect x="40" y="578" width="4" height="48" rx="2" fill="#f472b6"/>
+  <text x="66" y="597" font-size="15" font-weight="700" fill="#f8fafc"><tspan fill="#f472b6">OUT OF THE BRAIN</tspan> — persona, tone, chat language, and your own harness stay yours</text>
+  <text x="66" y="619" font-size="12.5" fill="#aeb8da">Connected via one short &lt;!-- BEGIN:SYNAPTIC --&gt; block in AGENTS.md or CLAUDE.md. Switch agents anytime without touching your notes.</text>
 </svg>

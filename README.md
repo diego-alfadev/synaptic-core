@@ -2,207 +2,175 @@
   <img src="docs/assets/synaptic-hero.svg" alt="Synaptic: one brain, any agent, files you own" width="100%">
 </p>
 
+<p align="center">
+  <a href="docs/README.md">Docs</a> ·
+  <a href="#quickstart">Quickstart</a> ·
+  <a href="docs/guides/use-cases.md">Use cases</a> ·
+  <a href="docs/guides/examples.md">Examples</a> ·
+  <a href="UPGRADING.md">Upgrading</a> ·
+  <a href="docs/FOR-MANAGERS-AND-POS.md">Non-coders</a>
+</p>
+
 # Synaptic
 
 **A brain for your AI agent. Useful knowledge that survives the chat.**
 
-Synaptic gives your agent a brain: a folder of linked Markdown files it reads first and updates
-when you ask. Decisions, lessons and playbooks stay in files you own, so a fresh session, a
-different agent or another person can pick the work up from them.
+Synaptic is one skill you install into your agent. It builds and maintains a plain-Markdown brain
+(`.synaptic/` or `~/.synaptic/`) your agent reads before working — keeping your existing rules,
+persona, and harness intact.
 
-> **v1.8.1, usable beta.** The file-based brain works with any agent that can read and write files.
-> Extras are optional previews. [Details](#what-is-automatic-and-what-is-not).
+> **v1.8.1 beta** · Plain Markdown, explicit curation, zero background daemons ([checked hosts](#where-it-has-been-checked) · [automation limits](#what-is-automatic-and-what-is-not)).
+> Not a developer? Start with [the guide for managers and POs](docs/FOR-MANAGERS-AND-POS.md). Already have a brain? [Upgrade safely](UPGRADING.md).
 
 ## Quickstart
 
-Paste this into your agent, in the project where you want the brain:
+Synaptic is packaged as one skill: [`synaptic`](standalone/synaptic/SKILL.md).
 
-```text
-Install Synaptic from https://github.com/diego-alfadev/synaptic-core/releases/latest
+**With a terminal** (Claude Code, Codex, Gemini CLI, Cursor, VS Code, Antigravity):
 
-Download the synaptic-<version>.tar.gz asset (not the "Source code" archive) and check it against
-SHA256SUMS. Find any existing brain and project scope first. Stage and verify the full bundle, show
-me the changes and preserve my knowledge and rules. Then run Synaptic's init and tell me which
-capabilities actually work here. Do not install MCP if unavailable.
+```sh
+npx skills add diego-alfadev/synaptic-core@v1.8.1 --copy
 ```
 
-That is the whole install. The agent sets up the brain, asks you a few questions about the project
-and offers a short guided walkthrough. It needs file access, and network access for the download.
+`--copy` writes real files instead of symlinks (safe on Windows and OneDrive for the skill folder).
+Add `--no-telemetry` to disable CLI telemetry.
 
-Then:
-
-1. Work as usual. When something is worth keeping, run `/synaptic-consolidate`.
-2. Open a fresh session and ask the agent to resume. It starts from `BRAIN.md`.
-
-Already have a brain? [Keep it and upgrade the engine](UPGRADING.md). Using VS Code? Follow
-[the project setup guide](docs/integrations/vscode.md).
-
-## The problem
-
-- Every new chat starts from zero. You explain the project again, or the agent guesses.
-- What you worked out last week lives in a transcript nobody will reread.
-- Long instruction files grow until the agent stops following them.
-- Switching agent or handing work to a colleague loses the context.
-
-A brain answers with files, not a platform: one short boot file, an index, and small linked notes
-the agent opens only when it needs them.
-
-## What is in a brain
+**No terminal, no Node, or want full SHA-256 verification?** Paste this into your agent:
 
 ```text
-.synaptic/
-├── BRAIN.md          the one file read at session start
-├── knowledge/
-│   ├── INDEX.md      map of topic clusters
-│   └── {cluster}/    one _index.md per cluster, one note per idea, linked with [[wikilinks]]
-├── registries/       lookup tables: repos, resources, glossary
-├── references/       source material, kept verbatim in raw/
-├── harness/          conventions and guardrails for the agent
-└── playgrounds/      per-task workspaces, archived on close
+Install the Synaptic skill from the latest release at https://github.com/diego-alfadev/synaptic-core/releases/latest
+Use the synaptic-<version>.tar.gz asset (not "Source code"), verify SHA256SUMS, keep any existing brain safe, then run Synaptic's init and tell me what works here.
 ```
 
-- **Plain Markdown.** Read it, edit it, diff it and version it with the tools you already use.
-- **A knowledge graph you write.** Notes are the nodes and `[[wikilinks]]` are the edges, with an
-  optional type from a fixed set of seven (`depends_on`, `supersedes`, `contradicts`...). Your agent
-  writes edges when it captures a note, or proposes them for you to confirm; no pipeline extracts
-  them behind your back. See
-  [typed edges](docs/concepts/typed-edges.md).
-- **Bounded reading.** The agent follows the index to the one or two notes it needs.
-- **Any agent.** The brain connects through a short block in `AGENTS.md` or `CLAUDE.md`. Your
-  agent's persona and tone stay outside it.
-- **Honest reporting.** Setup tells you which capabilities were verified here and which were not.
+**Set up & use:**
+
+1. Say *"Set up my Synaptic brain"* (or run `/synaptic-init`). Pick a **project brain**
+   (`.synaptic/`) or one **personal global brain** (`~/.synaptic/`); it sits cleanly beside existing
+   `AGENTS.md`/`CLAUDE.md`, Engram, or GSD rules (L1-only).
+2. Work normally. Save durable lessons with `/synaptic-consolidate` (or ask in plain words).
+3. Open a fresh chat and ask to resume: your agent boots cold from `BRAIN.md`.
+
+Plain language works on every host (`/` menus are optional on Claude Code and VS Code Local; Cursor
+uses a short manual rule snippet in [Advanced Setup](docs/guides/advanced.md#coexisting-with-your-own-harness)).
+Four words: **Brain** = the Markdown folder · **Skill** = the single `synaptic` instruction pack ·
+**Install** = putting the skill where your agent sees it (creates no brain) · **Set up** = creating
+and wiring the brain. Full walkthrough & 6 core commands (+ `/synaptic-upgrade`):
+[Getting Started](docs/guides/getting-started.md).
+
+## See it in action
+
+*Tuesday in Claude Code:* you fix duplicate-charge retries and ask the agent to save the decision.
+*Next Monday in a fresh chat or another agent:* one question lands straight on
+`idempotency-keys.md` in four hops — no re-briefing, no transcript digging.
+
+```markdown
+---
+description: "Checkout retries reuse a 24-hour idempotency key to prevent duplicate charges"
+type: decision
+status: active
+updated: "2026-11-15"
+source: "session 2026-11-15 · T12/L8"
+confidence: high
+depends_on:
+  - "[[payment-gateway-contract]]"
+---
+
+# Checkout idempotency keys
+
+`POST /checkout` caches `Idempotency-Key` for 24 hours so retries return the original charge status
+instead of billing twice.
+```
+
+See the `AGENTS.md` bridge, a personal `~/.synaptic/` setup, a compliance note with `contradicts:`
+and `## bias-check`, and a full `/synaptic-handover` brief in [Worked Examples](docs/guides/examples.md).
+
+## How it works
 
 <p align="center">
-  <img src="docs/assets/synaptic-architecture.svg" alt="How an agent reads a brain: boot file, index, then the notes it needs" width="100%">
+  <img src="docs/assets/synaptic-architecture.svg" alt="Bounded 3-to-4-hop navigation from BRAIN.md to atomic notes, on-demand folders, and what stays outside the brain" width="100%">
 </p>
 
-## One brain or one per project?
+- **Plain Markdown, zero lock-in.** Read, diff, edit, and version your brain with Git and any editor.
+- **Bounded 3–4 hop reading.** `BRAIN.md` → `knowledge/INDEX.md` → `{cluster}/_index.md` → only the
+  1–2 atomic notes needed. Depth stays flat as the brain grows.
+- **Authored knowledge graph.** Notes link with `[[wikilinks]]` and optional typed edges
+  (`depends_on`, `supersedes`, `contradicts`…); nothing extracts links behind your back.
+- **Any agent, your harness intact.** Keep your `CLAUDE.md` rules, GSD tasks, and Engram recall.
+  Synaptic stores only the curated, git-diffable knowledge you don't want bloating every prompt.
 
-Either. A brain is always the same folder; what changes is where you connect it.
+## What people use it for
 
-| You want | Connect the brain in | It is active |
-|---|---|---|
-| **A global brain** | your user-level `AGENTS.md` / `CLAUDE.md` | in every session, across all your projects |
-| **A workspace brain** | the `AGENTS.md` at the root of a group of projects | across that group |
-| **A project brain** | that project's `AGENTS.md` | only in that project |
+<p align="center">
+  <img src="docs/assets/synaptic-use-cases.svg" alt="Four Synaptic workflows: software projects, personal cross-project brain, research and synthesis, and team onboarding and handover" width="100%">
+</p>
 
-You do not need a brain in every folder. If you are unsure, start with one global brain: knowledge
-that spans projects stays in one place, and you can review it in one place. Use a project brain
-when the knowledge belongs to that repository and should ship with it for the whole team.
-
-One rule: a private brain that holds knowledge from several clients or projects must never be
-committed or synced into someone else's repository. [Brain reach](docs/concepts/reach.md) explains
-the model.
-
-## Who it is for
-
-- **Developers using coding agents** who are tired of re-explaining a project every session.
-- **People who switch agents** or work across several repositories and want one brain.
-- **Teams** that need handovers to survive holidays and departures. There is a
-  [guide for managers and product owners](docs/FOR-MANAGERS-AND-POS.md) that assumes no developer setup.
-
-## Daily use
-
-Synaptic is one skill with a handful of verbs. Each verb also gets its own command so you can find
-it in your agent's `/` menu without remembering the list.
-
-| Command | Purpose |
-|---|---|
-| `/synaptic-init` | Initialise or wire an existing brain |
-| `/synaptic-consolidate` | Turn captured work into linked knowledge |
-| `/synaptic-ingest` | Distil an existing source |
-| `/synaptic-audit` | Diagnose structural problems |
-| `/synaptic-maintain` | Review and treat maintenance findings |
-| `/synaptic-handover` | Explain recorded work from its sources |
-
-The `/` menu depends on the host. Where there is none, ask in plain words: the commands are listed
-in the block the agent already reads.
+Use one folder as a **project brain** (committed with the repo), a **personal global brain**
+(`~/.synaptic/` — never commit a multi-client brain into someone else's repo), a **research &
+audit graph** (`contradicts:`, `source:`, `bias-check`), or a **non-coder handover folder**.
+In multi-folder sessions (`v1.8.1`), each brain serves only its own tree. See all six shipped
+workflows in [Use Cases](docs/guides/use-cases.md), [brain reach](docs/concepts/reach.md), and the
+[guide for managers and POs](docs/FOR-MANAGERS-AND-POS.md).
 
 ## How it compares
 
-Synaptic sits next to other tools more often than it replaces them.
+Synaptic usually sits next to other tools rather than replacing them.
 
 | Approach | What it is good at | Where Synaptic differs |
 |---|---|---|
 | One long `AGENTS.md` / `CLAUDE.md` | Rules the agent must always follow | Knowledge lives in small notes loaded on demand, not in every prompt |
-| Session memory stores, such as Engram | Recalling what happened in past sessions | Curated, human-readable files you review and version |
-| Vector search over documents (RAG) | Finding passages in large, uncurated corpora | A small curated set the agent navigates by index, with no embeddings to maintain |
-| Planning frameworks, such as GSD | Planning and executing work | Keeps what the work taught you; the two complement each other |
+| Session memory (e.g. Engram) | Recalling what happened in past sessions | Curated, human-readable files you review and version; pairs cleanly with Engram |
+| Planning frameworks (e.g. GSD) | Planning and executing work | Keeps what the work taught you; they complement each other |
+| Obsidian / plain wikis | Human browsing and freeform links | Adds a strict 1-file boot contract, frozen 7 typed edges, and handover/audit flows (files still open in Obsidian) |
+| NotebookLM | Instant cited Q&A over uploaded PDFs | Local, git-diffable files you own with `contradicts:` / `supersedes:` history and no lock-in |
+| Memory layers (e.g. mem0) | Auto-extracting facts with semantic search | You choose what is kept; editable notes, not vector records |
+| Stateful platforms (e.g. Letta) | Server-hosted agent memory blocks | Runs inside the agent you already use; no server to host |
+| Vector search (RAG) | Searching large, uncurated corpora | Small curated set navigated by index; no embeddings to maintain |
 
-## Standing on shoulders
-
-- **[Karpathy's LLM-wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f)** is the
-  origin of the pattern: compile what you learn into a curated wiki the model reads.
-- **[Engram](https://github.com/Gentleman-Programming/engram)** inspired the rule that files are the
-  source of truth and anything else is a cache. Synaptic runs well alongside it.
-- **[gentle-ai](https://github.com/Gentleman-Programming/gentle-ai)** shaped how Synaptic wires into
-  an agent setup without taking it over.
-
-The full list is in [credits and related work](docs/CREDITS.md).
-
-## Optional local tools
-
-[Cortex](docs/concepts/cortex-local.md) provides a CLI and a read-only stdio MCP server for
-current-file reads, lexical search and structural status. It uses Node; its disposable index needs
-no model API.
-
-The optional [Codex automatic-curation adapter](docs/integrations/codex-curation.md) is under
-preparation. Its native-event acceptance must pass before support is claimed. It curates selected
-saved sources into drafts; unsaved chat facts and wiki promotion are separate work.
-
-## Pin a release for checks in another repository
-
-A repository that lints its brain or node store in its own CI can pin one exact engine. Releases are
-immutable and attach `synaptic-X.Y.Z.tar.gz` and `SHA256SUMS`. Record the version and the tarball's
-SHA-256 once (from `SHA256SUMS` on the release page), then on every run download, verify against
-the recorded value, extract and check. Node 18 or later is enough; nothing is installed.
-
-```sh
-VERSION=1.8.1
-SHA256=<recorded sha256 of synaptic-1.8.1.tar.gz>
-gh release download "v$VERSION" -R diego-alfadev/synaptic-core -p "synaptic-$VERSION.tar.gz" -p SHA256SUMS
-echo "$SHA256  synaptic-$VERSION.tar.gz" | shasum -a 256 -c -   # Linux: sha256sum -c -
-tar -xzf "synaptic-$VERSION.tar.gz"
-node "synaptic-$VERSION/tools/check.js" path/to/.synaptic          # or a node store's folder
-```
-
-Without `gh`, fetch the same two assets from the release URL
-(`https://github.com/diego-alfadev/synaptic-core/releases/download/v1.8.1/…`). Check the recorded
-digest, not only the downloaded `SHA256SUMS`: that file proves consistency, not which release you chose.
+Deeper trade-offs: [RAG vs wiki vs brain](docs/concepts/rag-vs-wiki-vs-brain.md) ·
+[where the data goes](docs/concepts/local-vs-remote-boundary.md).
 
 ## What is automatic and what is not
 
-Curation happens when you ask for it. Anything automatic is optional and is reported separately,
-with what was actually observed.
+Curation happens when you ask. Every optional extra is reported separately as verified or off.
 
 | Behaviour | Executor | Trigger and evidence |
 |---|---|---|
 | Resume retained work | Agent reads source files | Request or verified host entry; fresh-session resume drill |
-| Record activity | Capture script | An enabled, genuinely fired native hook; persisted event evidence |
+| Record activity | Capture script | Enabled, genuinely fired native hook; persisted event evidence |
 | Search, read and inspect | Optional Node CLI | Explicit invocation; result checked against current files |
 | Expose read-only tools | Optional MCP server | Registered host connection; actual discovery and tool call |
-| Curate useful knowledge | Agent | Explicit request, or a separately verified event-driven workflow; saved source-linked result |
+| Curate useful knowledge | Agent | Explicit request, or a verified event-driven workflow; saved source-linked result |
 
-**MCP is optional.** With no MCP, use files and skills. A configured file or an instruction to
-remember is not proof of automation. Setup shows each capability as **verified as of a time**,
-**not enabled**, **needs checking**, **unavailable here** or **failed/pending**.
-[How it works](HOW-IT-WORKS.md) explains this with examples.
+**MCP is optional.** Setup labels each capability as *verified as of a time*, *not enabled*,
+*needs checking*, *unavailable here*, or *failed/pending*. Model judgment is fallible, the graph is
+authored (not extracted), and the offline benchmark pilot has not measured a quality or cost gain.
+Stable is gated on the VS Code pilot and a verified automatic-curation profile
+([release notes](RELEASE-NOTES.md)).
 
-Good to know:
+## Where it has been checked
 
-- Model judgment is fallible. Keep provenance, bounded changes and a recoverable history.
-- The graph is authored, not extracted. The agent navigates it by following links; Synaptic does
-  not run graph queries over it.
-- No model-quality or cost advantage has been measured by the offline benchmark pilot.
-- Stable is gated on the VS Code pilot and a demonstrated bounded automatic-curation profile.
-  See the [release notes](RELEASE-NOTES.md).
+| Host | Brain loading and resume | Capture hooks (optional) | Evidence |
+|---|---|---|---|
+| Claude Code | Probed live (2.1.327) | Expected on `Stop` and `SessionStart`; live run pending | [Release notes](RELEASE-NOTES.md), [hooks](standalone/synaptic/references/capture-hooks.md) |
+| Codex | Documented, not probed live | Unverified; curation adapter in preparation | [Codex curation](docs/integrations/codex-curation.md) |
+| OpenCode | Documented, not probed live | Unverified | — |
+| VS Code (Copilot) | Tested on synthetic projects; live pilot gates stable | Unverified | [VS Code setup](docs/integrations/vscode.md) |
+| Cursor | Documented, not probed live | Unverified | — |
+| Other agents | Expected via `AGENTS.md`; unverified | Unverified | — |
 
-## Learn more
+Checked another host? Record it with [the acceptance protocol](docs/integrations/ACCEPTANCE.md).
 
-- [How it works](HOW-IT-WORKS.md) and the [operating contract and release gates](docs/OPERATING-MODEL.md)
-- [Concept map](docs/concepts/_index.md) and [brain reach](docs/concepts/reach.md)
-- [Executable checks and evidence limits](tests/README.md)
-- [Owner handoff: prepare assets and create a draft with gh](docs/RELEASING.md)
-- [Changelog](CHANGELOG.md) and [roadmap](ROADMAP.md)
+## Explore the docs
 
-MIT licensed. Bug reports, examples and verified host integrations are welcome.
+| Section | Links |
+|---|---|
+| **Start & upgrade** | [Docs home](docs/README.md) · [Getting Started](docs/guides/getting-started.md) · [How it works](HOW-IT-WORKS.md) · [Upgrading](UPGRADING.md) |
+| **Use cases & proof** | [Use Cases](docs/guides/use-cases.md) · [Worked Examples](docs/guides/examples.md) · [Managers & POs](docs/FOR-MANAGERS-AND-POS.md) · [Pitch](PITCH.md) |
+| **Deep dives** | [Concept map](docs/concepts/_index.md) · [Operating model](docs/OPERATING-MODEL.md) · [Local Cortex](docs/concepts/cortex-local.md) |
+| **Advanced setups** | [Advanced Setup](docs/guides/advanced.md) — L1-only harness, SHA-256 tarball, CI pinning, node stores, MCP & hooks |
+| **Project** | [Changelog](CHANGELOG.md) · [Release notes](RELEASE-NOTES.md) · [Roadmap](ROADMAP.md) · [Credits](docs/CREDITS.md) · [Checks](tests/README.md) |
+
+Standing on [Karpathy's LLM-wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f),
+[Engram](https://github.com/Gentleman-Programming/engram), and
+[gentle-ai](https://github.com/Gentleman-Programming/gentle-ai). MIT licensed — bug reports,
+examples, and verified host integrations are welcome.

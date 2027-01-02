@@ -1,3 +1,5 @@
+> **Internal engineering history log (v1.6–v1.7).** Kept for provenance only — not user documentation. Note: references to `strategy/specs/` point to external workspace notes outside this repository.
+
 # Simplification ledger
 
 > Every move, removal or rewording made by the simplification round (branch `feat/v1.6.0-simplify`).

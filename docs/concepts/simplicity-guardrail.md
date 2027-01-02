@@ -2,7 +2,7 @@
 
 *What this is: a standing design-time rule that keeps "it's just files, zero runtime, any agent" true as the product grows. Every new surface must pass a one-line, three-point check before it ships in CORE. If it cannot, it is redesigned to be optional or pushed to the Cortex/Ecosystem tier.*
 
-"It's just files, zero runtime, any agent" is both the **moat** and the **pitch**. But the surface keeps growing — a `lifecycle:` enum, `lint: allow-large`, `brain-graph.js`, an interactive `graph.html`, god-node audits, and later a core-lib, a CLI, an MCP, and optional retrieval adapters. Complexity creep is the classic way a simplicity moat dies: **without anyone ever deciding to kill it.** This rule is how we decide, every time, on purpose.
+"It's just files, zero runtime, any agent" is both the **moat** and the **pitch**. But the surface keeps growing — a `lifecycle:` enum, `lint: allow-large`, `brain-graph.js`, an interactive `graph.html`, god-node audits, the optional core-lib, CLI, and MCP layer, and future retrieval adapters. Complexity creep is the classic way a simplicity moat dies: **without anyone ever deciding to kill it.** This rule is how we decide, every time, on purpose.
 
 It is modeled on the **deletion-ledger** standing rule in `references/maintain.md` (*"standing rule — not migration-only … applies to every sweep"*): a cheap, always-applied check, recorded in one line.
 

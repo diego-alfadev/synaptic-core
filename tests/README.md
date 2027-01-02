@@ -8,7 +8,7 @@ acceptance criterion in the CHANGELOG was by-inspection.
 |---|---|---|---|
 | `capture-floor/run.sh` | the v1.5.0 capture floor (issue #2a): the recipe's A.0–A.2 hooks (marker, breadcrumb, pending check in its rescue, compact, beat and end modes, including the v1.7 liveness and `_degraded` cases, via the shared `pending-cases.txt` table), alone and chained in the A.4 order, **and** the deployed one-liners (`standalone/synaptic/references/capture-hooks.md`), POSIX side | Linux, macOS, Windows (Git Bash) | `bash tests/capture-floor/run.sh` |
 | `capture-floor/run.ps1` | the same for the PowerShell scripts the recipe ships (A.0–A.2, the same `pending-cases.txt` table, plus the PowerShell 5.1 `[ ]`-folder cases). Runs under whichever engine executes it | Windows PowerShell 5.1, PowerShell 7 | `powershell -NoProfile -ExecutionPolicy Bypass -File tests/capture-floor/run.ps1` |
-| `tools.test.js` | `tools/*.js` behaviour: `check.js` rules and regressions, `graph.js` offline output, `export.js`, `deploy.js`, `vault-open.js`, `migrate.js --dry-run` | Node 18 / 22 / 24 on Linux and Windows | `node tests/tools.test.js` |
+| `tools.test.js` | `tools/*.js` behaviour: `check.js` rules and regressions, `graph.js` offline output, `export.js`, `deploy.js`, `vault-open.js`, `migrate.js --dry-run` | Node 18 / 22 / 24 on Linux, Windows and macOS | `node tests/tools.test.js` |
 | `probes/` | open research questions, not product checks — see `.github/workflows/probes.yml` | CI only | — |
 
 ## Principles
@@ -35,10 +35,11 @@ acceptance criterion in the CHANGELOG was by-inspection.
   script stops parsing. PowerShell blocks in the recipe, SKILL.md, capture-hooks.md and fingerprint.md must be ASCII outside comments.
 - **CRLF shell scripts.** Git for Windows defaults to `core.autocrlf=true`; a CRLF `.sh` does not run
   under bash. `.gitattributes` pins `*.sh` to LF.
-# Local Cortex and benchmark checks
+## Local Cortex and benchmark checks
 
 On Node 24 with node:sqlite/FTS5, run `node tests/core-conformance.test.js`,
 `node tests/cortex.test.js`, `node tests/mcp.test.js` and `node tests/bench.test.js`.
+CI runs all four on Node 24 only; `bench/run.js` itself uses no SQLite and documents Node 18+.
 The benchmark suite exercises synthetic dry-run controls and never invokes a model.
 The MCP suite uses a real stdio subprocess. These are local/runtime proofs, not a live-host
 installation or fresh-session boot proof. See `docs/concepts/cortex-local.md` and `bench/README.md`.

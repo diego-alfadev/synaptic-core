@@ -1,3 +1,5 @@
+> **Historical (v1.3.0) — superseded by [UPGRADING.md](../UPGRADING.md).** Do not follow this page for a current upgrade: engines older than 1.7.2 must not invoke their old `/synaptic-upgrade` directly, `lifecycle` working-set scoping was dropped in v1.6, and `/synaptic-weave` is now `/synaptic-maintain weave`.
+
 # Adopt v1.3.0 — for brains ALREADY on v1 (no migration)
 
 > **TL;DR — there is nothing to migrate.** If your brain is already on v1 (schema `1.0`), moving to

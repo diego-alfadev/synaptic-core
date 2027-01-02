@@ -18,7 +18,7 @@ An **AI Brain** is a folder of plain text files that holds your team's working k
 | **Cover a key person on leave** | Before they go, capture and verify the knowledge needed for coverage. The covering colleague asks the brain *"who signs off releases?"* and gets the answer — no waiting for the person to come back. |
 | **Reduce the knowledge tax** | Less time reconstructing context after a gap, less documentation drift, less risk that knowledge lives only in one person's head. This depends on useful capture and curation in the selected working mode. |
 
-## What you do NOT need
+## Why it fits low-friction teams
 
 - **Open file format** — Synaptic is MIT licensed. Your assistant and any chosen integrations retain their own costs and access requirements.
 - **A file-based starting point** — an existing permitted assistant can use the brain; tool installation and organisational approval depend on your environment.
@@ -32,20 +32,32 @@ The clearest payoff is the **vacation / key-person handover**. When someone goes
 
 That brief is built **from the files the team already captured** — not written from scratch when the person leaves. That is the knowledge tax, paid down.
 
+## Copy-paste prompts you can use today
+
+No slash commands or coding terms needed. Once your assistant can see the brain folder (or an exported single-file copy), ask in plain English:
+
+- **Retrieve a decision:** *"Read `BRAIN.md`, follow the index, and summarize what we decided about the release gate (cite the file)."*
+- **Record a decision after a meeting:** *"Save this decision to the brain: the risk lead now signs off releases before Friday noon, and update the index."*
+- **Generate a day-1 handover brief:** *"Write a day-1 handover brief strictly from the brain files: summary, owners, key decisions, where things live, and open threads. Flag anything marked stale."*
+
 ## A minimal way to use it — no developer setup
 
-You do **not** need a coding agent, hooks, or any installation. If you have a plain chat assistant (browser Copilot chat, a desktop assistant), this is the whole path:
+You do **not** need a coding agent, hooks, or any installation. If you have a plain chat assistant (browser Copilot chat, ChatGPT, or a desktop assistant), choose the option that matches your access:
 
-1. **Point your assistant at the brain.** Open or share the `.synaptic/` folder and tell the assistant to read `BRAIN.md`. That is the "install" — no tooling.
-2. **Ask a question to retrieve.** *"Summarize what we decided about the release gate."* The assistant reads the brain's map of contents and answers.
-3. **Ask it to write something down to capture.** After a meeting: *"Add a note — the risk lead now owns release sign-off."* The assistant writes it into the brain as a note.
+0. **Get a brain folder.**
+   - **Option A — Ask a colleague to share a `.synaptic/` folder (easiest for browser chat).** Folders starting with a dot are hidden by default: press `Cmd + Shift + .` on macOS Finder or enable *Show hidden items* in Windows Explorer. If uploading a folder to web chat is awkward, ask a developer to export a single readable Markdown file with `node tools/export.js path/to/.synaptic brain-export.md` and upload that file instead.
+   - **Option B — Starting on your own in a desktop assistant with local folder access.** Paste the no-terminal prompt from the [README Quickstart](../README.md#quickstart) and accept the **10-minute guided walkthrough**: it asks about one thing you own, saves it as a note, retrieves it back in plain language, and turns it into your first starter handover brief.
+1. **Point your assistant at the brain.** Open or share the `.synaptic/` folder (or the exported Markdown file) and tell the assistant to read `BRAIN.md`. That is the "install" — no tooling.
+2. **Ask a question to retrieve.** Use the retrieve prompt above. The assistant reads the brain's map of contents and answers with the source file.
+3. **Ask it to write something down to capture.** Use the save prompt above. On local folder access, the assistant writes the note straight into the brain; in read-only browser uploads, download or paste the new note back into your shared folder.
 
-That is it: install by pointing, ask to retrieve, ask to capture.
+That is it: point, ask to retrieve, ask to capture.
 
 ## Honest limits
 
 So you know what to expect:
 
+- **Browser-only chat cannot fetch or unpack release packages** — if your assistant has no local folder access, it cannot run `tar.gz` / `SHA256SUMS` verification or write files directly to your disk. Use Option A above.
 - **Capture is manual on this minimal path** — you have to *ask* the assistant to write things down; there is no automatic capture without a developer's harness.
 - **No fast semantic search** — the assistant navigates the brain's index by hand, not by an AI search engine.
 

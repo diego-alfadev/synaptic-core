@@ -1,13 +1,40 @@
 # Upgrade an existing brain
 
-Guide for a prepared release package. Real host acceptance for the optional previews (VS Code,
-automatic curation) remains pending.
+The engine is **1.8.1 — Multi-folder workspaces**; its brain format remains **1.0**. This is not a
+knowledge-format migration. 1.8.1 adds rules for brains in additional session folders; a
+single-folder session behaves as in 1.8.0. A brain that keeps the default wikilink mode sees no new
+`check.js` findings; `links`, `exclude` and `evidence_levels` in `BRAIN.md`, and `evidence` on a
+node, carry meaning since 1.8.0 ([changelog](CHANGELOG.md)).
 
-The engine is **1.8.1 — Multi-folder workspaces**; its brain format remains **1.0**. This is not a knowledge-format migration.
-1.8.1 adds rules for brains in additional session folders; a single-folder session behaves as in
-1.8.0. A brain that keeps the default wikilink mode sees no new `check.js` findings; `links`,
-`exclude` and `evidence_levels` in `BRAIN.md`, and `evidence` on a node, carry meaning since 1.8.0
-([changelog](CHANGELOG.md)).
+## Which path do I need?
+
+| Your current setup | Path |
+|---|---|
+| **Engine `1.7.2` or newer** (brain schema `1.0`) | Use **Quick upgrade** below. Your notes stay untouched; no migration runs. |
+| **Engine `1.0` to `1.7.1`** (brain schema `1.0`) | Do **not** invoke the old `/synaptic-upgrade` first. Give your agent the selected `v1.8.1` package and [docs/UPGRADE-TO-1.7.2.AGENT.md](docs/UPGRADE-TO-1.7.2.AGENT.md) so the new engine reloads before host detection. |
+| **Pre-v1 brain** (`v0.3` / `v0.4` / `v0.5`, no `BRAIN.md` or schema `< 1.0`) | Supervised schema migration: [docs/UPGRADE-v0.3-to-v1.md](docs/UPGRADE-v0.3-to-v1.md) (overview) and [docs/UPGRADE-v0.3-to-v1.AGENT.md](docs/UPGRADE-v0.3-to-v1.AGENT.md) (runbook). |
+
+Real host acceptance for the optional previews (VS Code, automatic curation) remains pending.
+
+## Quick upgrade (from 1.7.2+)
+
+**With a terminal (Node/`npx`):**
+
+```sh
+npx skills add diego-alfadev/synaptic-core@v1.8.1 --copy
+```
+
+This updates the `synaptic` skill files and records the pinned commit and hash in
+`skills-lock.json`, leaving `.synaptic/` untouched. It does not include the release tarball's
+generated `SOURCE.json`; if you require strict release-receipt verification (`--verify-skill`), use
+the release-package route below instead.
+
+**Without Node, or for strict SHA-256 release verification**, paste this into your agent:
+
+```text
+Upgrade my Synaptic skill to v1.8.1 from https://github.com/diego-alfadev/synaptic-core/releases/tag/v1.8.1
+Use the synaptic-1.8.1.tar.gz asset (not "Source code"), verify SHA256SUMS and manifestSha256 before running anything from it, back up the old skill, keep my .synaptic/ brain untouched, reload the new SKILL.md, then report what works here.
+```
 
 The old engine installs the selected verified package and then reloads the new skill before host
 detection. A scope-safe bridge completes baseline setup; optional commands, hooks and MCP do not
@@ -20,7 +47,7 @@ its compatibility alias, retained in 1.8. Ask explicitly for a situation report 
 VS Code users have a [project setup and recovery guide](docs/integrations/vscode.md), including the
 assisted no-Node/no-MCP route. Package integrity and project-file transactions do not prove host loading.
 
-## Start from one exact release
+## Start from one exact release (strict verification)
 
 **Entering from 1.7.2.** Its installed `/synaptic-upgrade` already installs the selected verified
 package and rereads it before host detection, so give it the selected package directly.
@@ -67,12 +94,8 @@ Do not use a floating `main` URL or mix files from different releases.
    execution. Missing proof leaves integration unproven while baseline setup succeeds. A fresh
    session and capture check can be run separately when the owner chooses; they never trigger repair.
 
-Two brain-side steps the bundle update does not do for you:
+One brain-side step the bundle update does not do for you:
 
-- **Pending curation requests from the v2.0.0-rc.1 draft** read `PROTECTED_SCOPE_CHANGED` after the
-  update, because the protected snapshot changed shape. Their artifacts are kept. On the owner's
-  decision, archive each one (`node tools/codex-curation.js archive --brain <brain> --request <id> --reason "<why>"`)
-  and let a later turn create a fresh request. Do not edit receipts to make them pass.
 - **The playground ignore rule.** Closing a playground now moves it to
   `playgrounds/archive/<year>/<id>/`. In a git brain, `playgrounds/.gitignore` must contain both
   `*/scratch/` and `archive/*/*/scratch/`. A 1.6 brain usually has no such file; `/synaptic-upgrade`
